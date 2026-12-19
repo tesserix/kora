@@ -16,22 +16,22 @@
     "expo-asset": "~57.0.19",
     "expo-audio": "~57.0.5",
     "expo-blur": "~57.0.3",
-    "expo-build-properties": "~57.0.22",
+    "expo-build-properties": "~57.0.24",
     "expo-camera": "~57.0.6",
     "expo-constants": "~57.0.21",
     "expo-crypto": "~57.0.4",
-    "expo-dev-client": "~57.0.20",
+    "expo-dev-client": "~57.0.22",
     "expo-device": "~57.0.2",
     "expo-file-system": "~57.0.6",
     "expo-font": "~57.0.2",
     "expo-haptics": "~57.0.3",
-    "expo-image-picker": "~57.0.20",
+    "expo-image-picker": "~57.0.22",
     "expo-linear-gradient": "~57.0.2",
     "expo-linking": "~57.0.13",
-    "expo-notifications": "~57.0.24",
+    "expo-notifications": "~57.0.26",
     "expo-router": "~57.0.29",
     "expo-secure-store": "~57.0.4",
-    "expo-splash-screen": "~57.0.10",
+    "expo-splash-screen": "~57.0.12",
     "expo-symbols": "~57.0.2",
     "expo-web-browser": "~57.0.3",
     "lucide-react-native": "^1.26.0",
@@ -83,7 +83,12 @@
     ],
     "moduleNameMapper": {
       "^lucide-react-native$": "<rootDir>/node_modules/lucide-react-native/dist/cjs/lucide-react-native.js"
-    }
+    },
+    "transformIgnorePatterns": [
+      "/node_modules/(?!(.pnpm|react-native|@react-native|@react-native-community|expo|@expo|@expo-google-fonts|react-navigation|@react-navigation|@sentry/react-native|native-base|standard-navigation|decode-uri-component))",
+      "/node_modules/react-native-reanimated/plugin/",
+      "/node_modules/@react-native/babel-preset/"
+    ]
   },
   "private": true,
   "overrides": {
@@ -96,6 +101,7 @@
     },
     "minimatch@10": {
       "brace-expansion": "5.0.12"
-    }
+    },
+    "decode-uri-component": ">=0.5.0 <1"
   }
 }
