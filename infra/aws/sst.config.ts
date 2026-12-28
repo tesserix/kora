@@ -20,7 +20,6 @@ export default $config({
     };
   },
   async run() {
-    if ($app.stage === "development") throw new Error("Roamie development has been retired");
     const { deployment } = await import("./config.mjs");
     const config = deployment($app.stage, process.env);
     const repository = new aws.ecr.Repository("ApiRepository", {
