@@ -13,21 +13,24 @@ export type Here = {
   refresh: () => void;
 };
 
-export function useHere(): Here {
+/** `askOnOpen: false` waits for refresh() (a tap) before showing the permission prompt. */
+export function useHere({ askOnOpen = true } = {}): Here {
   const [state, setState] = useState<Omit<Here, 'refresh'>>({
     status: 'loading', coords: null, country: null, checkedAt: null,
   });
   const [tick, setTick] = useState(0);
   const focused = useIsFocused();
-  const refresh = useCallback(() => setTick((t) => t + 1), []);
+  const [mayAsk, setMayAsk] = useState(askOnOpen);
+  const recheck = useCallback(() => setTick((t) => t + 1), []);
+  const refresh = useCallback(() => { setMayAsk(true); setTick((t) => t + 1); }, []);
 
   useEffect(() => {
     if (!focused) return;
     const subscription = AppState.addEventListener('change', (next) => {
-      if (next === 'active') refresh();
+      if (next === 'active') recheck();
     });
     return () => subscription.remove();
-  }, [focused, refresh]);
+  }, [focused, recheck]);
 
   useEffect(() => {
     if (!focused) return;
@@ -36,7 +39,7 @@ export function useHere(): Here {
     const locate = async () => {
       setState({ status: 'loading', coords: null, country: null, checkedAt: null });
       let perm = await Location.getForegroundPermissionsAsync();
-      if (!perm.granted && perm.canAskAgain) perm = await Location.requestForegroundPermissionsAsync();
+      if (!perm.granted && perm.canAskAgain && mayAsk) perm = await Location.requestForegroundPermissionsAsync();
       if (!live) return;
       if (!perm.granted) {
         setState({ status: 'denied', coords: null, country: null, checkedAt: null, canAskAgain: perm.canAskAgain });
@@ -64,7 +67,7 @@ export function useHere(): Here {
       .catch(() => { if (live) setState({ status: 'error', coords: null, country: null, checkedAt: null }); })
       .finally(() => clearTimeout(timer));
     return () => { live = false; clearTimeout(timer); };
-  }, [focused, tick]);
+  }, [focused, tick, mayAsk]);
 
   return { ...state, refresh };
 }

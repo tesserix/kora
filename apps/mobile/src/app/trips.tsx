@@ -13,6 +13,8 @@ import { Button, Card, Chip, Icon, Screen, TAB_CLEARANCE } from '@/components/ui
 import { ProfileSettings } from '@/components/profile-settings';
 import { TripDatePicker, localDate, tripDateLabel } from '@/components/trip-date-picker';
 import { DestinationLookup } from '@/components/destination-lookup';
+import { Hand, Stamp, StampSlot } from '@/components/journal';
+import { earnedStamps, localDate as journalDate, tripCities } from '@/lib/journal';
 import { StopPlaceLookup } from '@/components/stop-place-lookup';
 import { InterestList, combineInterests } from '@/components/interest-list';
 import { FOOD_PREFERENCES, TRIP_STYLES, type Destination } from '@/lib/trip-contract';
@@ -350,11 +352,13 @@ function TripDetails({ trip, back, edit }: { trip: Trip; back: () => void; edit:
     {editor && <StopEditor key={editor === 'new' ? 'new' : editor.id} trip={trip} day={day} original={editor === 'new' ? undefined : editor} close={() => setEditor(null)} saved={store.save} />}
   </View>;
 }
+const SECTION_TITLES = { Current: 'On the road now', Upcoming: 'Coming up', Past: 'Kept journeys' } as const;
+
 export default function Trips() {
   const store = useTrips(), c = useColors();
   const [selected, setSelected] = useState<string | null>(null), [creating, setCreating] = useState(false), [editing, setEditing] = useState(false);
   const reminderRouter = useRouter();
-  const {reminderTrip} = useLocalSearchParams<{reminderTrip?:string}>();
+  const {reminderTrip, trip: openTrip, new: startNew} = useLocalSearchParams<{reminderTrip?:string; trip?:string; new?:string}>();
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
     const refresh = () => setNow(new Date());
@@ -363,11 +367,14 @@ export default function Trips() {
     const timer = setTimeout(refresh, Math.max(1, midnight.getTime() - Date.now()));
     return () => { listener.remove(); clearTimeout(timer); };
   }, [now]);
+  // Home links straight to a trip (?trip=) or to a new one (?new=1).
+  const link = `${openTrip ?? ''}|${startNew ?? ''}`, [linked, setLinked] = useState('|');
+  if (link !== linked) { setLinked(link); if (openTrip) setSelected(openTrip); if (startNew) setCreating(true); }
   const trip = store.trips.find(t => t.id === reminderTrip) ?? store.trips.find(t => t.id === selected);
   if (!store.ready) return <Screen title="Your trips"><View style={{ padding: space.md, gap: space.md }}><Text style={{ color: c.muted }}>{store.error ?? 'Opening your trips…'}</Text>{store.error && <Button label="Try again" onPress={store.reload} />}</View></Screen>;
   if (creating) return <TripForm cancel={() => setCreating(false)} done={id => { setSelected(id); setCreating(false); }} />;
   if (trip && editing) return <TripForm key={trip.id} original={trip} cancel={() => setEditing(false)} done={() => setEditing(false)} />;
-  if (trip) return <TripDetails key={trip.id} trip={trip} edit={() => setEditing(true)} back={() => { setSelected(null); if (reminderTrip) reminderRouter.setParams({reminderTrip: undefined}); }} />;
+  if (trip) return <TripDetails key={trip.id} trip={trip} edit={() => setEditing(true)} back={() => { setSelected(null); if (reminderTrip || openTrip) reminderRouter.setParams({reminderTrip: undefined, trip: undefined}); }} />;
   if (!store.trips.length) return <Screen title="Your trips" subtitle="Good days. Great memories.">
     <ScrollView contentContainerStyle={{ flexGrow: 1, paddingHorizontal: space.md, paddingTop: 28, paddingBottom: TAB_CLEARANCE + 24, gap: 28 }}>
       <View style={{ backgroundColor: c.accentSoft, borderRadius: radius.lg, padding: space.lg, gap: space.lg }}>
@@ -392,10 +399,10 @@ export default function Trips() {
       </View>
     </ScrollView>
   </Screen>;
-  return <Screen title="Your trips" subtitle="Good days. Great memories.">
-    <SectionList sections={groupTrips(store.trips, now)} keyExtractor={t => t.id}
+  return <Screen title="Your journeys" subtitle="Every trip, kept.">
+    <SectionList sections={groupTrips(store.trips, now).filter(section => section.data.length)} keyExtractor={t => t.id}
       stickySectionHeadersEnabled={false}
-      renderSectionHeader={({ section }) => <View style={{ gap: 6, paddingTop: space.md }}><Text accessibilityRole="header" style={[font.title, { color: c.text }]}>{section.title} trips · {section.data.length}</Text>{!section.data.length ? <Text style={[font.body, { color: c.muted }]}>No {section.title.toLowerCase()} trips.</Text> : null}{section.title === 'Past' ? <Text style={[font.caption, { color: c.muted }]}>Automatically archived after the final day. Your plans and memories stay here.</Text> : null}</View>}
+      renderSectionHeader={({ section }) => <View accessible accessibilityRole="header"><Hand size={22}>{SECTION_TITLES[section.title]}</Hand></View>}
       contentContainerStyle={{ paddingHorizontal: space.md, paddingTop: 8, paddingBottom: TAB_CLEARANCE + 24, gap: 20 }}
       ListHeaderComponent={<View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
         <Text style={[font.caption, { color: c.muted, flex: 1 }]}>{store.trips.length} {store.trips.length === 1 ? 'saved trip' : 'saved trips'}</Text>
@@ -406,30 +413,22 @@ export default function Trips() {
       renderItem={({ item }) => {
         const destination = routeLabel(item);
         const date = (value: string) => new Date(`${value}T12:00:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
-        return <Card style={{ padding: 20, borderRadius: 24, gap: 18 }}>
-          <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 14 }}>
-            <View style={{ width: 44, height: 44, borderRadius: 14, backgroundColor: c.accentSoft, alignItems: 'center', justifyContent: 'center' }}><Icon name="map" size={22} color={c.accent} /></View>
-            <View style={{ flex: 1, gap: 6 }}>
+        const cities = tripCities(item), stamped = earnedStamps([item], journalDate(now));
+        return <Pressable accessibilityRole="button" accessibilityLabel={`Open ${item.title}`} onPress={() => setSelected(item.id)}
+          style={({ pressed }) => ({ borderRadius: radius.lg, backgroundColor: c.paper, borderWidth: 1, borderColor: c.border, padding: 18, gap: 12, opacity: pressed ? 0.85 : 1 })}>
+          <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 12 }}>
+            <View style={{ flex: 1, gap: 4 }}>
               <Text accessibilityRole="header" style={[font.title, { color: c.text }]}>{item.title}</Text>
               <Text style={[font.body, { color: c.muted }]}>{destination}</Text>
+              <Text style={[font.caption, { color: c.muted }]}>{date(item.startDate)} – {date(item.endDate)}</Text>
             </View>
-          </View>
-          <View style={{ gap: 8 }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-              <Icon name="calendar" size={16} color={c.muted} />
-              <Text style={[font.caption, { flex: 1, color: c.text }]}>{date(item.startDate)} – {date(item.endDate)}</Text>
-            </View>
-            <Text style={[font.caption, { color: c.muted, paddingLeft: 26 }]}>{item.days.length} {item.days.length === 1 ? 'day' : 'days'} · {item.photos.length ? `${item.photos.length} ${item.photos.length === 1 ? 'photo' : 'photos'}` : 'No photos yet'}</Text>
-          </View>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingTop: 12, borderTopWidth: 1, borderTopColor: c.border }}>
-            <Pressable accessibilityRole="button" accessibilityLabel={`Open ${item.title}`} onPress={() => setSelected(item.id)} style={({ pressed }) => ({ flex: 1, minHeight: 48, paddingHorizontal: 14, borderRadius: 14, backgroundColor: c.accentSoft, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, opacity: pressed ? 0.7 : 1 })}>
-              <Text style={[font.body, { color: c.accent, fontWeight: '600' }]}>View trip</Text><Icon name="chevron.right" size={14} color={c.accent} />
-            </Pressable>
-            <Pressable accessibilityRole="button" accessibilityLabel={`Delete ${item.title}`} onPress={() => Alert.alert('Delete this local trip?', 'This removes the local itinerary and local copies. Delete any private postcard in Memories first or it will expire after 30 days. Originals stay in Photos.', [{ text: 'Cancel', style: 'cancel' }, { text: 'Delete', style: 'destructive', onPress: () => { void store.remove(item.id).then(() => { const folder = tripDirectory(store.accountId, item.id); if (folder.exists) folder.delete(); }).catch(() => Alert.alert('Could not finish deleting', 'Please try again. Some local copies may remain.')); } }])} style={({ pressed }) => ({ width: 48, minHeight: 48, borderRadius: 14, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}>
-              <Icon name="trash" size={20} color={c.muted} />
+            <Pressable accessibilityRole="button" accessibilityLabel={`Delete ${item.title}`} hitSlop={8} onPress={() => Alert.alert('Delete this local trip?', 'This removes the local itinerary and local copies. Delete any private postcard in Memories first or it will expire after 30 days. Originals stay in Photos.', [{ text: 'Cancel', style: 'cancel' }, { text: 'Delete', style: 'destructive', onPress: () => { void store.remove(item.id).then(() => { const folder = tripDirectory(store.accountId, item.id); if (folder.exists) folder.delete(); }).catch(() => Alert.alert('Could not finish deleting', 'Please try again. Some local copies may remain.')); } }])} style={({ pressed }) => ({ width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}>
+              <Icon name="trash" size={18} color={c.muted} />
             </Pressable>
           </View>
-        </Card>;
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>{cities.slice(0, 5).map(x => stamped.some(s => s.city === x.name) ? <Stamp key={x.name} city={x.label} size={48} /> : <StampSlot key={x.name} city={x.name} size={44} />)}</View>
+          <Hand size={18}>{stamped.length} of {cities.length} {cities.length === 1 ? 'stamp' : 'stamps'}, {item.days.length} {item.days.length === 1 ? 'day' : 'days'}{item.photos.length ? `, ${item.photos.length} ${item.photos.length === 1 ? 'photo' : 'photos'}` : ''}</Hand>
+        </Pressable>;
       }} />
   </Screen>;
 }

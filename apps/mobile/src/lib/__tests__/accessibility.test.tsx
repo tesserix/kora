@@ -36,7 +36,7 @@ test('display size can be changed and reset without resetting sound preferences'
  expect(screen.getByRole('radio', {name: 'Normal text'}).props.accessibilityState.checked).toBe(true);
  expect(screen.getByRole('radio', {name: 'Phone appearance'}).props.accessibilityState.checked).toBe(true);
  expect(screen.getByRole('switch', {name: 'High contrast'}).props.value).toBe(false);
- expect(StyleSheet.flatten(screen.getByText('Your next adventure, made simple.').props.style).color).toBe('#0B2545');
+ expect(StyleSheet.flatten(screen.getByText('Your next adventure, made simple.').props.style).color).toBe('#2B1433');
  expect(screen.getByRole('switch', {name: 'Quiet translation'}).props.value).toBe(true);
  await waitFor(() => {
    const last = jest.mocked(AsyncStorage.setItem).mock.calls.at(-1);
@@ -56,7 +56,7 @@ test('quiet translation and high contrast can be enabled and are remembered',asy
 
 test('onboarding starts with language and keeps optional travel preferences behind one button',async()=>{
  await render(<AccessibilityProvider><StoreProvider accountId="test"><Welcome/></StoreProvider></AccessibilityProvider>);
- expect(screen.getByRole('button',{name:'Start exploring'})).toBeTruthy();
+ expect(screen.getByRole('button',{name:'Start your journey'})).toBeTruthy();
  expect(screen.queryByLabelText('Budget amount')).toBeNull();
  await fireEvent.press(screen.getByRole('button',{name:'Add budget and food preferences'}));
  expect(screen.getByLabelText('Budget amount')).toBeTruthy();
@@ -77,7 +77,7 @@ test('saved display choices restore and unsupported choices fall back to phone s
  await fireEvent.press(screen.getByRole('button', {name: 'Profile settings'}));
  await waitFor(() => expect(screen.getByRole('radio', {name: 'Normal text'}).props.accessibilityState.checked).toBe(true));
  expect(screen.getByRole('radio', {name: 'Dark appearance'}).props.accessibilityState.checked).toBe(true);
- expect(StyleSheet.flatten(screen.getByText('Your next adventure, made simple.').props.style).color).toBe('#EEF4FA');
+ expect(StyleSheet.flatten(screen.getByText('Your next adventure, made simple.').props.style).color).toBe('#F4ECF6');
  await first.unmount();
  jest.mocked(AsyncStorage.getItem).mockResolvedValueOnce(JSON.stringify({textSize: 'huge', appearance: 'sepia'}));
  await render(<AccessibilityProvider><ProfileSettings /></AccessibilityProvider>);

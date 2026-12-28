@@ -4,7 +4,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { AppState } from 'react-native';
 import { useAudioRecorder } from 'expo-audio';
 import * as Speech from 'expo-speech';
-import Talk from '../../app/index';
+import Talk from '../../app/talk';
 import { StoreProvider, useStore, accountStorageKey } from '../store';
 import { session } from '../auth-client';
 import { LANGUAGES } from '../languages';

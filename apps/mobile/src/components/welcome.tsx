@@ -8,6 +8,7 @@ import { BrandHeader, TravelHero } from './travel-brand';
 import { ProfileSettings } from './profile-settings';
 import { Badge, Button, Card, Chip, Icon } from '@/components/ui';
 import { LanguagePicker } from '@/components/language-picker';
+import { Mark } from '@/components/journal';
 import type { SFSymbol } from 'expo-symbols';
 
 import { font, radius, space, touch, useColors } from '@/constants/theme';
@@ -51,8 +52,8 @@ export default function Welcome() {
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}><BrandHeader /><ProfileSettings /></View>
         <TravelHero />
         <View style={{ gap: 8, marginTop: 4 }}>
-          <Text accessibilityRole="header" style={[font.largeTitle, { color: c.text, fontSize: 30 }]}>Make yourself at home.</Text>
-          <Text style={[font.body, { color: c.muted }]}>Start with your language. We’ll help you feel local, wherever you land.</Text>
+          <Text accessibilityRole="header" style={[font.largeTitle, { color: c.text, fontSize: 32, lineHeight: 38 }]}>Every trip becomes a <Mark>journey</Mark>.</Text>
+          <Text style={[font.body, { color: c.muted }]}>Pick your language first. Roamie keeps your stamps, photos and notes, and helps with words and money on the way.</Text>
         </View>
 
         <Section icon="character.bubble.fill" title="Your language">
@@ -106,7 +107,7 @@ export default function Welcome() {
         </View>}
 
         <Button
-          label="Start exploring"
+          label="Start your journey"
           icon="arrow.right"
           disabled={!validCurrency || budgetMinor === null}
           onPress={() => saveProfile({ language, homeCurrency: currency, budgetMinor: budgetMinor ?? 0, diet })}

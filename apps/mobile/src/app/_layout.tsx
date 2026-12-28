@@ -1,5 +1,7 @@
 import { DarkTheme, DefaultTheme, ThemeProvider, useSegments } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
+import { useFonts, YoungSerif_400Regular } from '@expo-google-fonts/young-serif';
+import { Caveat_600SemiBold } from '@expo-google-fonts/caveat';
 import { useEffect, useState } from 'react';
 import { StatusBar, View } from 'react-native';
 import { Text } from '@/components/typography';
@@ -57,5 +59,8 @@ function AppAppearance() {
 }
 
 export default function Layout() {
+  // Fonts are bundled; on failure the app falls back to system type rather than blocking.
+  const [loaded, failed] = useFonts({ YoungSerif_400Regular, Caveat_600SemiBold });
+  if (!loaded && !failed) return null;
   return <AccessibilityProvider><AppAppearance /></AccessibilityProvider>;
 }

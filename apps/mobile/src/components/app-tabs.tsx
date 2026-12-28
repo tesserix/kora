@@ -1,5 +1,4 @@
-import { useRootNavigationState, useRouter } from 'expo-router';
-import { NativeTabs } from 'expo-router/unstable-native-tabs';
+import { Stack, useRootNavigationState, useRouter } from 'expo-router';
 import { useEffect, useRef } from 'react';
 import * as Notifications from 'expo-notifications';
 import { useTrips } from '@/lib/trip-store';
@@ -7,6 +6,7 @@ import { useReminders } from '@/lib/reminder-provider';
 import { reminderTripTarget, reminderGroupTarget } from '@/lib/reminder-target';
 
 import { useColors } from '@/constants/theme';
+import { StackHeader } from '@/components/stack-header';
 
 export default function AppTabs() {
   const c = useColors();
@@ -36,28 +36,13 @@ export default function AppTabs() {
     }
     if (fresh) { handledResponse.current = responseKey; void Notifications.clearLastNotificationResponseAsync().catch(() => {}); }
   }, [navigation?.key, router, response, trips, tripsReady, accountId, reminders]);
+  // No tab bar: home is the trip, everything else opens on a stack with a native back button.
   return (
-    <NativeTabs tintColor={c.accent}>
-      <NativeTabs.Trigger name="index">
-        <NativeTabs.Trigger.Label>Translate</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf="bubble.left.and.bubble.right.fill" md="translate" />
-      </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="trips">
-        <NativeTabs.Trigger.Label>Trips</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf="calendar" md="calendar_month" />
-      </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="wallet">
-        <NativeTabs.Trigger.Label>Budget</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf="wallet.pass.fill" md="account_balance_wallet" />
-      </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="nearby">
-        <NativeTabs.Trigger.Label>Nearby</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf="fork.knife" md="restaurant" />
-      </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="sos">
-        <NativeTabs.Trigger.Label>Help</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf="sos" md="emergency" />
-      </NativeTabs.Trigger>
-    </NativeTabs>
+    <StackHeader.Provider value>
+    <Stack screenOptions={{ headerTransparent: true, headerTitle: '', headerShadowVisible: false, headerBackButtonDisplayMode: 'minimal', headerTintColor: c.accent, contentStyle: { backgroundColor: c.background } }}>
+      <Stack.Screen name="index" options={{ headerShown: false }} />
+      <Stack.Screen name="quick-add" options={{ presentation: 'formSheet', headerShown: false, sheetAllowedDetents: [0.45, 0.8], sheetGrabberVisible: true, contentStyle: { backgroundColor: c.surface } }} />
+    </Stack>
+    </StackHeader.Provider>
   );
 }

@@ -7,7 +7,8 @@ import {
   useAudioRecorder,
 } from 'expo-audio';
 import { File } from 'expo-file-system';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { StackHeader } from '@/components/stack-header';
 import { LiveSpeech, supportsPair } from '@/lib/live-speech';
 import { API_BASE, session } from '@/lib/auth-client';
 import { assertAIConsent, requireAIConsent, sharingBlocked } from '@/lib/ai-consent';
@@ -74,6 +75,7 @@ export default function Talk() {
   const fontScale = useTextScale();
   const { fontScale: phoneFontScale } = useWindowDimensions();
   const insets = useSafeAreaInsets();
+  const underHeader = useContext(StackHeader);
   const focused = useIsFocused();
   const focusedRef = useRef(focused);
   useEffect(() => { focusedRef.current = focused; }, [focused]);
@@ -468,7 +470,7 @@ export default function Talk() {
 
   const header = (
     <>
-      <View style={[styles.header, { paddingTop: insets.top + space.sm }]}>
+      <View style={[styles.header, { paddingTop: insets.top + (underHeader ? (Platform.OS === 'ios' ? 44 : 56) : space.sm) }]}>
         <Text maxFontSizeMultiplier={2} style={[fontScale > 1.3 ? font.title : font.largeTitle, { color: c.text, flex: 1 }]} accessibilityRole="header">
           Translate
         </Text>
@@ -512,9 +514,10 @@ export default function Talk() {
 
       <Segmented disabled={phase !== 'idle'} options={MODES} value={mode} onChange={next => { if (phase === 'idle') setMode(next); }} />
       <View style={{ marginHorizontal: space.md, marginVertical: space.xs, gap: space.xs }}>
-        <View style={{ flexDirection: 'row', justifyContent: 'flex-end', gap: space.xs }}>
-          <OfflineLanguages variant="icon" disabled={phase !== 'idle' || handsFree} />
-          <CommunicationCards compact iconOnly disabled={phase !== 'idle'} />
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm }}>
+          <OfflineLanguages variant="chip" disabled={phase !== 'idle' || handsFree} />
+          <CommunicationCards compact disabled={phase !== 'idle'} />
+          <View style={{ flex: 1 }} />
           <Pressable accessibilityRole="button" accessibilityLabel="About translation shortcuts" accessibilityState={{ expanded: shortcutHelp }} onPress={() => setShortcutHelp(value => !value)} style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.7 : 1 })}><Icon name="info.circle.fill" size={18} color={c.muted} /></Pressable>
         </View>
         {shortcutHelp && <View style={{ padding: space.md, gap: space.sm, borderRadius: radius.md, backgroundColor: c.surface }}>
@@ -546,13 +549,13 @@ export default function Talk() {
         ListHeaderComponent={
           <View style={{ marginHorizontal: -space.md }}>
             {header}
-      <View style={[styles.langBar, { backgroundColor: c.surface, borderColor: c.border }]}>
+      <View style={[styles.langBar, { backgroundColor: c.paper, borderColor: c.border }]}>
         <Pressable accessibilityRole="button"
           accessibilityLabel={`Your language: ${autoMine ? `Auto-detect (${languageName(mine)})` : languageName(mine)}. Change`}
           disabled={busy}
           onPress={() => setPicking('mine')}
           style={({ pressed }) => [styles.langSide, { minHeight: 48, justifyContent: 'center', opacity: pressed ? 0.6 : 1 }]}>
-          <Text maxFontSizeMultiplier={2} style={[font.overline, { color: c.muted }]}>{autoMine ? 'You · auto' : 'You'}</Text>
+          <Text maxFontSizeMultiplier={2} style={[font.caption, { color: c.muted }]}>You speak</Text>
           <Text maxFontSizeMultiplier={2} style={[font.headline, { color: c.text }]} >
             {autoMine ? `Auto · ${languageName(mine)}` : languageName(mine)}
           </Text>
@@ -566,7 +569,7 @@ export default function Talk() {
           disabled={busy}
           onPress={() => setPicking('partner')}
           style={({ pressed }) => [styles.langSide, { minHeight: 48, justifyContent: 'center', alignItems: 'flex-end', opacity: pressed ? 0.6 : 1 }]}>
-          <Text maxFontSizeMultiplier={2} style={[font.overline, { color: c.muted }]}>{autoPartner ? 'Them · auto' : 'Them'}</Text>
+          <Text maxFontSizeMultiplier={2} style={[font.caption, { color: c.muted }]}>They speak</Text>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
             <Text maxFontSizeMultiplier={2} style={[font.headline, { color: partner ? c.text : c.accent, flexShrink: 1 }]} >
               {partner ? languageName(partner) : 'Auto-detect'}

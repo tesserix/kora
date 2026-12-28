@@ -10,6 +10,7 @@ import { useAuth } from '@/lib/auth';
 import { providersFor } from '@/lib/auth-client';
 import { CommunicationCards } from '@/components/communication-cards';
 import { OfflineLanguages } from '@/components/offline-languages';
+import { Mark, StampCluster } from '@/components/journal';
 
 export default function SignIn() {
   const c = useColors(); const insets = useSafeAreaInsets(); const auth = useAuth();
@@ -18,8 +19,9 @@ export default function SignIn() {
   const providers = providersFor(Platform.OS);
   return (
     <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: space.lg, paddingTop: insets.top + space.lg, paddingBottom: insets.bottom + space.lg, gap: space.lg }} style={{ backgroundColor: c.background }}>
+      <StampCluster height={170} />
       <View style={{ gap: space.sm }}>
-        <Text accessibilityRole="header" style={[font.largeTitle, { color: c.text }]}>Your travel mate.</Text>
+        <Text accessibilityRole="header" style={[font.largeTitle, { color: c.text }]}>Every trip becomes a <Mark>journey</Mark>.</Text>
         <Text style={[font.body, { color: c.muted }]}>Sign in to Roamie with an account you already trust.</Text>
       </View>
       <View style={{ flexDirection: 'row', justifyContent: 'center', gap: space.lg }}>

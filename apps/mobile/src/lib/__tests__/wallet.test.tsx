@@ -35,9 +35,8 @@ test('Budget keeps previous purchases and saves manual expenses offline without 
   const view = await render(app);
   expect(await screen.findByText(/Hotel/)).toBeTruthy();
   expect(screen.queryByText(/Apple Pay/i)).toBeNull();
-  expect(screen.getByText(/add card purchases manually/i)).toBeTruthy();
-  expect(screen.getByText('Scan')).toBeTruthy();
-  expect(screen.getByText('Import card statement')).toBeTruthy();
+   expect(screen.getByText('Scan receipt')).toBeTruthy();
+  expect(screen.getByText('Import card')).toBeTruthy();
   await fireEvent.press(screen.getByText('Add expense'));
   const save = () => fireEvent.press(screen.getAllByText('Add expense').at(-1)!);
   await save();
@@ -62,7 +61,7 @@ test('when camera access is denied and the library fails, manual entry stays ava
   }));
   jest.mocked(AsyncStorage.setItem).mockResolvedValue();
   await render(<StoreProvider accountId="offline"><LoadedWallet /></StoreProvider>);
-  await fireEvent.press(await screen.findByText('Scan'));
+  await fireEvent.press(await screen.findByText('Scan receipt'));
   expect(await screen.findByText(/enter the expense manually/i)).toBeTruthy();
   expect(screen.getByLabelText('Amount')).toBeTruthy();
   expect(ImagePicker.launchImageLibraryAsync).toHaveBeenCalledTimes(1);

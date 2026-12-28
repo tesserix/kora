@@ -1,3 +1,4 @@
+import { EMERGENCY } from '@/data/emergency';
 const ZERO = new Set(['JPY', 'KRW', 'VND', 'CLP', 'ISK', 'IDR', 'HUF', 'TWD', 'UGX', 'XAF', 'XOF']);
 const THREE = new Set(['KWD', 'BHD', 'JOD', 'OMR', 'TND', 'LYD', 'IQD']);
 
@@ -39,4 +40,13 @@ export function crossed(beforeMinor: number, afterMinor: number, budgetMinor: nu
   const pct = (v: number) => (v / budgetMinor) * 100;
   const hit = THRESHOLDS.filter((t) => pct(beforeMinor) < t && pct(afterMinor) >= t);
   return hit.length ? hit[hit.length - 1] : null;
+}
+
+const LOCAL: Record<string, string> = { AE: 'AED', AR: 'ARS', AT: 'EUR', AU: 'AUD', BE: 'EUR', BR: 'BRL', CA: 'CAD', CH: 'CHF', CN: 'CNY', DE: 'EUR', DK: 'DKK', EG: 'EGP', ES: 'EUR', FI: 'EUR', FR: 'EUR', GB: 'GBP', GR: 'EUR', HK: 'HKD', ID: 'IDR', IE: 'EUR', IN: 'INR', IT: 'EUR', JP: 'JPY', KH: 'KHR', KR: 'KRW', LK: 'LKR', MX: 'MXN', MY: 'MYR', NL: 'EUR', NO: 'NOK', NP: 'NPR', NZ: 'NZD', PH: 'PHP', PT: 'EUR', SE: 'SEK', SG: 'SGD', TH: 'THB', TR: 'TRY', TW: 'TWD', US: 'USD', VN: 'VND', ZA: 'ZAR' };
+const ALIAS: Record<string, string> = { uk: 'GB', england: 'GB', usa: 'US', us: 'US', 'united states of america': 'US', uae: 'AE', türkiye: 'TR', 'south korea': 'KR', korea: 'KR' };
+/** Local currency for a "City, Country" destination, or undefined when the country isn't known. */
+export function localCurrency(destination: string): string | undefined {
+  const country = destination.slice(destination.lastIndexOf(',') + 1).trim().toLowerCase();
+  const code = ALIAS[country] ?? Object.keys(EMERGENCY).find(k => EMERGENCY[k].name.toLowerCase() === country);
+  return code ? LOCAL[code] : undefined;
 }

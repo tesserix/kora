@@ -1,16 +1,18 @@
 import { SymbolView, type AndroidSymbol, type SFSymbol } from 'expo-symbols';
-import type { ReactNode } from 'react';
+import { useContext, type ReactNode } from 'react';
+import { StackHeader } from './stack-header';
 import { ActivityIndicator, Platform, Pressable, StyleSheet, View, type ColorValue, type ViewStyle } from 'react-native';
 import { Text } from '@/components/typography';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ProfileSettings } from './profile-settings';
-import { font, lift, radius, space, touch, useColors } from '@/constants/theme';
+import { font, fonts, lift, radius, space, touch, useColors } from '@/constants/theme';
 import { playbackVoice, speak, stopSpeaking, useSpeaking } from '@/lib/voice';
 import { useAccessibility } from '@/lib/accessibility';
 
-// iOS tabs float over content; Android tabs reserve their own space.
-export const TAB_CLEARANCE = Platform.OS === 'ios' ? 96 : space.md;
+// No tab bar any more; keep a little room above the home indicator.
+export const TAB_CLEARANCE = space.lg;
+
 
 const MATERIAL_SYMBOLS: Partial<Record<SFSymbol, AndroidSymbol>> = {
   'arrow.left': 'arrow_back',
@@ -65,6 +67,15 @@ const MATERIAL_SYMBOLS: Partial<Record<SFSymbol, AndroidSymbol>> = {
   'slider.horizontal.3': 'tune',
   'sos': 'emergency',
   'speaker.wave.2.fill': 'volume_up',
+  'sparkles': 'auto_awesome',
+  'book.closed.fill': 'menu_book',
+  'note.text': 'edit_note',
+  'receipt': 'receipt_long',
+  'person.crop.circle': 'account_circle',
+  'checkmark.seal.fill': 'verified',
+  'globe': 'public',
+  'printer.fill': 'print',
+  'hand.raised.fill': 'front_hand',
   'square.and.arrow.up': 'share',
   'square.grid.2x2.fill': 'grid_view',
   'stop.fill': 'stop',
@@ -74,6 +85,7 @@ const MATERIAL_SYMBOLS: Partial<Record<SFSymbol, AndroidSymbol>> = {
   'tram.fill': 'tram',
   'trash': 'delete',
   'wallet.pass.fill': 'account_balance_wallet',
+  'person.2.fill': 'group',
   'wave.3.right': 'contactless',
   'waveform': 'record_voice_over',
   'wifi.exclamationmark': 'wifi_off',
@@ -99,15 +111,16 @@ export function Screen({
 }) {
   const c = useColors();
   const insets = useSafeAreaInsets();
+  const underHeader = useContext(StackHeader);
   return (
-    <View style={{ flex: 1, backgroundColor: c.background, paddingTop: insets.top + space.sm }}>
+    <View style={{ flex: 1, backgroundColor: c.background, paddingTop: insets.top + (underHeader ? (Platform.OS === 'ios' ? 44 : 56) : space.sm) }}>
       <View style={styles.header}>
         <View style={{ flex: 1, gap: 2 }}>
           <Text style={[font.largeTitle, { color: c.text }]} accessibilityRole="header">
             {title}
           </Text>
           {subtitle ? (
-            <Text style={[font.body, { color: c.muted }]} >
+            <Text style={{ fontFamily: fonts.hand, fontSize: 20, lineHeight: 24, color: c.accent }}>
               {subtitle}
             </Text>
           ) : null}
@@ -133,12 +146,14 @@ type ButtonProps = {
   busy?: boolean;
   disabled?: boolean;
   style?: ViewStyle;
+  /** Short labels in half-width buttons: shrink a little rather than wrap. */
+  oneLine?: boolean;
 };
 
-export function Button({ label, onPress, icon, kind = 'primary', busy, disabled, style }: ButtonProps) {
+export function Button({ label, onPress, icon, kind = 'primary', busy, disabled, style, oneLine }: ButtonProps) {
   const c = useColors();
-  const bg = kind === 'primary' ? c.accent : kind === 'danger' ? c.danger : c.surface;
-  const fg = kind === 'secondary' ? c.text : c.onAccent;
+  const bg = kind === 'primary' ? c.accent : kind === 'danger' ? c.danger : c.accentSoft;
+  const fg = kind === 'secondary' ? c.accent : c.onAccent;
   return (
     <Pressable
       accessibilityRole="button"
@@ -148,7 +163,6 @@ export function Button({ label, onPress, icon, kind = 'primary', busy, disabled,
       onPress={onPress}
       style={({ pressed }) => [
         styles.button,
-        kind === 'secondary' && { borderWidth: 1, borderColor: c.border },
         { backgroundColor: bg, opacity: disabled ? 0.4 : pressed ? 0.85 : 1 },
         style,
       ]}>
@@ -157,7 +171,7 @@ export function Button({ label, onPress, icon, kind = 'primary', busy, disabled,
       ) : (
         <>
           {icon ? <Icon name={icon} size={18} color={fg} /> : null}
-          <Text style={[font.headline, { color: fg, flexShrink: 1, textAlign: 'center' }]}>{label}</Text>
+          <Text numberOfLines={oneLine ? 1 : undefined} adjustsFontSizeToFit={oneLine} minimumFontScale={0.8} style={[font.headline, { color: fg, flexShrink: 1, textAlign: 'center' }]}>{label}</Text>
         </>
       )}
     </Pressable>
@@ -238,7 +252,7 @@ export function Message({ icon, title, body, action }: { icon?: SFSymbol; title:
   return (
     <View style={styles.message}>
       {icon ? <Badge icon={icon} tint={c.accent} bg={c.accentSoft} size={64} /> : null}
-      <Text maxFontSizeMultiplier={2} style={[font.headline, { color: c.text, textAlign: 'center', fontSize: 19 }]}>{title}</Text>
+      <Text maxFontSizeMultiplier={2} style={[font.title, { color: c.text, textAlign: 'center' }]}>{title}</Text>
       {body ? <Text maxFontSizeMultiplier={2} style={[font.body, { color: c.muted, textAlign: 'center' }]}>{body}</Text> : null}
       {action ? <View style={{ paddingTop: space.sm, alignSelf: 'stretch' }}>{action}</View> : null}
     </View>
@@ -247,7 +261,7 @@ export function Message({ icon, title, body, action }: { icon?: SFSymbol; title:
 
 export function SectionLabel({ children }: { children: string }) {
   const c = useColors();
-  return <Text style={[font.overline, { color: c.muted, paddingHorizontal: space.xs }]}>{children}</Text>;
+  return <Text accessibilityRole="header" style={{ fontFamily: fonts.hand, fontSize: 21, lineHeight: 25, color: c.accent, paddingHorizontal: space.xs }}>{children}</Text>;
 }
 
 export function Segmented<T extends string>({
@@ -318,7 +332,7 @@ const styles = StyleSheet.create({
     flexShrink: 1,
     minWidth: 48,
     minHeight: touch + 4,
-    borderRadius: radius.md,
+    borderRadius: radius.pill,
     flexDirection: 'row',
     gap: space.sm,
     alignItems: 'center',
@@ -326,7 +340,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.lg,
     paddingVertical: 12,
   },
-  iconButton: { width: touch, height: touch, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center' },
+  iconButton: { width: touch, height: touch, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
   chip: {
     minHeight: 48,
     paddingHorizontal: 14,
@@ -337,7 +351,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 6,
   },
-  segmented: { flexDirection: 'row', borderRadius: radius.md, padding: 3, marginHorizontal: space.md },
-  segment: { flex: 1, flexDirection: 'row', gap: 6, alignItems: 'center', justifyContent: 'center', minHeight: touch, paddingHorizontal: space.xs, paddingVertical: space.sm, borderRadius: radius.md - 3 },
+  segmented: { flexDirection: 'row', borderRadius: radius.pill, padding: 3, marginHorizontal: space.md },
+  segment: { flex: 1, flexDirection: 'row', gap: 6, alignItems: 'center', justifyContent: 'center', minHeight: touch, paddingHorizontal: space.xs, paddingVertical: space.sm, borderRadius: radius.pill },
   message: { alignItems: 'center', gap: 12, paddingHorizontal: space.md, paddingVertical: space.xl },
 });

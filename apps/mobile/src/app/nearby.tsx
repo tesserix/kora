@@ -25,7 +25,7 @@ export default function Nearby() {
   const c = useColors();
   const { fontScale } = useWindowDimensions();
   const { profile } = useStore();
-  const here = useHere();
+  const here = useHere({ askOnOpen: false });
   const [kind, setKind] = useState<Kind>('food');
   const [query, setQuery] = useState('');
   const [filters, setFilters] = useState<NearbyFilters>({ ...DEFAULT_NEARBY_FILTERS });
@@ -74,11 +74,12 @@ export default function Nearby() {
 
   let empty;
   if (here.status === 'denied') {
-    empty = <Message icon="location.slash.fill" title="Location is off"
-      body={here.servicesEnabled === false ? 'Turn on your phone’s Location Services, then return and tap Try again.' : 'Allow location for Roamie to see places around you.'}
+    const firstAsk = here.canAskAgain && here.servicesEnabled !== false;
+    empty = <Message icon={firstAsk ? 'location.fill' : 'location.slash.fill'} title={firstAsk ? 'See places around you' : 'Location is off'}
+      body={here.servicesEnabled === false ? 'Turn on your phone’s Location Services, then return and tap Try again.' : firstAsk ? 'Roamie uses your location only to find places near you.' : 'Allow location for Roamie to see places around you.'}
       action={<View style={{ gap: space.sm }}>
         <Button label={here.canAskAgain ? 'Allow location' : 'Open Settings'} onPress={here.canAskAgain ? here.refresh : () => { void Linking.openSettings().catch(() => Alert.alert('Open your phone settings', 'Allow location access for Roamie, then return and tap Try again.')); }} />
-        <Button label="Try again" kind="secondary" onPress={here.refresh} />
+        {firstAsk ? null : <Button label="Try again" kind="secondary" onPress={here.refresh} />}
       </View>} />;
   } else if (here.status === 'error') {
     empty = <Message icon="location.fill" title="Couldn't find where you are" body="Check your connection and location settings, then try again."
@@ -115,17 +116,17 @@ export default function Nearby() {
           <Text style={[font.caption, { color: c.text, flex: 1 }]}>{here.status === 'ready' ? 'Near your current location' : 'Use your location to find places'}</Text>
           <IconButton icon="location.fill" label="Refresh location" onPress={here.refresh} />
         </View>
-        <Text accessibilityRole="header" style={[font.headline, { color: c.text }]}>What do you need?</Text>
+        <Text accessibilityRole="header" style={[font.title, { color: c.text }]}>What do you <Text style={{ backgroundColor: c.mark, color: '#2B1433' }}>need</Text>?</Text>
         <View style={{ gap: space.sm }}>
           {[KINDS.slice(0, 2), KINDS.slice(2)].map((row, i) => <View key={i} style={styles.row}>
             {row.map(k => {
               const selected = kind === k.value;
               return <Pressable key={k.value} accessibilityRole="button" accessibilityLabel={k.label} accessibilityState={{ selected }}
                 onPress={() => { if (!selected) { setKind(k.value); setQuery(''); } }}
-                style={({ pressed }) => [styles.category, { backgroundColor: selected ? c.accent : c.surface, borderColor: selected ? c.accent : c.border, opacity: pressed ? 0.8 : 1 }]}>
-                <Icon name={k.icon} size={22} color={selected ? c.onAccent : c.accent} />
-                <Text style={[font.headline, { color: selected ? c.onAccent : c.text }]}>{k.label}</Text>
-                <Text style={[font.caption, { color: selected ? c.onAccent : c.muted }]}>{k.detail}</Text>
+                style={({ pressed }) => [styles.category, { backgroundColor: selected ? c.paper : c.surface, borderColor: selected ? c.accent : c.border, borderWidth: selected ? 2 : 1, opacity: pressed ? 0.8 : 1 }]}>
+                <Icon name={k.icon} size={22} color={c.accent} />
+                <Text style={[font.headline, { color: selected ? c.accent : c.text }]}>{k.label}</Text>
+                <Text style={[font.caption, { color: c.muted }]}>{k.detail}</Text>
               </Pressable>;
             })}
           </View>)}
