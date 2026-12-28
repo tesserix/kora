@@ -9,7 +9,7 @@ terraform {
 
 provider "aws" {
   region              = var.region
-  allowed_account_ids = [var.account_id]
+  allowed_account_ids = ["838547582458"]
   default_tags { tags = { product = "roamie", environment = var.environment, managed-by = "terraform", component = "identity" } }
 }
 
