@@ -1,0 +1,18 @@
+name: Verify retired development entry points
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/**'
+permissions:
+  contents: read
+jobs:
+  retirement:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Prevent reactivation of retired development workflows
+        run: |
+          test ! -e .github/workflows/aws-development.yml
+          test ! -e .github/workflows/dev-sleep.yml
