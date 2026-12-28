@@ -45,7 +45,7 @@ function Account() {
   useEffect(() => { if (ready) void SplashScreen.hideAsync(); }, [ready]);
   if (!ready) return <TravelLoading><OfflineLanguages variant="shortcut" label="Offline translator" /></TravelLoading>;
   if (!customer) return <SignIn />;
-  return <StoreProvider key={customer.sub} accountId={customer.sub}><DeletionGate><TripsProvider accountId={customer.sub}><RemindersProvider><Root /></RemindersProvider></TripsProvider></DeletionGate></StoreProvider>;
+  return <StoreProvider key={customer.sub} accountId={customer.sub} sync><DeletionGate><TripsProvider accountId={customer.sub} sync><RemindersProvider><Root /></RemindersProvider></TripsProvider></DeletionGate></StoreProvider>;
 }
 
 function AppAppearance() {

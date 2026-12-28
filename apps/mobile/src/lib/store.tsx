@@ -1,6 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { trackEvent } from './analytics';
+import { AppState } from 'react-native';
+import { getRemoteWallet, isConflict, mergeWallet, putRemoteWallet, type WalletMeta } from './journey-sync';
 
 export type Diet = 'none' | 'vegetarian' | 'vegan' | 'jain' | 'pescatarian' | 'halal' | 'kosher';
 
@@ -47,16 +49,26 @@ export const accountStorageKey = (accountId: string) => `roamie.v2.auth.tesserix
 const EMPTY: State = { profile: null, expenses: [], talkPartner: null, talkLanguage: null, talkPair: null };
 const Ctx = createContext<Store | null>(null);
 
-export function StoreProvider({ children, accountId }: { children: ReactNode; accountId: string }) {
+export function StoreProvider({ children, accountId, sync: syncEnabled = false }: { children: ReactNode; accountId: string; sync?: boolean }) {
   const key = accountStorageKey(accountId);
   const [state, setState] = useState<State>(EMPTY);
   const [ready, setReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0), [saveAttempt, setSaveAttempt] = useState(0);
   const writes = useRef(Promise.resolve());
+  const current = useRef<State>(EMPTY), meta = useRef<WalletMeta>({}), syncing = useRef<Promise<void> | null>(null);
+  const [syncTick, setSyncTick] = useState(0);
+  useEffect(() => { current.current = state; }, [state]);
+  const metaKey = `${key}.sync`;
+  const touch = useCallback((removed?: string) => {
+    meta.current = { ...meta.current, dirty: true, removed: removed ? [...(meta.current.removed ?? []), removed].slice(-200) : meta.current.removed };
+    AsyncStorage.setItem(metaKey, JSON.stringify(meta.current)).catch(() => {});
+    setSyncTick(n => n + 1);
+  }, [metaKey]);
 
   useEffect(() => {
     let mounted = true;
+    AsyncStorage.getItem(metaKey).then(raw => { const m: unknown = raw ? JSON.parse(raw) : {}; if (m && typeof m === 'object' && !Array.isArray(m)) meta.current = m as WalletMeta; }).catch(() => {});
     AsyncStorage.getItem(key)
       .then(raw => {
         const saved: State = raw ? JSON.parse(raw) : EMPTY;
@@ -67,7 +79,7 @@ export function StoreProvider({ children, accountId }: { children: ReactNode; ac
       })
       .catch(() => { if (mounted) setError('We could not open your saved wallet. Your data has not been changed.'); });
     return () => { mounted = false; };
-  }, [key, attempt]);
+  }, [key, metaKey, attempt]);
 
   useEffect(() => {
     if (!ready) return;
@@ -78,13 +90,46 @@ export function StoreProvider({ children, accountId }: { children: ReactNode; ac
     return () => { mounted = false; };
   }, [ready, state, key, saveAttempt]);
 
+  // Profile and expenses sync with the server; conversation languages stay on this phone.
+  const sync = useCallback(() => {
+    if (syncing.current) return syncing.current;
+    const run = (async () => {
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const remote = await getRemoteWallet();
+        const mine = { profile: current.current.profile, expenses: current.current.expenses };
+        if (remote && remote.revision === meta.current.revision && !meta.current.dirty) return;
+        const theirs = (remote?.wallet ?? { profile: null, expenses: [] }) as typeof mine;
+        const merged = remote ? mergeWallet(mine, { profile: theirs.profile ?? null, expenses: Array.isArray(theirs.expenses) ? theirs.expenses : [] }, meta.current, !!meta.current.dirty) : mine;
+        if (JSON.stringify(merged) !== JSON.stringify(mine)) setState(s => ({ ...s, ...merged }));
+        try {
+          const saved = await putRemoteWallet(merged, remote?.revision);
+          meta.current = { revision: saved.revision };
+          await AsyncStorage.setItem(metaKey, JSON.stringify(meta.current));
+          return;
+        } catch (e) { if (!isConflict(e)) throw e; }
+      }
+    })().catch(() => {});
+    syncing.current = run.finally(() => { syncing.current = null; });
+    return syncing.current;
+  }, [metaKey]);
+
+  useEffect(() => {
+    if (!ready || !syncEnabled) return;
+    const timer = setTimeout(() => { void sync(); }, syncTick ? 1500 : 0);
+    return () => clearTimeout(timer);
+  }, [ready, sync, syncTick, syncEnabled]);
+  useEffect(() => {
+    const listener = AppState.addEventListener('change', s => { if (s === 'active') setSyncTick(n => n + 1); });
+    return () => listener.remove();
+  }, []);
+
   const retry = useCallback(() => {
     setError(null);
     if (ready) setSaveAttempt(value => value + 1);
     else setAttempt(value => value + 1);
   }, [ready]);
 
-  const saveProfile = useCallback((profile: Profile) => setState((s) => ({ ...s, profile })), []);
+  const saveProfile = useCallback((profile: Profile) => { setState((s) => ({ ...s, profile })); touch(); }, [touch]);
   const addExpense = useCallback(
     (e: Omit<Expense, 'id' | 'at'> & { at?: string }) => {
       trackEvent('expense_added', { category: e.category, currency: e.currency });
@@ -92,12 +137,13 @@ export function StoreProvider({ children, accountId }: { children: ReactNode; ac
         ...s,
         expenses: [{ ...e, id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, at: e.at ?? new Date().toISOString() }, ...s.expenses],
       }));
+      touch();
     },
-    [],
+    [touch],
   );
   const removeExpense = useCallback(
-    (id: string) => setState((s) => ({ ...s, expenses: s.expenses.filter((e) => e.id !== id) })),
-    [],
+    (id: string) => { setState((s) => ({ ...s, expenses: s.expenses.filter((e) => e.id !== id) })); touch(id); },
+    [touch],
   );
   const setTalkPartner = useCallback((talkPartner: string | null) => setState((s) => ({ ...s, talkPartner })), []);
   const setTalkLanguage = useCallback((talkLanguage: string | null) => setState((s) => ({ ...s, talkLanguage })), []);
@@ -105,8 +151,10 @@ export function StoreProvider({ children, accountId }: { children: ReactNode; ac
   const clearAll = useCallback(async () => {
     await writes.current;
     await AsyncStorage.removeItem(key);
+    await AsyncStorage.removeItem(metaKey);
+    meta.current = {};
     setState(EMPTY);
-  }, [key]);
+  }, [key, metaKey]);
 
   const value = useMemo(
     () => ({ ...state, ready, error, retry, saveProfile, addExpense, removeExpense, setTalkPartner, setTalkLanguage, setTalkPair, clearAll }),

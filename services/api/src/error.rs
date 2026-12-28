@@ -15,6 +15,8 @@ pub enum Error {
     BudgetChanged,
     #[error("profile changed")]
     ProfileChanged,
+    #[error("journey changed")]
+    JourneyChanged,
     #[error("account conflict")]
     Conflict,
     #[error("storage unavailable")]
@@ -60,6 +62,11 @@ impl IntoResponse for Error {
                 StatusCode::CONFLICT,
                 "profile_changed",
                 "Save or refresh your travel preferences before continuing.".into(),
+            ),
+            Error::JourneyChanged => (
+                StatusCode::CONFLICT,
+                "journey_changed",
+                "This changed on another device. Refresh before saving again.".into(),
             ),
             Error::Conflict => (
                 StatusCode::CONFLICT,
