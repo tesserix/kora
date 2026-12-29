@@ -83,6 +83,7 @@
     "css-select": {
       "domutils": "4.1.2"
     },
+    "node-forge": "1.5.0",
     "zod": "4.6.6",
     "query-string": {
       ".": "9.4.1",
