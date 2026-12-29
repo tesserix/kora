@@ -5,7 +5,7 @@ import { session, type AuthConfig } from '../auth-client';
 jest.mock('expo-secure-store', () => ({ getItemAsync: jest.fn(), setItemAsync: jest.fn(), deleteItemAsync: jest.fn() }));
 jest.mock('expo-auth-session', () => ({ ...jest.requireActual<object>('expo-auth-session/build/TokenRequest'), TokenTypeHint: { RefreshToken: 'refresh_token' } }));
 
-const config: AuthConfig = { provider: 'cognito', issuer: 'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_ziaXoE5Ax', authorizationEndpoint: 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/authorize', tokenEndpoint: 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/token', clientIds: { ios: 'ios-client', android: 'android-client' }, providers:{google:'Google' } };
+const config: AuthConfig = { provider: 'cognito', issuer: 'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_1IHGnbfVY', authorizationEndpoint: 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/authorize', tokenEndpoint: 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/token', clientIds: { ios: 'ios-client', android: 'android-client' }, providers:{google:'Google' } };
 const originalFetch = global.fetch;
 beforeEach(async () => {
   jest.clearAllMocks();

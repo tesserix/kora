@@ -98,7 +98,7 @@ export const COGNITO_IDENTITY_PROVIDERS: Record<Provider, string> = { google: 'G
 // The pool each build trusts is fixed at build time, so the API cannot redirect sign-in elsewhere.
 // Production requires an explicit issuer. The development defaults are for local builds.
 export const COGNITO = {
-  issuer: process.env.EXPO_PUBLIC_COGNITO_ISSUER ?? 'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_ziaXoE5Ax',
+  issuer: process.env.EXPO_PUBLIC_COGNITO_ISSUER ?? 'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_1IHGnbfVY',
   hostedOrigin: process.env.EXPO_PUBLIC_COGNITO_HOSTED_ORIGIN ?? 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com',
 };
 

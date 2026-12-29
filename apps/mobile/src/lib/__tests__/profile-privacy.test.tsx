@@ -13,7 +13,7 @@ jest.mock('react-native-safe-area-context', () => ({useSafeAreaInsets:()=>({top:
 jest.mock('../store', () => ({useStore:()=>({clearAll:jest.fn()})}));
 jest.mock('expo-notifications', () => ({cancelAllScheduledNotificationsAsync:jest.fn(async()=>{})}));
 
-const config: AuthConfig = {provider: 'cognito', issuer: 'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_ziaXoE5Ax', authorizationEndpoint: 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/authorize', tokenEndpoint: 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/token',clientIds:{ios:'ios',android:'android'},providers:{google:'Google',apple:'SignInWithApple'}};
+const config: AuthConfig = {provider: 'cognito', issuer: 'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_1IHGnbfVY', authorizationEndpoint: 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/authorize', tokenEndpoint: 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/token',clientIds:{ios:'ios',android:'android'},providers:{google:'Google',apple:'SignInWithApple'}};
 const previousAuth = process.env.EXPO_PUBLIC_AUTH_ENABLED;
 const originalFetch = global.fetch;
 

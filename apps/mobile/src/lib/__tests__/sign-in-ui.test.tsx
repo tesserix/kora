@@ -16,7 +16,7 @@ jest.mock('@expo/vector-icons/FontAwesome',()=>({__esModule:true,default:()=>nul
 test.each<typeof Platform.OS>(['ios', 'android'])('%s shows only supported social providers',async(platform)=>{
  jest.replaceProperty(Platform,'OS',platform);
  await session.clear();
- global.fetch=jest.fn<typeof fetch>().mockResolvedValue({ok:true,json:async()=>({provider: 'cognito', issuer: 'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_ziaXoE5Ax', authorizationEndpoint: 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/authorize', tokenEndpoint: 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/token',clientIds:{ios:'ios',android:'android'},providers:{google:'Google',apple:'SignInWithApple',facebook:'f'}})} as Response);
+ global.fetch=jest.fn<typeof fetch>().mockResolvedValue({ok:true,json:async()=>({provider: 'cognito', issuer: 'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_1IHGnbfVY', authorizationEndpoint: 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/authorize', tokenEndpoint: 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/token',clientIds:{ios:'ios',android:'android'},providers:{google:'Google',apple:'SignInWithApple',facebook:'f'}})} as Response);
  await render(<AuthProvider><SignIn/></AuthProvider>);
  const google=await screen.findByRole('button',{name:'Continue with Google'});
  expect(google.props.accessibilityState.disabled).not.toBe(true);
@@ -39,7 +39,7 @@ test('offline translator remains reachable when sign-in cannot connect', async (
 test.each<typeof Platform.OS>(['ios', 'android'])('%s keeps account privacy actions out of sign-in', async platform => {
  jest.replaceProperty(Platform, 'OS', platform);
  await session.clear();
- global.fetch = jest.fn<typeof fetch>().mockResolvedValue({ok:true,json:async()=>({provider: 'cognito', issuer: 'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_ziaXoE5Ax', authorizationEndpoint: 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/authorize', tokenEndpoint: 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/token',clientIds:{ios:'ios',android:'android'},providers:{google:'Google',apple:'SignInWithApple'}})} as Response);
+ global.fetch = jest.fn<typeof fetch>().mockResolvedValue({ok:true,json:async()=>({provider: 'cognito', issuer: 'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_1IHGnbfVY', authorizationEndpoint: 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/authorize', tokenEndpoint: 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/token',clientIds:{ios:'ios',android:'android'},providers:{google:'Google',apple:'SignInWithApple'}})} as Response);
  await render(<AuthProvider><SignIn /></AuthProvider>);
  await screen.findByRole('button', {name:'Continue with email'});
  expect(screen.queryByRole('link', {name:'Privacy policy'})).toBeNull();
@@ -50,7 +50,7 @@ test.each<[typeof Platform.OS, string, string]>([
 ])('%s %s selects the provider directly with PKCE and the registered callback',async(platform,provider,id)=>{
  jest.replaceProperty(Platform,'OS',platform);
  await session.clear();
- global.fetch=jest.fn<typeof fetch>().mockResolvedValue({ok:true,json:async()=>({provider: 'cognito', issuer: 'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_ziaXoE5Ax', authorizationEndpoint: 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/authorize', tokenEndpoint: 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/token',clientIds:{ios:'ios',android:'android'},providers:{google:'Google',apple:'SignInWithApple',facebook:'f'}})} as Response);
+ global.fetch=jest.fn<typeof fetch>().mockResolvedValue({ok:true,json:async()=>({provider: 'cognito', issuer: 'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_1IHGnbfVY', authorizationEndpoint: 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/authorize', tokenEndpoint: 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/token',clientIds:{ios:'ios',android:'android'},providers:{google:'Google',apple:'SignInWithApple',facebook:'f'}})} as Response);
  await render(<AuthProvider><SignIn/></AuthProvider>);
  await fireEvent.press(await screen.findByRole('button',{name:'Continue with '+provider[0].toUpperCase()+provider.slice(1)}));
  const request=jest.mocked(AuthSession.AuthRequest).mock.results.at(-1)?.value as {promptAsync:ReturnType<typeof jest.fn>};
@@ -73,7 +73,7 @@ test('offline communication cards remain available when sign-in cannot connect',
 test.each<typeof Platform.OS>(['ios', 'android'])('%s supports hosted email and password sign-in with PKCE', async platform => {
  jest.replaceProperty(Platform, 'OS', platform);
  await session.clear();
- global.fetch = jest.fn<typeof fetch>().mockResolvedValue({ok:true,json:async()=>({provider: 'cognito', issuer: 'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_ziaXoE5Ax', authorizationEndpoint: 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/authorize', tokenEndpoint: 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/token',clientIds:{ios:'ios',android:'android'},providers:{google:'Google',apple:'SignInWithApple'}})} as Response);
+ global.fetch = jest.fn<typeof fetch>().mockResolvedValue({ok:true,json:async()=>({provider: 'cognito', issuer: 'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_1IHGnbfVY', authorizationEndpoint: 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/authorize', tokenEndpoint: 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/token',clientIds:{ios:'ios',android:'android'},providers:{google:'Google',apple:'SignInWithApple'}})} as Response);
  await render(<AuthProvider><SignIn/></AuthProvider>);
  const email = await screen.findByRole('button', {name:'Continue with email'});
  await waitFor(() => expect(email.props.accessibilityState?.disabled).not.toBe(true));

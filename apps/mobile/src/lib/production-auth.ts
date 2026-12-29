@@ -1,7 +1,7 @@
 import type { AuthConfig } from './auth-client';
 
 const origin = 'https://login-roamie.tesserix.app';
-const developmentPool = 'ap-south-1_ziaXoE5Ax';
+const developmentPool = 'ap-south-1_1IHGnbfVY';
 
 export function trustedProductionLogin(config: AuthConfig, pinnedIssuer: string | undefined): boolean {
   return !!pinnedIssuer

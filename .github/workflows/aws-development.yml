@@ -175,7 +175,7 @@ jobs:
           import json
           config = json.load(open('/tmp/roamie-auth-config.json'))
           assert config['provider'] == 'cognito'
-          assert config['issuer'] == 'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_ziaXoE5Ax'
+          assert config['issuer'] == 'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_1IHGnbfVY'
           assert config['providers']['google'] == 'Google'
           assert config['tokenEndpoint'] == 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/token'
           PYCODE

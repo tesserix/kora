@@ -27,7 +27,7 @@ jest.mock('expo-router', () => ({ useIsFocused: () => false }));
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
 jest.mock('@expo/vector-icons/FontAwesome', () => ({ __esModule: true, default: () => null }));
 
-const config = { provider: 'cognito', issuer: 'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_ziaXoE5Ax', authorizationEndpoint: 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/authorize', tokenEndpoint: 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/token', clientIds: { ios: 'ios', android: 'android' }, providers:{google:'Google' } };
+const config = { provider: 'cognito', issuer: 'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_1IHGnbfVY', authorizationEndpoint: 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/authorize', tokenEndpoint: 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/token', clientIds: { ios: 'ios', android: 'android' }, providers:{google:'Google' } };
 function Who() { const { ready, customer } = useAuth(); return <Text>{ready ? customer?.email ?? 'signed out' : 'loading'}</Text>; }
 
 beforeEach(async () => {
@@ -130,7 +130,7 @@ test('signing out discards a pending sign-in before a later cold-start redirect'
 
 test('Cognito Google sign-in uses PKCE and resumes through its hosted token endpoint', async () => {
   const hosted='https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com';
-  const cognito={...config,provider:'cognito',issuer:'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_ziaXoE5Ax',providers:{google:'Google'},authorizationEndpoint:`${hosted}/oauth2/authorize`,tokenEndpoint:`${hosted}/oauth2/token`};
+  const cognito={...config,provider:'cognito',issuer:'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_1IHGnbfVY',providers:{google:'Google'},authorizationEndpoint:`${hosted}/oauth2/authorize`,tokenEndpoint:`${hosted}/oauth2/token`};
   global.fetch=jest.fn<typeof fetch>(async input=>String(input).endsWith('/v1/auth/me')
     ? {ok:true,status:200,json:async()=>({sub:'traveller',email:'traveller@example.com',name:'Traveller'})} as Response
     : {ok:true,status:200,json:async()=>cognito} as Response);
