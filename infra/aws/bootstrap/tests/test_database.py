@@ -86,17 +86,44 @@ def test_replaying_initialization_preserves_existing_passwords(database):
         "synthetic-runtime-only",
         "synthetic-console-only",
     )
+    with connect(names.runtime, "synthetic-runtime-only", names.database) as runtime:
+        assert runtime.execute("SELECT current_user").fetchone() == (names.runtime,)
+
+
+def test_production_never_rotates_existing_passwords(database):
+    admin, connect, names = database
+    passwords = (
+        "synthetic-owner-only",
+        "synthetic-runtime-only",
+        "synthetic-console-only",
+    )
+    initialize_database(admin, connect, names, *passwords, stage="production")
     with pytest.raises(psycopg.OperationalError):
         initialize_database(
             admin,
             connect,
             names,
-            "synthetic-owner-only",
+            passwords[0],
             "different-password",
-            "synthetic-console-only",
+            passwords[2],
+            stage="production",
         )
     with connect(names.runtime, "synthetic-runtime-only", names.database) as runtime:
         assert runtime.execute("SELECT current_user").fetchone() == (names.runtime,)
+
+
+def test_development_realigns_leftover_roles_to_the_stored_passwords(database):
+    admin, connect, names = database
+    initialize_database(
+        admin, connect, names, "old-owner", "old-runtime", "old-console"
+    )
+    initialize_database(
+        admin, connect, names, "new-owner", "new-runtime", "new-console"
+    )
+    with connect(names.runtime, "new-runtime", names.database) as runtime:
+        assert runtime.execute("SELECT current_user").fetchone() == (names.runtime,)
+    with pytest.raises(psycopg.OperationalError):
+        connect(names.runtime, "old-runtime", names.database)
 
 
 def test_existing_unowned_roles_are_never_adopted_or_modified(database):

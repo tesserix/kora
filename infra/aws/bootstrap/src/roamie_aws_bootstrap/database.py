@@ -73,6 +73,13 @@ def initialize_database(
                         sql.Identifier(role), sql.Literal(marker)
                     )
                 )
+            elif stage == "development":
+                # Dev is rebuilt from scratch; SSM holds the only copy, so realign leftover roles.
+                admin.execute(
+                    sql.SQL("ALTER ROLE {} PASSWORD {}").format(
+                        sql.Identifier(role), sql.Literal(password)
+                    )
+                )
             else:
                 with connect(role, password, "postgres") as verification:
                     verification.execute("SELECT 1")
