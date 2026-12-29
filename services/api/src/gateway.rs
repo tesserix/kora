@@ -151,7 +151,7 @@ impl Gateway {
         };
         anyhow::ensure!(
             origin == "http://roamie-ai.agentgateway-system.svc.cluster.local:8080",
-            "AI_GATEWAY_ORIGIN must be the private Roamie gateway"
+            "AI_GATEWAY_ORIGIN must be the private Kora gateway"
         );
         Ok(Some(Self {
             http: reqwest::Client::builder()

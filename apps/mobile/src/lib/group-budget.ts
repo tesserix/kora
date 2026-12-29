@@ -241,7 +241,7 @@ export function reminderUrl(
   if (channel === "email") {
     if (!/^[^\s@,;?&#]+@[^\s@,;?&#]+\.[^\s@,;?&#]+$/.test(contact))
       throw new Error("Add a valid email address first.");
-    return `mailto:${encodeURIComponent(contact)}?subject=${encodeURIComponent("Roamie trip expense reminder")}&body=${encodeURIComponent(message)}`;
+    return `mailto:${encodeURIComponent(contact)}?subject=${encodeURIComponent("Kora trip expense reminder")}&body=${encodeURIComponent(message)}`;
   }
   if (!/^\+[1-9]\d{6,14}$/.test(contact))
     throw new Error(
@@ -252,5 +252,5 @@ export function reminderUrl(
 export function reminderText(group: Group, debt: Debt): string {
   const name = (id: string) =>
     group.participants.find((x) => x.id === id)?.name ?? "a traveller";
-  return `Hi ${name(debt.fromId)}, a friendly reminder for ${group.title}: ${groupFormat(debt.amountMinor, debt.currency)} remains recorded as owed to ${name(debt.toId)}. Please check the Roamie group and record any repayment already made. Thank you!`;
+  return `Hi ${name(debt.fromId)}, a friendly reminder for ${group.title}: ${groupFormat(debt.amountMinor, debt.currency)} remains recorded as owed to ${name(debt.toId)}. Please check the Kora group and record any repayment already made. Thank you!`;
 }

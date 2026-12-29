@@ -1,6 +1,6 @@
 # Hardened Expedia recommendations MCP
 
-A Roamie-owned implementation of the four recommendation tools in
+A Kora-owned implementation of the four recommendation tools in
 [Expedia's official server](https://github.com/ExpediaGroup/expedia-travel-recommendations-mcp),
 reviewed at upstream commit `64cdfb15525bb2e4146ddf1be708693f91c110a2`.
 This is a derivative integration candidate, not a deployment or Expedia partner
@@ -34,7 +34,7 @@ exists.
   end-user JWT verification. Any private or user-specific capability requires
   verified caller context and object-level authorization before addition.
 - Gateway JWT authorization and workload/waypoint Ambient mTLS policies must
-  restrict the route to approved Roamie callers before deployment. A pod CIDR
+  restrict the route to approved Kora callers before deployment. A pod CIDR
   is not a substitute for a workload identity policy. Do not expose this directly
   through public Ingress or NodePort.
 - Upstream host and four GET paths are fixed. One `X-API-KEY` authentication

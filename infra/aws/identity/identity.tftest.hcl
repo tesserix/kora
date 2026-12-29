@@ -7,7 +7,7 @@ run "dedicated_minimum_cost_dev_identity" {
   command = plan
   assert {
     condition     = aws_cognito_user_pool.users.name == "roamie-development-users" && aws_cognito_user_pool.users.user_pool_tier == "LITE"
-    error_message = "Roamie must own a separate minimum-tier dev user pool."
+    error_message = "Kora must own a separate minimum-tier dev user pool."
   }
   assert {
     condition     = aws_cognito_user_pool.users.deletion_protection == "ACTIVE"
@@ -130,7 +130,7 @@ run "production_mobile_contract_and_waf" {
     values = { account_id = "838547582458" }
   }
   assert {
-    condition     = length(aws_wafv2_web_acl_association.mobile) == 1 && alltrue([for c in aws_cognito_user_pool_client.clients : !c.generate_secret && toset(c.allowed_oauth_flows) == toset(["code"]) && toset(c.callback_urls) == toset(["roamie:/auth/callback"])])
+    condition     = length(aws_wafv2_web_acl_association.mobile) == 1 && alltrue([for c in aws_cognito_user_pool_client.clients : !c.generate_secret && toset(c.allowed_oauth_flows) == toset(["code"]) && toset(c.callback_urls) == toset(["kora:/auth/callback"])])
     error_message = "Production requires the regional WAF and code-only native clients."
   }
 }
@@ -165,7 +165,7 @@ run "development_ios_apple_login" {
   command = plan
   assert {
     condition     = length(aws_cognito_identity_provider.apple) == 1 && contains(aws_cognito_user_pool_client.clients["ios"].supported_identity_providers, "SignInWithApple") && aws_ssm_parameter.contract["apple-enabled"].value == "true"
-    error_message = "Roamie development must publish Apple login and enable it for iOS."
+    error_message = "Kora development must publish Apple login and enable it for iOS."
   }
 }
 run "production_login_domain" {

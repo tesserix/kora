@@ -1,4 +1,4 @@
-# Roamie: product brief
+# Kora: product brief
 
 ## Delivery priority and implementation status
 
@@ -20,9 +20,9 @@ they can eat, and knowing what to do in an emergency.
 
 ## Free with social sign-in
 
-Roamie remains free, with no subscriptions, ads or in-app payments. Customers use
-Google on both mobile platforms, or Apple on iOS. There is no Roamie
-username/password signup. Roamie's own Amazon Cognito user pool owns customer identity.
+Kora remains free, with no subscriptions, ads or in-app payments. Customers use
+Google on both mobile platforms, or Apple on iOS. There is no Kora
+username/password signup. Kora's own Amazon Cognito user pool owns customer identity.
 
 - Local wallet data and conversations remain on the device, separated by account.
   Connected trip preferences, verified accounts, shared trip records and audit history
@@ -50,7 +50,7 @@ The first-run setup takes three questions (under 60 seconds), and every answer c
 
 ## Simple by default: the design rules
 
-Roamie is used by tired people on a street corner, so simplicity is a requirement. These
+Kora is used by tired people on a street corner, so simplicity is a requirement. These
 rules are part of the Definition of Done for every UI story.
 
 - **Keep navigation direct.** Trip planning and the manager live in Trips; avoid a
@@ -60,7 +60,7 @@ rules are part of the Definition of Done for every UI story.
 - **One primary action per screen.** Everything else is visually secondary.
 - **Infer, don't ask.** The country comes from location, the partner language from the
   country, the currency from the country, and the daily allowance from the budget.
-  Anything Roamie infers is shown, and one tap changes it.
+  Anything Kora infers is shown, and one tap changes it.
 - **Plain words.** The UI never shows jargon such as "source/target language",
   "aggregator", "consent token" or "category split". It says "Connect your card
   (read-only)", "You have $42 left today", "Tap and talk".
@@ -81,10 +81,10 @@ In Google Translate conversation mode you pick two languages, tap the matching m
 fix things every time the other person answers in a different language or dialect. With
 a shopkeeper that is fiddly. At a hospital counter it is stressful.
 
-### How Roamie works
+### How Kora works
 
 - The user sets **one** language, *mine*. There are no other settings.
-- Roamie listens to each utterance and **detects its language automatically**.
+- Kora listens to each utterance and **detects its language automatically**.
   - If it is **not mine**, it translates into mine. That language becomes the
     *partner language*.
   - If it **is mine**, it translates into the **most recent partner language**.
@@ -123,7 +123,7 @@ three or more languages are out of scope.
 - Spending comes from three sources:
   1. **Read-only account link (MVP 2)** via a licensed open-banking or account-aggregator
      provider, such as Basiq (Australia CDR), Plaid (US), TrueLayer (UK/EU) or Setu
-     (India AA). Roamie receives transactions **read-only**. It **never** sees or stores
+     (India AA). Kora receives transactions **read-only**. It **never** sees or stores
      a card number, CVV, or bank password, and it can never initiate a payment.
   2. **Receipt snap (MVP 2)**: photograph a receipt and Gemini extracts the merchant, amount,
      currency and category. The user confirms before it is saved.
@@ -144,7 +144,7 @@ three or more languages are out of scope.
   profile and the remaining budget**: open now, distance, rating, and diet fit.
 - Each card gives *why it matches* in a short line: "Vegan options · $$ · open till 22:00
   · 400 m".
-- One tap hands off to Maps for directions. Roamie does not book anything in v1.
+- One tap hands off to Maps for directions. Kora does not book anything in v1.
 - The **allergy card** is the user's allergies translated into the local language, and
   it is available offline.
 

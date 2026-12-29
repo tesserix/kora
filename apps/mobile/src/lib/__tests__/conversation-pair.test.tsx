@@ -34,7 +34,7 @@ test.each(languagePairs)('%s / %s survives reopening and translates the other sp
   jest.spyOn(session, 'accessToken').mockResolvedValue('test-token');
   const key = accountStorageKey('conversation-test');
   const storage = new Map([[key, JSON.stringify({ profile: { language: partner, homeCurrency: 'INR', budgetMinor: 0, diet: 'none' }, talkPartner: partner, talkLanguage: null, expenses: [] })]]);
-  jest.mocked(AsyncStorage.getItem).mockImplementation(async name => name.startsWith('roamie.ai-consent.') ? 'allowed' : storage.get(name) ?? null);
+  jest.mocked(AsyncStorage.getItem).mockImplementation(async name => name.startsWith('kora.ai-consent.') ? 'allowed' : storage.get(name) ?? null);
   jest.mocked(AsyncStorage.setItem).mockImplementation(async (name, value) => { storage.set(name, value); });
   jest.mocked(Speech.speak).mockImplementation((_text, options) => { options?.onDone?.(); });
   const replies = [
@@ -65,7 +65,7 @@ test.each(['tap-to-talk', 'hands-free'].flatMap(mode => ['alternating', 'same sp
   jest.spyOn(session, 'current').mockReturnValue({ sub: 'conversation-test', name: 'Test traveller', email: 'test@example.invalid' });
   jest.spyOn(session, 'accessToken').mockResolvedValue('test-token');
   const storage = new Map([[accountStorageKey('conversation-test'), JSON.stringify({ profile: { language: 'bn', homeCurrency: 'INR', budgetMinor: 0, diet: 'none' }, talkPartner: 'bn', talkLanguage: null, expenses: [] })]]);
-  jest.mocked(AsyncStorage.getItem).mockImplementation(async name => name.startsWith('roamie.ai-consent.') ? 'allowed' : storage.get(name) ?? null);
+  jest.mocked(AsyncStorage.getItem).mockImplementation(async name => name.startsWith('kora.ai-consent.') ? 'allowed' : storage.get(name) ?? null);
   jest.mocked(AsyncStorage.setItem).mockImplementation(async (name, value) => { storage.set(name, value); });
   const samples = [
     ['en', 'Where is the station?', 'স্টেশন কোথায়?'],
@@ -126,7 +126,7 @@ test.each(['tap-to-talk', 'hands-free'].flatMap(mode => ['alternating', 'same sp
 test.each<[string, string | null, number]>([['selected', 'bn', 0], ['not yet detected', null, 1]])('identical languages with %s source require correction instead of echoing Bengali', async (_name, talkLanguage, calls) => {
   jest.spyOn(session, 'current').mockReturnValue({ sub: 'conversation-test', name: 'Test traveller', email: 'test@example.invalid' });
   jest.spyOn(session, 'accessToken').mockResolvedValue('test-token');
-  jest.mocked(AsyncStorage.getItem).mockImplementation(async name => name.startsWith('roamie.ai-consent.') ? 'allowed' : JSON.stringify({ profile: { language: 'bn', homeCurrency: 'INR', budgetMinor: 0, diet: 'none' }, talkPartner: 'bn', talkLanguage, expenses: [] }));
+  jest.mocked(AsyncStorage.getItem).mockImplementation(async name => name.startsWith('kora.ai-consent.') ? 'allowed' : JSON.stringify({ profile: { language: 'bn', homeCurrency: 'INR', budgetMinor: 0, diet: 'none' }, talkPartner: 'bn', talkLanguage, expenses: [] }));
   const fetch = jest.fn<typeof global.fetch>().mockResolvedValue({ ok: true, status: 200, json: async () => ({ mine: 'bn', partner: 'bn', detected: 'bn', fromMe: true, transcript: 'স্টেশন কোথায়?', translation: 'স্টেশন কোথায়?', target: 'bn', sameLanguage: true }) } as Response);
   global.fetch = fetch;
   jest.mocked(Speech.speak).mockClear();

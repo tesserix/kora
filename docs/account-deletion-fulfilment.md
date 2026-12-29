@@ -1,4 +1,4 @@
-# Roamie account-deletion fulfilment
+# Kora account-deletion fulfilment
 
 Owner: sales@tesserix.app. The product owner approved manual fulfilment and email
 confirmation within 30 days on 21 October 2026. An in-app submission is sufficient;
@@ -36,9 +36,9 @@ ORDER BY due_at, id;
 
 1. Select the request by its UUID. Its verified JWT subject and issuer establish
    ownership; use the verified contact email to communicate. Confirm the scope is
-   Roamie. Capture a restricted, time-limited recovery record before an approved
+   Kora. Capture a restricted, time-limited recovery record before an approved
    destructive operation, under the production working agreements.
-2. Revoke Roamie access/grants and active sessions using the identity service's
+2. Revoke Kora access/grants and active sessions using the identity service's
    supported administration process; coordinate Sign in with Apple token
    revocation if applicable. Preserve access to other Tesserix products and the
    user's Google/Apple account. Drain outstanding requests and planning jobs before
@@ -77,7 +77,7 @@ ORDER BY due_at, id;
    the minimum restricted fulfilment evidence. Email the verified address confirming
    what was removed, the completion date, and any required exception/expiry. Explain
    that local app data on each device and exported/shared copies require separate
-   removal by their holder. Do not claim copies outside Roamie's control were erased.
+   removal by their holder. Do not claim copies outside Kora's control were erased.
 9. Mark the request completed with an operator-only completion reference after all
    required work and confirmation. Remove contact/identity data from the fulfilment
    record under the approved retention policy. Keep no unnecessary personal data in

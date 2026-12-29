@@ -9,7 +9,7 @@ export function deployment(stage, env) {
     throw new Error('ROAMIE_SHARED_RDS_ID must identify the parallel shared development instance');
   }
   if (!/^737498657979\.dkr\.ecr\.ap-south-1\.amazonaws\.com\/roamie-development-api@sha256:[a-f0-9]{64}$/.test(env.ROAMIE_API_IMAGE || '')) {
-    throw new Error('ROAMIE_API_IMAGE must be an immutable Roamie development ECR digest');
+    throw new Error('ROAMIE_API_IMAGE must be an immutable Kora development ECR digest');
   }
   const database = { ...config, sharedRds: env.ROAMIE_SHARED_RDS_ID, image: env.ROAMIE_API_IMAGE };
   if (phase === 'database') return database;

@@ -6,7 +6,7 @@ import { isSyncId, listRemoteNotes, newSyncId, putRemoteNote, type RemoteNote } 
 export type JournalNote = { id: string; text: string; at: number; synced?: boolean };
 type Notes = Record<string, JournalNote[]>;
 
-const key = (account: string) => `roamie.journal.notes.v1.${encodeURIComponent(account)}`;
+const key = (account: string) => `kora.journal.notes.v1.${encodeURIComponent(account)}`;
 const page = (tripId: string, day: number) => `${tripId}:${day}`;
 export const NOTE_LIMIT = 500;
 

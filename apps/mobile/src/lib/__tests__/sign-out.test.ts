@@ -22,8 +22,8 @@ test('notification failure cannot prevent clearing the customer and stored crede
     jest.mocked(SecureStore.deleteItemAsync).mockClear();
     await signOut();
     expect(session.current()).toBeNull();
-    expect(SecureStore.deleteItemAsync).toHaveBeenCalledWith('roamie.auth.v1');
-    expect(SecureStore.deleteItemAsync).toHaveBeenCalledWith('roamie.auth.pending.v1');
+    expect(SecureStore.deleteItemAsync).toHaveBeenCalledWith('kora.auth.v1');
+    expect(SecureStore.deleteItemAsync).toHaveBeenCalledWith('kora.auth.pending.v1');
     expect(alert).toHaveBeenCalled();
   } finally { alert.mockRestore(); }
 });

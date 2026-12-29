@@ -7,7 +7,7 @@ choice usable and show the existing persistence error. Older or invalid saved
 values fall back to the phone settings.
 
 Phone text size remains the default. Compact, Normal and Large explicitly use
-Roamie's own sizes instead of the phone's scaling. A shared Text/TextInput pair
+Kora's own sizes instead of the phone's scaling. A shared Text/TextInput pair
 applies 0.9, 1 and 1.2 multipliers to both font size and explicit line height;
 nested text inherits its parent. Touch targets retain their minimum sizes.
 Screens import these components rather than mutating React Native defaults or

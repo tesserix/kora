@@ -12,7 +12,7 @@ use crate::error::{Error, Result};
 
 const MAX_LINES: usize = 80;
 
-/// Client for the shared Document Intelligence OCR service, signed as the Roamie product.
+/// Client for the shared Document Intelligence OCR service, signed as the Kora product.
 #[derive(Clone)]
 pub enum Ocr {
     Shared(Box<Shared>),

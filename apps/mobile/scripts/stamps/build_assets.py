@@ -1,4 +1,4 @@
-"""Write Roamie stamp assets: 4 base stamps + trimmed landmarks, and a TS manifest with each landmark's size.
+"""Write Kora stamp assets: 4 base stamps + trimmed landmarks, and a TS manifest with each landmark's size.
 
 usage: build_assets.py <assets_out_dir> <ts_out> [<layers_dir>]
 Inputs are the layer PNGs extracted from the Flow SVGs (layers/...).

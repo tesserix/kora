@@ -64,7 +64,7 @@ async fn begin<'a>(pool: &'a PgPool, subject: &str) -> Result<Transaction<'a, Po
 fn unregistered(error: sqlx::Error) -> Error {
     match &error {
         sqlx::Error::Database(db) if db.code().as_deref() == Some("23503") => {
-            Error::Invalid("Open your profile once so Roamie can set up your account.".into())
+            Error::Invalid("Open your profile once so Kora can set up your account.".into())
         }
         _ => Error::Storage(error),
     }

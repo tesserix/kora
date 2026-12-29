@@ -55,7 +55,7 @@ fit; those checks must run on GKE, not on the developer's Mac.
 ## Rollout and benchmark
 
 Companion changes are in the `k8s-seamless-model` and `kargo-seamless-model`
-worktrees beside the Roamie repository. Terraform owns the node pool; Argo owns
+worktrees beside the Kora repository. Terraform owns the node pool; Argo owns
 the workload; the existing Kargo project gains an independent `models-prod`
 stage and `models` warehouse. No new CUD is needed.
 

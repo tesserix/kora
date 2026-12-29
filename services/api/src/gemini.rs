@@ -13,10 +13,10 @@ use crate::error::{Error, Result};
 #[cfg(test)]
 const SCOPES: &[&str] = &["https://www.googleapis.com/auth/cloud-platform"];
 
-/// The gateway route that pins Roamie's structured model.
+/// The gateway route that pins Kora's structured model.
 pub const GATEWAY_MODEL: &str = "roamie-structured";
 
-/// Gemini on Vertex AI. Every model call in Roamie goes through here.
+/// Gemini on Vertex AI. Every model call in Kora goes through here.
 pub struct Gemini {
     transport: Transport,
 }

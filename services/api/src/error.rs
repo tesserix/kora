@@ -81,7 +81,7 @@ impl IntoResponse for Error {
             Error::Busy => (
                 StatusCode::TOO_MANY_REQUESTS,
                 "busy",
-                "Roamie is busy. Please try again shortly.".into(),
+                "Kora is busy. Please try again shortly.".into(),
             ),
             Error::Invalid(m) => (StatusCode::BAD_REQUEST, "invalid", m.clone()),
             Error::NoSpeech => (

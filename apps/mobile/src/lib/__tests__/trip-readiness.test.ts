@@ -5,7 +5,7 @@ import { session } from '../auth-client';
 import { checkTripReadiness } from '../trip-readiness';
 import { createTrip } from '../trips';
 
-jest.mock('@react-native-async-storage/async-storage', () => ({getItem:jest.fn(async (key: string)=>key.startsWith('roamie.ai-consent.') ? 'allowed' : null),setItem:jest.fn(async()=>{})}));
+jest.mock('@react-native-async-storage/async-storage', () => ({getItem:jest.fn(async (key: string)=>key.startsWith('kora.ai-consent.') ? 'allowed' : null),setItem:jest.fn(async()=>{})}));
 jest.mock('expo/fetch', () => ({ fetch: jest.fn() }));
 jest.mock('../auth-client', () => ({ API_BASE: 'https://api.example.org', session: { current: jest.fn(() => ({ sub: 'traveller' })), accessToken: jest.fn(async () => 'fixture') } }));
 const tokyo = { placeId: 'tokyo', name: 'Tokyo', label: 'Tokyo, Japan', country: 'Japan', countryCode: 'JP', latitude: 35, longitude: 139 };
@@ -23,7 +23,7 @@ test('withdrawal during token acquisition stops AI trip checks before sending', 
     expect(jest.mocked(fetch).mock.calls.filter(([url])=>String(url).endsWith('/v1/trip-manager'))).toHaveLength(0);
     expect(result[0].error).toContain('unavailable');
   } finally {
-    jest.mocked(AsyncStorage.getItem).mockImplementation(async key=>key.startsWith('roamie.ai-consent.')?'allowed':null);
+    jest.mocked(AsyncStorage.getItem).mockImplementation(async key=>key.startsWith('kora.ai-consent.')?'allowed':null);
     jest.mocked(session.accessToken).mockResolvedValue('fixture');
   }
 });

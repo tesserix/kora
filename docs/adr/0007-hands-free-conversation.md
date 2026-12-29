@@ -1,6 +1,6 @@
 # Hands-free conversation on mobile
 
-Roamie keeps its authenticated one-turn translation API and adds a foreground-only listening loop on iOS and Android. One conversation has at most one request in flight. At 64 kbps, a 30-second turn is about 240 KB (320 KB after base64); ten turns per minute would be 0.17 requests/second per active conversation. Aggregate demand depends on active users and is not yet measured. No new datastore, service, or retained audio history is introduced.
+Kora keeps its authenticated one-turn translation API and adds a foreground-only listening loop on iOS and Android. One conversation has at most one request in flight. At 64 kbps, a 30-second turn is about 240 KB (320 KB after base64); ten turns per minute would be 0.17 requests/second per active conversation. Aggregate demand depends on active users and is not yet measured. No new datastore, service, or retained audio history is introduced.
 
 The device samples recording levels every 100 ms, requires 300 ms of voice-level sound, and ends a turn after 1.2 seconds of quiet or 30 seconds total. Thirty seconds without speech stops the session without submitting silence. The local endpoint-detection target is 1.3 seconds after a pause; backend and voice-engine latency remain additional and need device measurements. Energy detection is not speaker diarization: background music and loud surroundings can trigger it. Real-device acoustic validation is required before calling this production-ready.
 

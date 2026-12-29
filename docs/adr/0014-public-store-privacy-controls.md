@@ -2,7 +2,7 @@
 
 The email-only initiation flow below is superseded by ADR 0017.
 
-Roamie 0.1.2 lacks discoverable privacy and account-deletion links. Its Android
+Kora 0.1.2 lacks discoverable privacy and account-deletion links. Its Android
 manifest also requests library-wide media and background playback permissions.
 A public release needs a truthful request path and permissions matching the UI.
 
@@ -11,7 +11,7 @@ Use two static, public HTML resources on the existing API: `/privacy` and
 page starts a support request rather than claiming that sign-out deletes data.
 It remains accessible after uninstall and requires no login. Support verifies
 ownership before any deletion; existing shared Tesserix identities must not be
-deleted merely because a customer requests deletion of their Roamie account.
+deleted merely because a customer requests deletion of their Kora account.
 
 These pages have no database writes, credentials, third-party scripts, external
 assets or customer-specific data. Planning envelope: under 10 requests/second,

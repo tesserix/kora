@@ -41,7 +41,7 @@ class UnavailableProvider:
 class TravelTool:
     metadata = ToolMetadata(
         name="travel_search",
-        title="Search Roamie travel evidence",
+        title="Search Kora travel evidence",
         description="Read travel evidence; unconfigured providers return unavailable.",
         effect=ToolEffect.READ,
         approval=ApprovalRequirement.NOT_REQUIRED,

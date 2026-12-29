@@ -140,7 +140,7 @@ test('writing a postcard line needs AI consent but viewing a private card does n
 });
 
 test('old AI consent cannot release a photo to India fallback providers', async () => {
-  stored.set(`roamie.ai-consent.2026-10-21.${encodeURIComponent(account)}`, 'allowed');
+  stored.set(`kora.ai-consent.2026-10-21.${encodeURIComponent(account)}`, 'allowed');
   const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
   const consent = requireAIConsent(account);
   for (let i = 0; i < 6; i++) await Promise.resolve();

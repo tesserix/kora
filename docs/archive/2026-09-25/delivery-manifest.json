@@ -19,7 +19,7 @@
   "stories": [
     {
       "number": 1,
-      "title": "[Planning] ADR: Roamie service topology (Rust backend), stack and repo layout",
+      "title": "[Planning] ADR: Kora service topology (Rust backend), stack and repo layout",
       "phase": 0,
       "epic": "Platform & Foundations",
       "deps": []

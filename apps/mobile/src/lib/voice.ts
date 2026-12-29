@@ -127,7 +127,7 @@ export function speak(text: string, lang: string, key = text, gender?: VoiceGend
           ...(traceId ? [traceId] as const : [])).catch(() => null) : undefined;
         const cached = index === 0 ? replay?.hit : undefined;
         let retained = false;
-        const file = cached ?? new File(Paths.cache, `roamie-speech-${Date.now()}-${revision}-${index}.wav`);
+        const file = cached ?? new File(Paths.cache, `kora-speech-${Date.now()}-${revision}-${index}.wav`);
         const remove = () => { if (!retained && file.exists) file.delete(); };
         cleanup = () => { controller.abort(); remove(); };
         if (audio) file.write(audio.data, { encoding: 'base64' });

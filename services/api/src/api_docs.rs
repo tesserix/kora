@@ -388,11 +388,11 @@ fn document(config: Option<&PublicConfig>) -> Value {
         || format!("{hosted}/oauth2/token"),
         |c| c.token_endpoint.clone(),
     );
-    json!({"openapi":"3.1.0","info":{"title":"Roamie API","version":env!("CARGO_PKG_VERSION"),"description":"Sign in with Google using Authorize (authorization code with PKCE). API requests use your verified Roamie account and enforce ownership. AI-dependent flows remain deferred on AWS development. Destructive operations modify development data."},
+    json!({"openapi":"3.1.0","info":{"title":"Kora API","version":env!("CARGO_PKG_VERSION"),"description":"Sign in with Google using Authorize (authorization code with PKCE). API requests use your verified Kora account and enforce ownership. AI-dependent flows remain deferred on AWS development. Destructive operations modify development data."},
         "servers":[{"url":"/"}],"security":[{"google":["openid","email","profile"]},{"bearer":[]}],"paths":paths,
         "components":{"schemas":generator.take_definitions(),"securitySchemes":{
             "bearer":{"type":"http","scheme":"bearer","bearerFormat":"JWT"},
-            "google":{"type":"oauth2","description":"Google sign-in through Roamie's Cognito pool; public client using S256 PKCE, no client secret.","flows":{"authorizationCode":{"authorizationUrl":authorization_url,"tokenUrl":token_url,"scopes":scopes}}}}}})
+            "google":{"type":"oauth2","description":"Google sign-in through Kora's Cognito pool; public client using S256 PKCE, no client secret.","flows":{"authorizationCode":{"authorizationUrl":authorization_url,"tokenUrl":token_url,"scopes":scopes}}}}}})
 }
 
 #[cfg(test)]

@@ -1,15 +1,15 @@
-# Roamie journal-first redesign
+# Kora journal-first redesign
 
 Approved mockup: `.superpowers/brainstorm/40284-1798410718/content/all-screens-v1.html` (32 screens, iOS and Android).
 
 ## Intent
 
-Roamie stops being "another AI trip planner". The trip journal and the city-stamp passport are the core: a trip fills a journal as it happens and ends as a keepsake (shareable passport, optional printed book later). Translate, money, nearby and SOS are the tools that make the app useful during the trip.
+Kora stops being "another AI trip planner". The trip journal and the city-stamp passport are the core: a trip fills a journal as it happens and ends as a keepsake (shareable passport, optional printed book later). Translate, money, nearby and SOS are the tools that make the app useful during the trip.
 
 ## Decisions made by the owner
 
 - Journal and passport first; the AI planner is a supporting feature and is deferred (planner screens marked Later).
-- Keep the working name Roamie. Name, logo and app icon are decided later.
+- Keep the working name Kora. Name, logo and app icon are decided later.
 - Palette: aubergine `#2B1433` text, plum `#6A2F7A` accent, citron highlight `#E5F263` (bright `#E2F23A` only for tiny accents), lavender paper `#F1EAF6`, tomato `#B8321C` (SOS and stamps), fern `#23704B`.
 - No screen has a full or mostly plum background. Plum is for text, buttons, stamps and small accents.
 - No tab bar or dock. Home is the trip; tools open from an Ask bar with suggestion chips.

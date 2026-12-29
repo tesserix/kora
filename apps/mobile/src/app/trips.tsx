@@ -187,7 +187,7 @@ function TripDetails({ trip, back, edit }: { trip: Trip; back: () => void; edit:
   }); }
   function exportPdf() { void work('Making your keepsake…', async () => { const uri = await exportTrip(store.accountId, trip, tab === 'calendar' ? 'itinerary' : 'album'); if (alive.current) setPdf({uri,tab,updatedAt:trip.updatedAt}); }); }
   function makeVideo() {
-    Alert.alert('Create your memory video?', 'Your selected photos will upload to Roamie for rendering, then be removed from the server. Your music selection, if any, is also uploaded temporarily. The result is a private MP4 with gentle motion. Nothing is posted automatically.', [{ text: 'Cancel', style: 'cancel' }, { text: 'Create video', onPress: () => { void work('Making your memory video…', async signal => {
+    Alert.alert('Create your memory video?', 'Your selected photos will upload to Kora for rendering, then be removed from the server. Your music selection, if any, is also uploaded temporarily. The result is a private MP4 with gentle motion. Nothing is posted automatically.', [{ text: 'Cancel', style: 'cancel' }, { text: 'Create video', onPress: () => { void work('Making your memory video…', async signal => {
       setVideoNotice(''); setVideoStage('preparing');
       try {
         const photos = await photoData(store.accountId, trip);
@@ -233,7 +233,7 @@ function TripDetails({ trip, back, edit }: { trip: Trip; back: () => void; edit:
           <Text style={[font.body, { color: tab === option.key ? c.onAccent : c.muted, fontWeight: '600', textAlign: 'center' }]}>{option.label}</Text>
         </Pressable>)}
       </View>
-      {busy && !(videoStage && tab === 'memories') ? <Card style={{ padding: 20, borderRadius: 24, gap: 14 }}><Text accessibilityRole="alert" style={[font.headline, { color: c.text }]}>{busy}</Text><Text style={[font.caption, { color: c.muted }]}>Keep Roamie open while this finishes.</Text><Button label="Cancel task" kind="secondary" onPress={() => controller.current?.abort()} /></Card> : null}
+      {busy && !(videoStage && tab === 'memories') ? <Card style={{ padding: 20, borderRadius: 24, gap: 14 }}><Text accessibilityRole="alert" style={[font.headline, { color: c.text }]}>{busy}</Text><Text style={[font.caption, { color: c.muted }]}>Keep Kora open while this finishes.</Text><Button label="Cancel task" kind="secondary" onPress={() => controller.current?.abort()} /></Card> : null}
       {error ? <Card><Text accessibilityRole="alert" style={[font.body, { color: c.danger }]}>{error}</Text></Card> : null}
       {tab === 'calendar' ? <>
         <View onLayout={e=>{plannerY.current=e.nativeEvent.layout.y;}} style={{gap:14}}>
@@ -319,7 +319,7 @@ function TripDetails({ trip, back, edit }: { trip: Trip; back: () => void; edit:
                 <Text style={[font.caption, { color: videoStage === 'rendering' ? c.text : c.muted }]}>2 · Uploading & creating video</Text>
                 <Text style={[font.caption, { color: c.muted }]}>3 · Preview ready to save & share</Text>
               </View>
-              <Text style={[font.caption, { color: c.muted }]}>Keep Roamie open. Your preview will appear here when it is ready.</Text>
+              <Text style={[font.caption, { color: c.muted }]}>Keep Kora open. Your preview will appear here when it is ready.</Text>
               <Button label="Cancel video" kind="secondary" onPress={() => controller.current?.abort()} />
             </View> : <Button label="Create memory video" disabled={!!busy || !!video} onPress={makeVideo} />}
             {!!videoNotice && <Text accessibilityRole="alert" style={[font.body, { color: c.text }]}>{videoNotice}</Text>}
@@ -347,7 +347,7 @@ function TripDetails({ trip, back, edit }: { trip: Trip; back: () => void; edit:
         {(tab==='memories'||trip.days[day].stops.length>0) && <><TripMemoryCard ref={preview} trip={trip} day={day} album={tab==='memories'}/><Button label={tab==='memories'?'Share album image':'Share day schedule'} kind="secondary" disabled={!!busy} onPress={()=>void work('Making your share card…',shareCard)}/></>}
         {tab==='calendar' && !hasStops && <Text style={[font.body,{color:c.muted}]}>Choose a plan or add a stop to create your itinerary PDF.</Text>}
         <Button label={tab === 'calendar' ? 'Create itinerary PDF' : 'Create album PDF'} disabled={!!busy || (tab==='calendar'&&!hasStops)} onPress={exportPdf} />
-        {pdf && <Card style={{ padding: 20, borderRadius: 24, gap: 14 }}><Text style={{ color: c.text }}>Your PDF is saved in Roamie.</Text><Button label="Preview PDF" kind="secondary" onPress={() => { void work('Opening preview…', () => Print.printAsync({ uri: pdf })); }} /><Button label="Save or share PDF" onPress={() => { void work('Opening sharing…', () => shareFile(pdf, 'application/pdf')); }} /></Card>}</>}
+        {pdf && <Card style={{ padding: 20, borderRadius: 24, gap: 14 }}><Text style={{ color: c.text }}>Your PDF is saved in Kora.</Text><Button label="Preview PDF" kind="secondary" onPress={() => { void work('Opening preview…', () => Print.printAsync({ uri: pdf })); }} /><Button label="Save or share PDF" onPress={() => { void work('Opening sharing…', () => shareFile(pdf, 'application/pdf')); }} /></Card>}</>}
     </ScrollView>
     {editor && <StopEditor key={editor === 'new' ? 'new' : editor.id} trip={trip} day={day} original={editor === 'new' ? undefined : editor} close={() => setEditor(null)} saved={store.save} />}
   </View>;

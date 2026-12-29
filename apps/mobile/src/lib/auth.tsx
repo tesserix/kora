@@ -8,7 +8,7 @@ import { AccountVerificationError, AUTH_SCOPES, COGNITO_IDENTITY_PROVIDERS, auth
 WebBrowser.maybeCompleteAuthSession();
 type Auth = { customer: Customer | null; ready: boolean; busy: boolean; error: string | null; config: AuthConfig | null; retry: () => Promise<void>; signIn: (provider?: Provider) => Promise<void> };
 const Context = createContext<Auth | null>(null);
-const REDIRECT_URI = 'roamie:/auth/callback';
+const REDIRECT_URI = 'kora:/auth/callback';
 const endpoints = authEndpoints;
 const signInFailure = (error: unknown) => error instanceof AccountVerificationError ? error.message : 'Sign-in did not finish. Please try again.';
 

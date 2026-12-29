@@ -23,7 +23,7 @@ export function RemindersProvider({children}: {children: ReactNode}) {
   const forecastWrites = useRef(Promise.resolve());
   const [balances, setBalances] = useState<Record<string,BalanceNotice>>({});
   const balanceRef = useRef<Record<string,BalanceNotice>>({}), balanceWrites = useRef(Promise.resolve());
-  const key = `roamie.reminders.v1.${encodeURIComponent(accountId)}`;
+  const key = `kora.reminders.v1.${encodeURIComponent(accountId)}`;
   const retry = useCallback(() => setRevision(value => value + 1), []);
   useEffect(() => {
     live.current = true;
@@ -36,7 +36,7 @@ export function RemindersProvider({children}: {children: ReactNode}) {
       const groups = balanceRaw ? JSON.parse(balanceRaw) : {};
       if (!groups || typeof groups !== 'object' || Array.isArray(groups) || Object.keys(groups).length > 20) throw new Error('Invalid balance reminders');
       if (live.current) { balanceRef.current = groups; setBalances(groups); forecastRef.current = weather; setForecasts(weather); setPreferences({...DEFAULT_REMINDERS, ...parsed}); setReady(true); }
-    }).catch(() => { if (live.current) setError('Could not load reminder settings. Reopen Roamie to retry.'); });
+    }).catch(() => { if (live.current) setError('Could not load reminder settings. Reopen Kora to retry.'); });
     return () => { live.current = false; void stopTripReminders().catch(() => {}); };
   }, [accountId, key]);
   useEffect(() => {
@@ -87,7 +87,7 @@ export function RemindersProvider({children}: {children: ReactNode}) {
     if (!ready || saving.current) return;
     saving.current = true; setBusy(true); setError('');
     try {
-      if (enabled && !await requestReminderAccess()) throw new Error('Notifications are off for Roamie. Enable them in your phone settings to receive reminders.');
+      if (enabled && !await requestReminderAccess()) throw new Error('Notifications are off for Kora. Enable them in your phone settings to receive reminders.');
       if (!live.current) return;
       const next = {...preferences, [kind]: enabled};
       await AsyncStorage.setItem(key, JSON.stringify(next));

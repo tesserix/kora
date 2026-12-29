@@ -1,4 +1,4 @@
-# Roamie development start and stop
+# Kora development start and stop
 
 Open this repository's **Actions → Development start / stop → Run workflow**.
 Use the default branch and choose `start`, `stop`, or `status`. Each repository
@@ -35,7 +35,7 @@ Suspending the Helivanta outbox defers publication from its durable database.
 Recovery metadata is stored as a non-secret standard SSM String at
 `/platform/development-runtime/roamie`. It contains only names and original
 capacity settings, never application secrets. GitHub serializes controls per
-repository; Mark8ly and Roamie use their existing deployment concurrency group.
+repository; Mark8ly and Kora use their existing deployment concurrency group.
 A deployment may wake or replace resources. Re-run stop afterward if needed.
 
 A partial failure leaves a `stopping` or `starting` checkpoint and retains the

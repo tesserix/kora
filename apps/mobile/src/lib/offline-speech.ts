@@ -7,7 +7,7 @@ type Recognizer = typeof import('expo-speech-recognition').ExpoSpeechRecognition
 type Voice = { identifier: string; language: string };
 type NativeAudio = { speechLocale?(language: string): Promise<string | null>; offlineVoices(): Promise<Voice[]> };
 const recognizer = () => requireOptionalNativeModule<Recognizer>('ExpoSpeechRecognition');
-const audio = () => requireOptionalNativeModule<NativeAudio>('RoamieOffline');
+const audio = () => requireOptionalNativeModule<NativeAudio>('KoraOffline');
 const base = (locale: string) => locale.toLowerCase().split(/[-_]/)[0];
 export type OfflineSpeechStatus = { inputLocale: string | null; downloadableLocale: string | null; voice: Voice | null };
 

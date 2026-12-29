@@ -9,7 +9,7 @@ export function ReminderSettings() {
   if (!reminders) return null;
   return <View style={{gap:space.md}}>
     <Text accessibilityRole="header" style={[font.headline,{color:c.text}]}>Trip notifications</Text>
-    <Text style={[font.body,{color:c.muted}]}>Choose useful reminders for this phone. Scheduled reminders can arrive offline or with Roamie closed. Times use your phone’s timezone when scheduled; Focus and battery settings may delay them.</Text>
+    <Text style={[font.body,{color:c.muted}]}>Choose useful reminders for this phone. Scheduled reminders can arrive offline or with Kora closed. Times use your phone’s timezone when scheduled; Focus and battery settings may delay them.</Text>
     <View style={{borderRadius:radius.lg,backgroundColor:c.surface,borderWidth:1,borderColor:c.border}}>
       {([
         ['documents','Documents and bookings','6 pm seven days before departure: review entry requirements, passport validity, insurance and bookings.'],
@@ -30,9 +30,9 @@ export function ReminderSettings() {
         <Text style={[font.body,{color:c.muted}]}>{description}</Text>
       </View>)}
     </View>
-    <Text style={[font.caption,{color:c.muted}]}>{reminders.count} upcoming reminders scheduled (up to 40 trip notices and 60 total). Open Roamie after changing timezones to refresh your schedule.</Text>
+    <Text style={[font.caption,{color:c.muted}]}>{reminders.count} upcoming reminders scheduled (up to 40 trip notices and 60 total). Open Kora after changing timezones to refresh your schedule.</Text>
     {reminders.error?<Text accessibilityRole="alert" style={[font.body,{color:c.danger}]}>{reminders.error}</Text>:null}
-    <Button label="Open notification settings" kind="secondary" onPress={()=>void Linking.openSettings().catch(()=>Alert.alert('Could not open Settings', 'Open your phone settings and choose Roamie → Notifications.'))}/>
+    <Button label="Open notification settings" kind="secondary" onPress={()=>void Linking.openSettings().catch(()=>Alert.alert('Could not open Settings', 'Open your phone settings and choose Kora → Notifications.'))}/>
     {reminders.error?<Button label="Retry reminders" kind="secondary" onPress={reminders.retry}/>:null}
   </View>;
 }

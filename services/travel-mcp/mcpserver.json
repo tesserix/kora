@@ -49,7 +49,7 @@
         }
       }
     },
-    "title": "Roamie Travel MCP",
+    "title": "Kora Travel MCP",
     "toolSelector": {
       "matchLabels": {
         "mcp.tesserix.app/server": "roamie-travel-mcp"

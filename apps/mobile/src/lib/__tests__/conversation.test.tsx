@@ -28,7 +28,7 @@ function ReadyTalk() { return useStore().ready ? <Talk /> : null; }
 async function open(talkLanguage?: string | null) {
   AppState.currentState = 'active';
   jest.spyOn(session, 'current').mockReturnValue({ sub: 'conversation-test', name: 'Test traveller', email: 'test@example.invalid' });
-  jest.mocked(AsyncStorage.getItem).mockImplementation(async key => key.startsWith('roamie.ai-consent.') ? 'allowed' : JSON.stringify({ profile: { language: 'en', homeCurrency: 'USD', budgetMinor: 0, diet: 'none' }, partner: null, talkLanguage, expenses: [] }));
+  jest.mocked(AsyncStorage.getItem).mockImplementation(async key => key.startsWith('kora.ai-consent.') ? 'allowed' : JSON.stringify({ profile: { language: 'en', homeCurrency: 'USD', budgetMinor: 0, diet: 'none' }, partner: null, talkLanguage, expenses: [] }));
   await render(<StoreProvider accountId="conversation-test"><ReadyTalk /></StoreProvider>);
 }
 const originalFetch = global.fetch;
@@ -39,7 +39,7 @@ test('tap-to-talk uses on-device dictation and translation in airplane mode', as
   const listeners = new Map<string, (event: unknown) => void>();
   const start = jest.fn();
   const translate = jest.fn(async () => 'Bonjour');
-  mockOfflineModules.set('RoamieOffline', {
+  mockOfflineModules.set('KoraOffline', {
     status: async () => ({ online: false, wifi: false, supported: ['en', 'fr'], downloaded: ['en', 'fr'] }),
     speechLocale: async () => 'en-US', offlineVoices: async () => [], translate,
   });
@@ -67,7 +67,7 @@ test('Hindi speaker uses Hindi recognition and translates back to English offlin
   const listeners = new Map<string, (event: unknown) => void>();
   const start = jest.fn();
   const translate = jest.fn(async () => 'No, I do not want to go today.');
-  mockOfflineModules.set('RoamieOffline', {
+  mockOfflineModules.set('KoraOffline', {
     status: async () => ({ online: false, wifi: false, supported: ['en', 'hi'], downloaded: ['en', 'hi'] }),
     speechLocale: async (code: string) => code === 'hi' ? 'hi-IN' : 'en-US', offlineVoices: async () => [], translate,
   });
@@ -93,7 +93,7 @@ test('Hindi speaker uses Hindi recognition and translates back to English offlin
 });
 
 test('changing display size from Translate keeps settings open for another choice', async () => {
- jest.mocked(AsyncStorage.getItem).mockImplementation(async key => key === 'roamie.accessibility.v1' ? null : JSON.stringify({ profile: { language: 'en', homeCurrency: 'USD', budgetMinor: 0, diet: 'none' }, expenses: [] }));
+ jest.mocked(AsyncStorage.getItem).mockImplementation(async key => key === 'kora.accessibility.v1' ? null : JSON.stringify({ profile: { language: 'en', homeCurrency: 'USD', budgetMinor: 0, diet: 'none' }, expenses: [] }));
  await render(<AccessibilityProvider><StoreProvider accountId="display-test"><ReadyTalk /></StoreProvider></AccessibilityProvider>);
  await fireEvent.press(await screen.findByRole('button', {name: 'Profile settings'}));
  await fireEvent.press(screen.getByRole('radio', {name: 'Large text'}));
@@ -156,7 +156,7 @@ test.each([
   jest.spyOn(session, 'accessToken').mockResolvedValue('test-token');
   global.fetch = jest.fn<typeof global.fetch>().mockResolvedValue({ ok: true, status: 200, json: async () => ({ detected: 'hi', partner: 'hi', target: 'en', transcript: 'नमस्ते', translation: 'Hello', romanized: '', sameLanguage: false, voice: 'male' }) } as Response);
   jest.spyOn(session, 'current').mockReturnValue({ sub: 'conversation-test', name: 'Test traveller', email: 'test@example.invalid' });
-  jest.mocked(AsyncStorage.getItem).mockImplementation(async key => key.startsWith('roamie.ai-consent.') ? 'allowed' : key === 'roamie.accessibility.v1' ? JSON.stringify({ voice }) : JSON.stringify({ profile: { language: 'en', homeCurrency: 'USD', budgetMinor: 0, diet: 'none' }, partner: null, talkLanguage: null, expenses: [] }));
+  jest.mocked(AsyncStorage.getItem).mockImplementation(async key => key.startsWith('kora.ai-consent.') ? 'allowed' : key === 'kora.accessibility.v1' ? JSON.stringify({ voice }) : JSON.stringify({ profile: { language: 'en', homeCurrency: 'USD', budgetMinor: 0, diet: 'none' }, partner: null, talkLanguage: null, expenses: [] }));
   await render(<AccessibilityProvider><StoreProvider accountId="conversation-test"><ReadyTalk /></StoreProvider></AccessibilityProvider>);
   await fireEvent.press(await screen.findByRole('button', { name: 'Type instead' }));
   await fireEvent.changeText(screen.getByLabelText('Type something to translate'), 'नमस्ते');
@@ -505,7 +505,7 @@ test('reopening remembers detected Vietnamese without turning off auto-detection
   await waitFor(() => expect(AsyncStorage.setItem).toHaveBeenCalled());
   const saved = jest.mocked(AsyncStorage.setItem).mock.calls.at(-1)![1];
   await screen.unmount();
-  jest.mocked(AsyncStorage.getItem).mockImplementation(async key => key.startsWith('roamie.ai-consent.') ? 'allowed' : saved);
+  jest.mocked(AsyncStorage.getItem).mockImplementation(async key => key.startsWith('kora.ai-consent.') ? 'allowed' : saved);
   await render(<StoreProvider accountId="conversation-test"><ReadyTalk /></StoreProvider>);
   expect(await screen.findByRole('button', { name: 'Their language: Vietnamese. Change' })).toBeTruthy();
   await fireEvent.press(screen.getByRole('button', { name: 'Type instead' }));
@@ -546,7 +546,7 @@ test('clearing keeps a manually chosen partner language locked', async () => {
 test('a partner saved by an older version opens on auto-detect', async () => {
   AppState.currentState = 'active';
   jest.spyOn(session, 'current').mockReturnValue({ sub: 'conversation-test', name: 'Test traveller', email: 'test@example.invalid' });
-  jest.mocked(AsyncStorage.getItem).mockImplementation(async key => key.startsWith('roamie.ai-consent.') ? 'allowed' : JSON.stringify({ profile: { language: 'en', homeCurrency: 'USD', budgetMinor: 0, diet: 'none' }, partner: 'or', talkLanguage: null, expenses: [] }));
+  jest.mocked(AsyncStorage.getItem).mockImplementation(async key => key.startsWith('kora.ai-consent.') ? 'allowed' : JSON.stringify({ profile: { language: 'en', homeCurrency: 'USD', budgetMinor: 0, diet: 'none' }, partner: 'or', talkLanguage: null, expenses: [] }));
   await render(<StoreProvider accountId="conversation-test"><ReadyTalk /></StoreProvider>);
   expect(await screen.findByRole('button', { name: 'Their language: Auto-detect. Choose manually' })).toBeTruthy();
 });
@@ -858,7 +858,7 @@ test('native startup finishes before Listening and cannot rearm after background
     stopCapture: jest.fn(async () => ({ uri: 'file:///native.wav' })),
     addListener: jest.fn(() => ({ remove: jest.fn() })),
   };
-  mockOfflineModules.set('RoamieCapture', native);
+  mockOfflineModules.set('KoraCapture', native);
   await open();
   await fireEvent.press(screen.getByRole('button', { name: 'Start recording' }));
   await waitFor(() => expect(native.startCapture).toHaveBeenCalledTimes(1));
@@ -905,7 +905,7 @@ test('compact shortcut icons explain their purpose only when help is opened', as
 test('live input shows partial words locally and never uploads a partial turn', async () => {
   const listeners = new Map<string,(event:unknown)=>void>();
   const start=jest.fn();
-  mockOfflineModules.set('RoamieOffline', {isOnline:async()=>true,speechLocale:async()=>'en-US',offlineVoices:async()=>[]});
+  mockOfflineModules.set('KoraOffline', {isOnline:async()=>true,speechLocale:async()=>'en-US',offlineVoices:async()=>[]});
   mockOfflineModules.set('ExpoSpeechRecognition',{
     supportsOnDeviceRecognition:()=>true,
     getSupportedLocales:async()=>({installedLocales:['en-US'],locales:['en-US']}),
@@ -915,7 +915,7 @@ test('live input shows partial words locally and never uploads a partial turn', 
   });
   AppState.currentState='active';
   jest.spyOn(session,'current').mockReturnValue({sub:'live-test',name:'Test',email:'test@example.invalid'});
-  jest.mocked(AsyncStorage.getItem).mockImplementation(async key=>key.startsWith('roamie.ai-consent.')?'allowed':JSON.stringify({profile:{language:'en',homeCurrency:'AUD',budgetMinor:0,diet:'none'},talkLanguage:'en',talkPartner:'fr',expenses:[]}));
+  jest.mocked(AsyncStorage.getItem).mockImplementation(async key=>key.startsWith('kora.ai-consent.')?'allowed':JSON.stringify({profile:{language:'en',homeCurrency:'AUD',budgetMinor:0,diet:'none'},talkLanguage:'en',talkPartner:'fr',expenses:[]}));
   global.fetch=jest.fn<typeof fetch>().mockRejectedValue(new Error('No network'));
   await render(<StoreProvider accountId="live-test"><ReadyTalk /></StoreProvider>);
   await fireEvent.press(await screen.findByRole('switch',{name:'Live input'}));

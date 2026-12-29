@@ -6,10 +6,10 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
-const root=fileURLToPath(new URL('../../apps/mobile/modules/roamie-capture', import.meta.url));
+const root=fileURLToPath(new URL('../../apps/mobile/modules/kora-capture', import.meta.url));
 const sources=dir=>readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?sources(join(dir,e.name)):e.name.endsWith('.c')?[join(dir,e.name)]:[]);
 test('native denoiser suppresses noise and preserves speech detection',()=>{
- const temp=mkdtempSync(join(tmpdir(),'roamie-vad-'));
+ const temp=mkdtempSync(join(tmpdir(),'kora-vad-'));
  try {
   const binary=join(temp,'check');
   execFileSync('cc',['-std=gnu11','-O2','-DCOMPILE_OPUS','-I',join(root,'ios/common/include'),'-I',join(root,'ios/common/src'),'-I',join(root,'ios/common/fvad/include'),'-I',join(root,'ios/common/fvad/src'),join(root,'tests/check.c'),...sources(join(root,'ios/common/src')),...sources(join(root,'ios/common/fvad/src')),'-lm','-o',binary]);

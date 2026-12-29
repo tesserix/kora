@@ -5,7 +5,7 @@ Status: local implementation; production rollout and verification required.
 Apple requires explicit permission before personal data is shared with third-party
 AI and an in-app way to initiate account deletion. Manual fulfilment is permitted.
 On 21 October 2026 the product owner assigned sales@tesserix.app to fulfil requests
-and confirm completion within 30 days, including associated Roamie personal data.
+and confirm completion within 30 days, including associated Kora personal data.
 
 Use the existing authenticated API and Postgres. Planning envelope (assumptions,
 not measured demand): fewer than 1 deletion request/second at peak, no request
@@ -23,7 +23,7 @@ The endpoint exposes only the current customer's request, uses no-store, and
 never claims deletion has completed when it has only recorded a request.
 
 Support checks the durable pending-request queue every working day and coordinates
-deletion across Roamie storage, identity grants and processors. Completion requires
+deletion across Kora storage, identity grants and processors. Completion requires
 evidence and email confirmation. See the fulfilment runbook. Do not delete shared
 Tesserix identities or other travellers' data. Statutory retention and backup
 expiry must be explained individually; a request is not proof of a successful purge.

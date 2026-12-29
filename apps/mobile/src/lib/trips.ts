@@ -6,7 +6,7 @@ export type TripStop = WireStop & { costUnknown?: boolean };
 export type TripDay = Omit<WireDay, 'stops'> & { stops: TripStop[] };
 export type MemoryPhoto = { id: string; uri: string; width: number; height: number; caption: string; creationTime: number };
 export type Trip = PlanRequest & { id: string; managerPlan?: ChosenPlan; revised?: boolean; destinationDetails?: Destination; days: TripDay[]; photos: MemoryPhoto[]; notice: string; updatedAt: string };
-export const tripStorageKey = (account: string) => `roamie.trips.v1.${encodeURIComponent(account)}`;
+export const tripStorageKey = (account: string) => `kora.trips.v1.${encodeURIComponent(account)}`;
 export const newId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
 
 export function tripDates(start: string, end: string): string[] {
@@ -36,7 +36,7 @@ export function createTrip(request: PlanRequest): Trip {
   const destinations = request.stays?.flatMap(stay => Array<string>(stay.days).fill(stay.destination.label)) ?? dates.map(() => request.destination);
   const days = dates.map((date, i) => ({ date, destination: destinations[i], stops: [] }));
   if (!request.title.trim() || request.title.length > 120 || !request.destination.trim() || request.destination.length > 160 || !/^[A-Z]{3}$/.test(request.currency) || !Number.isSafeInteger(request.budgetMinor) || request.budgetMinor < 0 || request.budgetMinor > 1e9 || !Number.isInteger(request.travellers) || request.travellers < 1 || request.travellers > 12 || request.interests.length > 600) throw new Error('Check the trip name, destination, budget and travellers.');
-  return { ...request, title: request.title.trim(), destination: request.destination.trim(), id: newId(), days, photos: [], notice: 'Your own plan. Add stops, or ask Roamie for a draft.', updatedAt: new Date().toISOString() };
+  return { ...request, title: request.title.trim(), destination: request.destination.trim(), id: newId(), days, photos: [], notice: 'Your own plan. Add stops, or ask Kora for a draft.', updatedAt: new Date().toISOString() };
 }
 export const stopCount = (trip: Trip) => trip.days.reduce((total, day) => total + day.stops.length, 0);
 // Stops stay with the nth day of their destination, so new dates or order keep them.

@@ -21,10 +21,10 @@ jest.mock('expo-media-library', () => ({requestPermissionsAsync: () => mockMedia
 jest.mock('expo-print', () => ({printToFileAsync: (options: unknown) => mockPrint(options)}));
 const mockShare=jest.fn(); jest.mock('expo-sharing', () => ({isAvailableAsync:async()=>true,shareAsync:(...args:unknown[])=>mockShare(...args)}));
 const trip = createTrip({title:'Trip',destination:'Hanoi',startDate:'2026-10-02',endDate:'2026-10-03',currency:'USD',budgetMinor:0,travellers:1,diet:'none',interests:''});
-const photo = {id:'photo-1',uri:`file:///app/Documents/roamie-trips/alice/${trip.id}/photo-1.jpg`,width:10,height:10,caption:'A memory',creationTime:0};
+const photo = {id:'photo-1',uri:`file:///app/Documents/kora-trips/alice/${trip.id}/photo-1.jpg`,width:10,height:10,caption:'A memory',creationTime:0};
 beforeEach(() => {mockDelete.mockClear(); mockPrint.mockClear();});
 test('PDF exports reserve native page margins so content is not clipped at page boundaries', async () => {
- expect(await exportTrip('alice',trip,'itinerary')).toBe(`file:///app/Documents/roamie-trips/alice/${trip.id}/itinerary.pdf`);
+ expect(await exportTrip('alice',trip,'itinerary')).toBe(`file:///app/Documents/kora-trips/alice/${trip.id}/itinerary.pdf`);
  expect(mockPrint).toHaveBeenCalledWith(expect.objectContaining({margins:{top:51,bottom:51,left:51,right:51}}));
 });
 test('exports and removes owned photos when native directory URIs end in a slash', async () => {
@@ -45,7 +45,7 @@ test('discards only the current trip video preview', () => {
  mockDelete.mockClear();
  discardVideo('alice',trip.id);
  expect(mockDelete).toHaveBeenCalledTimes(1);
- expect(mockDelete).toHaveBeenCalledWith(`file:///app/Documents/roamie-trips/alice/${trip.id}/memory.mp4`);
+ expect(mockDelete).toHaveBeenCalledWith(`file:///app/Documents/kora-trips/alice/${trip.id}/memory.mp4`);
 });
 test('music selection handles cancellation, rejects oversize files and releases its cached copy', async () => {
  mockPick.mockResolvedValueOnce({canceled:true});

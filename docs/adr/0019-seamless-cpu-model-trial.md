@@ -31,7 +31,7 @@ is the measured cache attach/load or cold download time, presently unmeasured.
 
 Kargo discovers a scanned deploy tag and manually promotes the exact image
 digest to the existing Argo project. The chart is initially disabled until
-that promotion. Ambient mesh enforces the existing Roamie API workload identity;
+that promotion. Ambient mesh enforces the existing Kora API workload identity;
 there is no public ingress, new end-user identity provider, or application
 secret. Hugging Face is required at cold start; failure prevents readiness.
 Cached assets permit warm loading, but offline restart must be measured before

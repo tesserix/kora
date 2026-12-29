@@ -130,7 +130,7 @@ export default function Wallet() {
 
   function importStatement() {
     if (!trips.length) {
-      Alert.alert('Add a trip first', 'Roamie uses your trip dates to pick out holiday spending from the statement.');
+      Alert.alert('Add a trip first', 'Kora uses your trip dates to pick out holiday spending from the statement.');
       return;
     }
     const recent = [...trips].sort((a, b) => b.startDate.localeCompare(a.startDate));
@@ -207,7 +207,7 @@ export default function Wallet() {
         contentContainerStyle={{ paddingHorizontal: space.md, paddingBottom: TAB_CLEARANCE }}
         ListHeaderComponent={header}
         ListEmptyComponent={
-          <Message icon="wallet.pass.fill" title="No spending yet" body="Add what you spend in any currency. Roamie converts it for you." />
+          <Message icon="wallet.pass.fill" title="No spending yet" body="Add what you spend in any currency. Kora converts it for you." />
         }
         renderItem={({ item, index }) => (
           <ExpenseRow

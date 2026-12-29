@@ -19,7 +19,7 @@ trap cleanup EXIT
 
 openssl req -x509 -newkey rsa:2048 -nodes -days 1 \
   -keyout "$smoke_dir/ca.key" -out "$smoke_dir/ca.crt" \
-  -subj '/CN=Roamie smoke CA' >/dev/null 2>&1
+  -subj '/CN=Kora smoke CA' >/dev/null 2>&1
 openssl req -newkey rsa:2048 -nodes -keyout "$smoke_dir/server.key" \
   -out "$smoke_dir/server.csr" -subj '/CN=database' >/dev/null 2>&1
 printf 'subjectAltName=DNS:database\nbasicConstraints=CA:FALSE\nextendedKeyUsage=serverAuth\n' > "$smoke_dir/server.ext"

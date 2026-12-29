@@ -11,7 +11,7 @@ import { albumHtml, itineraryHtml } from './trip-exports';
 
 export function tripDirectory(accountId: string, tripId: string): Directory {
   if (!/^[a-z0-9-]{1,80}$/.test(tripId)) throw new Error('Invalid trip.');
-  return new Directory(Paths.document, 'roamie-trips', encodeURIComponent(accountId), tripId);
+  return new Directory(Paths.document, 'kora-trips', encodeURIComponent(accountId), tripId);
 }
 async function copyPhoto(account: string, trip: string, photo: { uri: string; creationTime?: number; width?: number; height?: number }, id = newId()): Promise<MemoryPhoto> {
   const context = ImageManipulator.manipulate(photo.uri);
@@ -72,13 +72,13 @@ export async function exportTrip(account: string, trip: Trip, kind: 'itinerary' 
   return file.uri;
 }
 export async function shareFile(uri: string, mimeType: string) {
-  if (!(await Sharing.isAvailableAsync())) throw new Error('Sharing is not available on this device. Your file is saved in Roamie.');
-  await Sharing.shareAsync(uri, { mimeType, dialogTitle: 'Share your Roamie trip', UTI: mimeType === 'application/pdf' ? 'com.adobe.pdf' : mimeType === 'video/mp4' ? 'public.mpeg-4' : mimeType === 'image/jpeg' ? 'public.jpeg' : 'public.png' });
+  if (!(await Sharing.isAvailableAsync())) throw new Error('Sharing is not available on this device. Your file is saved in Kora.');
+  await Sharing.shareAsync(uri, { mimeType, dialogTitle: 'Share your Kora trip', UTI: mimeType === 'application/pdf' ? 'com.adobe.pdf' : mimeType === 'video/mp4' ? 'public.mpeg-4' : mimeType === 'image/jpeg' ? 'public.jpeg' : 'public.png' });
 }
 export async function saveToPhotos(uri: string) {
   if (Platform.OS !== 'android' || Number(Platform.Version) < 29) {
     const permission = await requestPermissionsAsync(true);
-    if (!permission.granted) throw new Error('Allow Roamie to save to Photos, or use Share instead.');
+    if (!permission.granted) throw new Error('Allow Kora to save to Photos, or use Share instead.');
   }
   await Asset.create(uri);
 }

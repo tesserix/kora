@@ -1,4 +1,4 @@
-# Roamie signup alerts
+# Kora signup alerts
 
 After provisioning the production API and migrating its database, set the
 Slack incoming webhook as a SecureString at

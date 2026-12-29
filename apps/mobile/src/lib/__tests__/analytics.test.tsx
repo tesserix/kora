@@ -94,7 +94,7 @@ test('analytics failures never reach the caller', () => {
 test('launch links never leave the device', () => {
   load({ key: 'phc_x' }).trackEvent('sign_in_completed');
   const { before_send } = mockCtor.mock.calls[0][1] as { before_send: (e: object) => { properties: object } };
-  const link = 'roamie:/auth/callback?code=secret&state=secret';
+  const link = 'kora:/auth/callback?code=secret&state=secret';
   const sent = before_send({ event: 'Application Opened', properties: { url: link, $current_url: link, $referrer: link, $referring_domain: link, from_background: false } });
   expect(JSON.stringify(sent)).not.toContain('secret');
   expect(sent.properties).toEqual(expect.objectContaining({ from_background: false }));

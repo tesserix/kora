@@ -313,7 +313,7 @@ pub async fn logout(headers: HeaderMap) -> Result<Response, AuthError> {
     {
         return Err(AuthError::DocsForbidden);
     }
-    let mut response = private(([(header::CONTENT_TYPE,"text/html; charset=utf-8"),(header::CONTENT_SECURITY_POLICY,"default-src 'none'; base-uri 'none'; frame-ancestors 'none'")],"<!doctype html><html lang=en><title>Signed out</title><h1>Signed out of Roamie documentation</h1><p><a href=/docs/login>Sign in with Google</a></p></html>").into_response());
+    let mut response = private(([(header::CONTENT_TYPE,"text/html; charset=utf-8"),(header::CONTENT_SECURITY_POLICY,"default-src 'none'; base-uri 'none'; frame-ancestors 'none'")],"<!doctype html><html lang=en><title>Signed out</title><h1>Signed out of Kora documentation</h1><p><a href=/docs/login>Sign in with Google</a></p></html>").into_response());
     set_cookie(&mut response, SESSION_COOKIE, "", 0)?;
     set_cookie(&mut response, STATE_COOKIE, "", 0)?;
     Ok(response)

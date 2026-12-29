@@ -4,19 +4,19 @@ Status: parked until development works end to end (owner decision, 2026-12-12).
 
 Zitadel and the GKE production cluster, including its in-cluster Postgres, have been
 shut down. Production is down, and every released store build is pinned to Zitadel, so
-none of them can sign in. Roamie starts fresh: no existing accounts are migrated.
+none of them can sign in. Kora starts fresh: no existing accounts are migrated.
 
 ## Target
 
 - **Account and region:** the Mark8ly production account (`838547582458`,
-  `ap-south-1`), to be confirmed by the owner. Roamie resources keep their own names,
+  `ap-south-1`), to be confirmed by the owner. Kora resources keep their own names,
   tags, SSM paths and IAM roles; nothing is shared with Mark8ly.
 - **Identity:** `infra/aws/identity` with `environment = "production"` (see
   `production.tfvars.example`). This creates its own pool, iOS and Android clients (no
   Swagger client), Google and Apple federation, and a 30-day refresh token. A `check`
   fails the plan without both providers. Foundation's Cognito WAF
   (`/platform/waf/cognito-web-acl-arn`) can be associated with the pool.
-- **Database:** aws-foundation decided on 2026-12-08 that Roamie gets its own Postgres
+- **Database:** aws-foundation decided on 2026-12-08 that Kora gets its own Postgres
   instance in production rather than sharing Mark8ly's. That instance is an
   aws-foundation change.
 - **API:** a production stage of the SST stack in `infra/aws`, modelled on development,

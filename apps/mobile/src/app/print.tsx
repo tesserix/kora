@@ -42,7 +42,7 @@ export default function PrintPreview() {
         <View style={{ width: 18, backgroundColor: cityInk(cities[0]?.name ?? trip.destination), borderTopLeftRadius: 6, borderBottomLeftRadius: 6 }} />
         <View style={{ width: 240, height: 320, backgroundColor: c.paper, borderTopRightRadius: 10, borderBottomRightRadius: 10, padding: space.lg, justifyContent: 'space-between' }}>
           <View style={{ gap: 4 }}>
-            <Hand size={18}>A Roamie journey</Hand>
+            <Hand size={18}>A Kora journey</Hand>
             <Text style={{ fontFamily: fonts.serif, fontSize: 26, lineHeight: 31, color: c.text }}>{trip.title}</Text>
             <Text style={[font.caption, { color: c.muted }]}>{stampDate(trip.startDate)} – {stampDate(trip.endDate)}</Text>
           </View>

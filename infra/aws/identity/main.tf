@@ -6,7 +6,7 @@ locals {
   # Swagger sign-in exists only in development; production documentation has no browser client.
   callbacks = merge(
     local.development ? { browser = "${local.origin}/docs/oauth2-redirect.html" } : {},
-    { ios = "roamie:/auth/callback", android = "roamie:/auth/callback" },
+    { ios = "kora:/auth/callback", android = "kora:/auth/callback" },
   )
   identity_providers = concat(
     local.development ? ["COGNITO"] : [],

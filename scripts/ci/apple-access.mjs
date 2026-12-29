@@ -3,7 +3,7 @@ import { readFileSync, realpathSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 
-const bundleId = 'app.tesserix.roamie';
+const bundleId = 'app.tesserix.kora';
 
 export async function verifyAppleAccess(appId, lookup) {
   if (!/^[1-9][0-9]+$/.test(appId ?? '')) throw new Error('Expected a numeric ROAMIE_ASC_APP_ID.');
@@ -11,19 +11,19 @@ export async function verifyAppleAccess(appId, lookup) {
   try {
     app = await lookup();
   } catch {
-    throw new Error('Cannot verify the EAS and Apple connection. Check the Expo session and Roamie submission key.');
+    throw new Error('Cannot verify the EAS and Apple connection. Check the Expo session and Kora submission key.');
   }
   if (!app) {
-    throw new Error('Apple cannot find app.tesserix.roamie for this team. Check Apps, Removed Apps and the submission key before building.');
+    throw new Error('Apple cannot find app.tesserix.kora for this team. Check Apps, Removed Apps and the submission key before building.');
   }
   if (app.id !== appId || app.attributes?.bundleId !== bundleId) {
-    throw new Error('The Apple record does not match ROAMIE_ASC_APP_ID and app.tesserix.roamie.');
+    throw new Error('The Apple record does not match ROAMIE_ASC_APP_ID and app.tesserix.kora.');
   }
 }
 
 // Use the pinned CLI's submission credential resolver. Never serialize the key
 // or call the submission setup helper, which can create tester groups.
-async function lookupRoamie() {
+async function lookupKora() {
   const cli = createRequire(realpathSync(execFileSync('which', ['eas'], { encoding: 'utf8' }).trim()));
   if (cli('../package.json').version !== '28.5.0') throw new Error('Unexpected EAS version');
   const Session = cli('../build/user/SessionManager').default;
@@ -52,8 +52,8 @@ async function lookupRoamie() {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
-    await verifyAppleAccess(process.env.ROAMIE_ASC_APP_ID, lookupRoamie);
-    console.log('Apple confirmed the configured Roamie app and bundle.');
+    await verifyAppleAccess(process.env.ROAMIE_ASC_APP_ID, lookupKora);
+    console.log('Apple confirmed the configured Kora app and bundle.');
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;

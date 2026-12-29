@@ -56,7 +56,7 @@ impl Sender {
         {
             return Outcome::Failed;
         }
-        let result=http.post(&self.url).bearer_auth(&self.key).header("Idempotency-Key",id).timeout(Duration::from_secs(15)).json(&json!({"from":self.from,"to":[to],"subject":"Roamie: a friendly shared trip reminder","text":text})).send().await;
+        let result=http.post(&self.url).bearer_auth(&self.key).header("Idempotency-Key",id).timeout(Duration::from_secs(15)).json(&json!({"from":self.from,"to":[to],"subject":"Kora: a friendly shared trip reminder","text":text})).send().await;
         let Ok(mut response) = result else {
             return Outcome::Retry;
         };
@@ -186,7 +186,7 @@ pub async fn enqueue(
     if recent || count >= 20 || recipient_count >= 5 {
         return Err(Error::ReminderCooldown);
     }
-    let body=format!("Hi {},\n\nA friendly reminder for {}. When this reminder was requested, Roamie recorded {} as owed to {}. The oldest unpaid share was dated {}.\n\nPlease open Roamie > Budget > Split with a group to check the current balance. If you have already repaid this amount, please ask the group to record the repayment. This email is a reminder, not a payment request from your bank. Roamie does not move money.\n\nThis reminder was requested by a member of your Roamie group. If it is unexpected, contact sales@tesserix.app.\n",debtor.name,group.title,display_amount(owed.amount_minor,currency),creditor.name,owed.oldest_on);
+    let body=format!("Hi {},\n\nA friendly reminder for {}. When this reminder was requested, Kora recorded {} as owed to {}. The oldest unpaid share was dated {}.\n\nPlease open Kora > Budget > Split with a group to check the current balance. If you have already repaid this amount, please ask the group to record the repayment. This email is a reminder, not a payment request from your bank. Kora does not move money.\n\nThis reminder was requested by a member of your Kora group. If it is unexpected, contact sales@tesserix.app.\n",debtor.name,group.title,display_amount(owed.amount_minor,currency),creditor.name,owed.oldest_on);
     sqlx::query("INSERT INTO group_mail_outbox(group_id,id,actor_subject,from_id,to_id,currency,amount_minor,recipient,body) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9)").bind(group.id).bind(key).bind(&customer.sub).bind(from).bind(to).bind(currency).bind(owed.amount_minor).bind(&debtor.email).bind(body).execute(&mut **tx).await?;
     Ok(())
 }
@@ -341,7 +341,7 @@ mod tests {
         let task = tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
         let sender = Sender {
             key: "synthetic-test-key".into(),
-            from: "Roamie <test@example.invalid>".into(),
+            from: "Kora <test@example.invalid>".into(),
             url,
             recipients: None,
         };
@@ -418,7 +418,7 @@ mod queue_tests {
         mutable.database = Some(db.clone());
         mutable.mail = Some(Sender {
             key: "synthetic-only".into(),
-            from: "Roamie <test@example.invalid>".into(),
+            from: "Kora <test@example.invalid>".into(),
             url,
             recipients: None,
         });

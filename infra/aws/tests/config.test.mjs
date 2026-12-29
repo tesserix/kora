@@ -19,7 +19,7 @@ test('application requires a delegated domain, immutable owned image and real re
     ROAMIE_DEV_ZONE_ID: 'Z123456',
     ROAMIE_API_IMAGE: `737498657979.dkr.ecr.ap-south-1.amazonaws.com/roamie-development-api@sha256:${'a'.repeat(64)}`,
     DEV_RECIPIENTS: '["team@example.invalid"]',
-    RESEND_FROM: 'Roamie <test@example.invalid>',
+    RESEND_FROM: 'Kora <test@example.invalid>',
   };
   assert.equal(deployment('development', env).domain, 'dev-roamie-api.tesserix.app');
   for (const key of ['ROAMIE_SHARED_RDS_ID', 'ROAMIE_DEV_DOMAIN', 'ROAMIE_DEV_ZONE_ID', 'ROAMIE_API_IMAGE', 'DEV_RECIPIENTS']) {

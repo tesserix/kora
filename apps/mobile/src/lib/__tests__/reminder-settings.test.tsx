@@ -21,7 +21,7 @@ test('explains blocked permission and does not persist an enabled switch',async(
  expect(await screen.findByText(/Notifications are off/)).toBeTruthy();
  expect(screen.getByRole('button',{name:'Open notification settings'})).toBeTruthy();
  expect(screen.getByLabelText('Trip starts').props.value).toBe(false);
- expect(await AsyncStorage.getItem('roamie.reminders.v1.account')).toBeNull();
+ expect(await AsyncStorage.getItem('kora.reminders.v1.account')).toBeNull();
 });
 test('persists enabled reminders and restores them on remount without another prompt',async()=>{
  jest.mocked(Notifications.getPermissionsAsync).mockResolvedValue({granted:true,canAskAgain:true} as never);
@@ -29,14 +29,14 @@ test('persists enabled reminders and restores them on remount without another pr
  await waitFor(()=>expect(screen.getByLabelText('Trip starts').props.disabled).toBe(false));
  await fireEvent(screen.getByLabelText('Trip starts'),'valueChange',true);
  await waitFor(()=>expect(screen.getByLabelText('Trip starts').props.value).toBe(true));
- expect(JSON.parse((await AsyncStorage.getItem('roamie.reminders.v1.account'))!).start).toBe(true);
+ expect(JSON.parse((await AsyncStorage.getItem('kora.reminders.v1.account'))!).start).toBe(true);
  await first.unmount(); await app();
  await waitFor(()=>expect(screen.getByLabelText('Trip starts').props.value).toBe(true));
  expect(Notifications.requestPermissionsAsync).not.toHaveBeenCalled();
 });
 
 test('persists a checked forecast without overwriting personal balance reminders', async () => {
- const key='roamie.reminders.v1.account';
+ const key='kora.reminders.v1.account';
  const balance={groupId:'friends',title:'Friends',checkedAt:new Date().toISOString()};
  await AsyncStorage.setItem(key,JSON.stringify({weather:true}));
  await AsyncStorage.setItem(key+'.balances',JSON.stringify({friends:balance}));

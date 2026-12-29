@@ -1,4 +1,4 @@
-# Roamie: architecture (MVP 0–2)
+# Kora: architecture (MVP 0–2)
 
 ## Implementation boundary
 
@@ -48,7 +48,7 @@ Each row has independent capacity unless endpoints share a row.
 
 Network limits use the socket peer or Lambda Web Adapter's invocation context
 and group IPv6 addresses by /64. They reset with each process. API Gateway
-and Cognito retain their own controls. Roamie cannot count sign-in attempts
+and Cognito retain their own controls. Kora cannot count sign-in attempts
 that go directly to the identity provider.
 
 PostgreSQL shares verified customer and invitation limits across instances.
@@ -107,7 +107,7 @@ Every model call goes through one `ai` module in roamie-api:
   server-side.
 
 MVP 2 agents reuse this gateway's policies through ADK's Vertex integration and reach
-Roamie data **only through MCP tools**, never through direct DB access.
+Kora data **only through MCP tools**, never through direct DB access.
 
 ## Spoken translation
 

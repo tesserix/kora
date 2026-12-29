@@ -1,0 +1,4 @@
+module KoraVAD {
+  header "kora_denoise.h"
+  export *
+}

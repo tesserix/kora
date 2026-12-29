@@ -1,6 +1,6 @@
-# Dedicated Roamie PostgreSQL runtime
+# Dedicated Kora PostgreSQL runtime
 
-Roamie owns a two-instance CNPG cluster in its existing namespace. This change
+Kora owns a two-instance CNPG cluster in its existing namespace. This change
 connects the deployed API and installs the previously designed group/itinerary/
 expense schema; it does not expose unauthenticated persistence endpoints.
 Existing mobile trip storage remains local until the authenticated group API

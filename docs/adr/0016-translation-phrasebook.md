@@ -2,10 +2,10 @@
 
 Account-unlinked storage below is superseded by ADR 0017 for public release.
 
-Every translation was discarded after its response, so Roamie paid for the same
+Every translation was discarded after its response, so Kora paid for the same
 phrase again for each traveller and kept no record of how it translated. The
 product owner wants every translation kept, attributed to its surface, languages
-and model, reused for faster answers, and grown into Roamie's own corpus.
+and model, reused for faster answers, and grown into Kora's own corpus.
 
 Production served about ten conversation turns in the week to 20 October 2026.
 Planning envelope for public release: 20 stored translations/s at peak and
@@ -14,7 +14,7 @@ costs about 1 KB with indexes, so one million variants use about 1 GB of the
 cluster's 30 GiB. Plan partitioning or archival before five million rows.
 
 Store one row per distinct surface, source language, target language, prompt
-version, model, normalised source and translation in the Roamie database. A
+version, model, normalised source and translation in the Kora database. A
 repeat increments `uses` and `last_seen`; a different answer for the same source
 is a separate variant, so the most-used variant is the settled translation.
 Surfaces are `talk` (spoken and typed turns), `text` and `sign` (photo lines).

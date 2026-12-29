@@ -6,7 +6,7 @@ export type VoicePreference = 'match' | 'female' | 'male';
 export const TEXT_SIZES = [
   { value: 'system', label: 'Phone settings', description: 'Follows your phone’s text size.', scale: null },
   { value: 'compact', label: 'Compact', description: 'Slightly smaller text with the same easy-to-tap controls.', scale: 0.9 },
-  { value: 'normal', label: 'Normal', description: 'Roamie’s standard text size, independent of your phone’s text size.', scale: 1 },
+  { value: 'normal', label: 'Normal', description: 'Kora’s standard text size, independent of your phone’s text size.', scale: 1 },
   { value: 'large', label: 'Large', description: 'Larger text for easier reading.', scale: 1.2 },
 ] as const;
 export const APPEARANCES = [
@@ -19,7 +19,7 @@ type AppearancePreference = typeof APPEARANCES[number]['value'];
 type Preferences = { quiet: boolean; highContrast: boolean; vibration: boolean; voice: VoicePreference; textSize: TextSize; appearance: AppearancePreference };
 const defaults: Preferences = { quiet: false, highContrast: false, vibration: false, voice: 'match', textSize: 'system', appearance: 'system' };
 const VOICES: VoicePreference[] = ['match', 'female', 'male'];
-const KEY = 'roamie.accessibility.v1';
+const KEY = 'kora.accessibility.v1';
 const Context = createContext({ ...defaults, screenReader: false, reducedMotion: false, ready: true, error: '', update: (_change: Partial<Preferences>) => {} });
 
 export function AccessibilityProvider({ children }: { children: ReactNode }) {

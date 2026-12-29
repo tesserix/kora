@@ -9,7 +9,7 @@ use serde_json::{json, Value};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 // The native app's bundle ID, which is the client the app's codes are issued to.
-const CLIENT_ID: &str = "app.tesserix.roamie";
+const CLIENT_ID: &str = "app.tesserix.kora";
 
 fn unavailable() -> Error {
     Error::Unavailable("Apple sign-in removal")
@@ -143,7 +143,7 @@ mod tests {
         let calls = calls.lock().unwrap();
         assert_eq!(calls[0].0, "/auth/token");
         assert!(calls[0].1.contains("code=one-time"));
-        assert!(calls[0].1.contains("client_id=app.tesserix.roamie"));
+        assert!(calls[0].1.contains("client_id=app.tesserix.kora"));
         assert_eq!(calls[1].0, "/auth/revoke");
         assert!(calls[1].1.contains("token=apple-refresh"));
     }

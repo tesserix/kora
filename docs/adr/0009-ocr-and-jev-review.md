@@ -1,6 +1,6 @@
 # OCR evidence and TypeSafe JEV review
 
-Roamie reuses Document Intelligence for extraction and TypeSafe's JEV 1.13.0
+Kora reuses Document Intelligence for extraction and TypeSafe's JEV 1.13.0
 Choice contract, already validated by Kora. Authentication, money conversion,
 source status and user confirmation remain application rules. JEV judges bounded
 text evidence; it does not read image/audio bytes or establish numerical truth.
@@ -16,7 +16,7 @@ The API sends the typed Choice contract to its private gateway's `/v1/decisions`
 The gateway alone calls TypeSafe `/v1/systemone`, pins the provider model and
 injects the OpenBao credential. The API holds no TypeSafe key. This replaces the
 initial direct-provider implementation after the gateway requirement was clarified;
-see [ADR 0010](0010-private-ai-gateway-and-console.md). Roamie delegates its
+see [ADR 0010](0010-private-ai-gateway-and-console.md). Kora delegates its
 verified Zitadel customer access token and uses its own Kubernetes service account,
 with strict mobile-client audience validation and workload admission at the gateway.
 No Firebase credential or Kora service identity is reused.

@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 3.22)
+project(kora_vad C CXX)
+set(VAD_ROOT ${CMAKE_CURRENT_SOURCE_DIR}/../../../../ios/common)
+file(GLOB_RECURSE VAD_SOURCES ${VAD_ROOT}/src/*.c ${VAD_ROOT}/fvad/src/*.c)
+add_library(kora_vad SHARED vad-jni.cpp ${VAD_SOURCES})
+target_include_directories(kora_vad PRIVATE ${VAD_ROOT}/include ${VAD_ROOT}/src ${VAD_ROOT}/fvad/include ${VAD_ROOT}/fvad/src)
+
+target_compile_definitions(kora_vad PRIVATE COMPILE_OPUS)
+target_link_libraries(kora_vad m)
+target_link_options(kora_vad PRIVATE "-Wl,-z,max-page-size=16384")

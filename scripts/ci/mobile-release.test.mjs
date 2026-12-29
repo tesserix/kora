@@ -17,8 +17,8 @@ test('app is linked to its own Tesserix project on both platforms', () => {
   const { expo } = read('apps/mobile/app.json');
   assert.equal(expo.owner, 'tesserix-org');
   assert.equal(expo.extra.eas.projectId, '63682eea-a1b0-4b53-aa53-0873e7a88135');
-  assert.equal(expo.ios.bundleIdentifier, 'app.tesserix.roamie');
-  assert.equal(expo.android.package, 'app.tesserix.roamie');
+  assert.equal(expo.ios.bundleIdentifier, 'app.tesserix.kora');
+  assert.equal(expo.android.package, 'app.tesserix.kora');
 });
 test('the simulator preview runs standalone without Apple signing or Metro', () => {
   const eas = read('apps/mobile/eas.json');

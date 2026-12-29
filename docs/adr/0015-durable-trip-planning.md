@@ -17,7 +17,7 @@ not provide restart recovery.
 
 ## Decision
 
-Add a durable, user-scoped planning job to the existing Roamie API and Postgres.
+Add a durable, user-scoped planning job to the existing Kora API and Postgres.
 Keep the existing synchronous endpoint for older clients and other specialists.
 New mobile clients use POST/GET/DELETE `/v1/trips/{trip}/planning`.
 

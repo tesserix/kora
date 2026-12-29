@@ -2,7 +2,7 @@ import { turnUpload } from './turn-upload';
 import { ApiError as RequestError, apiRequest } from './trip-api';
 import type { StatementLine } from './statement';
 import { isOnline, offlineTurn, translateOffline } from './offline-translation';
-const OFFLINE = "Can't reach Roamie. Check your connection and try again.";
+const OFFLINE = "Can't reach Kora. Check your connection and try again.";
 
 export class ApiError extends Error {
   constructor(message: string, public readonly status?: number, public readonly code?: string) { super(message); }
@@ -15,7 +15,7 @@ async function call<T>(path: string, payload?: unknown, signal?: AbortSignal, mi
   try {
     return await apiRequest<T>(path, payload, async response => {
       const body = await response.json();
-      if (body === null) throw new ApiError('Roamie returned an unreadable response. Please try again.');
+      if (body === null) throw new ApiError('Kora returned an unreadable response. Please try again.');
       return body as T;
     }, milliseconds, signal, payload === undefined ? 'GET' : 'POST', ...(traceId ? [traceId] as const : []));
   } catch (error) {

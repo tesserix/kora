@@ -1,6 +1,6 @@
 # ADR 0027: Product analytics
 
-Roamie had no view of activation, feature use or failures. The mobile app sends
+Kora had no view of activation, feature use or failures. The mobile app sends
 events to its own PostHog EU project. Only builds that call the production API
 carry the key, and every event is tagged `environment: production`.
 

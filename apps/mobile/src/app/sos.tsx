@@ -55,7 +55,7 @@ export default function Sos() {
             {!manualCountry && here.checkedAt ? <Text style={[font.caption, { color: c.muted }]}>Location checked {new Date(here.checkedAt).toLocaleTimeString()}</Text> : null}
           </View>
         </View>
-        {numbers ? <SectionLabel>Tap to open your phone dialler</SectionLabel> : <Text style={[font.body, { color: c.text }]}>Use your phone’s Emergency Call screen if you need urgent help. Roamie cannot identify a local number yet.</Text>}
+        {numbers ? <SectionLabel>Tap to open your phone dialler</SectionLabel> : <Text style={[font.body, { color: c.text }]}>Use your phone’s Emergency Call screen if you need urgent help. Kora cannot identify a local number yet.</Text>}
         <View style={{ gap: space.sm }}>
           {lines.map((l) => (
             <Pressable
@@ -78,7 +78,7 @@ export default function Sos() {
           <Button label="Share my location" icon="location.fill" kind="secondary" disabled={!here.coords} onPress={shareLocation} />
         <SearchPicker title="Country or region" value={country ?? ''} options={options} onChange={setManualCountry} />
         <Button label={manualCountry ? 'Use my current location' : 'Refresh my location'} kind="secondary" busy={here.status === 'loading'} onPress={() => { setManualCountry(''); here.refresh(); }} />
-        {here.status === 'denied' ? <Button label="Open location settings" kind="secondary" onPress={() => { void Linking.openSettings().catch(() => Alert.alert('Open your phone settings', 'Allow location access for Roamie.')); }} /> : null}
+        {here.status === 'denied' ? <Button label="Open location settings" kind="secondary" onPress={() => { void Linking.openSettings().catch(() => Alert.alert('Open your phone settings', 'Allow location access for Kora.')); }} /> : null}
           <Text style={[font.caption, { color: c.muted }]}>Numbers are stored on your phone, not fetched live. Availability can vary by region and network.</Text>
         </View>
       </ScrollView>

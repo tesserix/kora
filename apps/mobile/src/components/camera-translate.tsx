@@ -70,7 +70,7 @@ export function CameraTranslate({ mine, bottom }: { mine: string; bottom: number
     if (camera) {
       const perm = await ImagePicker.requestCameraPermissionsAsync();
       if (!perm.granted) {
-        setRead({ status: 'error', message: 'Roamie needs the camera to read signs. Turn it on in Settings, or choose a photo.' });
+        setRead({ status: 'error', message: 'Kora needs the camera to read signs. Turn it on in Settings, or choose a photo.' });
         return;
       }
       try {
@@ -92,7 +92,7 @@ export function CameraTranslate({ mine, bottom }: { mine: string; bottom: number
       next = await toJpeg(a.uri);
     } catch {
       setPhoto(null);
-      setRead({ status: 'error', message: "Roamie couldn't open that photo. Try another one." });
+      setRead({ status: 'error', message: "Kora couldn't open that photo. Try another one." });
       return;
     }
     if (!mounted.current) return;

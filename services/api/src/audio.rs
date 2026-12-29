@@ -195,7 +195,7 @@ async fn decode_with_timeout(
         })?
 }
 
-// RoamieCapture already writes mono 16 kHz signed 16-bit PCM on both platforms.
+// KoraCapture already writes mono 16 kHz signed 16-bit PCM on both platforms.
 // Only this exact layout can skip the external decoder. VAD and MP3 encoding still run.
 fn native_pcm(data: &[u8]) -> Option<Vec<i16>> {
     let pcm = data.get(44..)?;

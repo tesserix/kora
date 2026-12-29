@@ -1,13 +1,13 @@
-# Roamie
+# Kora
 
 **Your travel mate that speaks the language, minds the money, and knows who to call.**
 
-Roamie is a simple, calm companion app for people travelling abroad. It fixes three
+Kora is a simple, calm companion app for people travelling abroad. It fixes three
 things travellers juggle across five different apps today:
 
-| Pillar | The pain today | Roamie |
+| Pillar | The pain today | Kora |
 |---|---|---|
-| **Talk** | Translation apps make you pick "from" and "to" and tap a switch before every turn. | Set *your* language once. Roamie hears which language is spoken and translates the right way automatically. |
+| **Talk** | Translation apps make you pick "from" and "to" and tap a switch before every turn. | Set *your* language once. Kora hears which language is spoken and translates the right way automatically. |
 | **Spend & Eat** | Budgets live in a spreadsheet, spending in a banking app, and "where can I eat vegan near me?" in yet another app. | One trip budget, read-only spend tracking with alerts, and nearby places that match your diet and budget. |
 | **SOS** | Nobody knows the ambulance number in the country they just landed in. | The right emergency numbers and your embassy for whatever country you're in, one tap, offline. |
 
@@ -27,7 +27,7 @@ and release gates.
 2. **AI interprets; data decides.** Gemini through the private AI gateway translates, interprets OCR evidence and
    ranks places. Emergency numbers, balances, FX rates and budget maths come only from
    deterministic, sourced data. Never from a model.
-3. **Read-only money.** Roamie can see transactions. It can never move money, and it
+3. **Read-only money.** Kora can see transactions. It can never move money, and it
    never stores card numbers or bank credentials.
 4. **Free, simple social sign-in.** Google on iOS and Android, plus Apple
    on iOS. No password signup, subscriptions or in-app payments. Local wallet data is

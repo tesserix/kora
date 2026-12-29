@@ -38,7 +38,7 @@ def post(webhook, text):
     req = Request(
         webhook,
         json.dumps({
-            "text": "New Roamie signup · Production",
+            "text": "New Kora signup · Production",
             "blocks": [{"type": "section", "text": {"type": "plain_text", "text": text}}],
             "unfurl_links": False,
             "unfurl_media": False,
@@ -60,7 +60,7 @@ def deliver(rows, last, send, save):
         )
         identifier = account if account and "@" not in account else None
         send(
-            "🎉 New Roamie signup · Production\n"
+            "🎉 New Kora signup · Production\n"
             f"Display name: {display or 'Not available'}\n"
             f"Email: {masked_email or 'Not available'}\n"
             f"Account ID: {identifier or 'Not available'}\n"

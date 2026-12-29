@@ -15,7 +15,7 @@ test('loading remains accessible without starting movement when reduced motion i
   jest.spyOn(AccessibilityInfo, 'isReduceMotionEnabled').mockResolvedValue(true);
   const loop = jest.spyOn(Animated, 'loop');
   await render(<AccessibilityProvider><TravelLoading /></AccessibilityProvider>);
-  expect(await screen.findByRole('progressbar', { name: 'Getting Roamie ready' })).toBeTruthy();
+  expect(await screen.findByRole('progressbar', { name: 'Getting Kora ready' })).toBeTruthy();
   expect(screen.getByText('Your next chapter awaits.')).toBeTruthy();
   expect(loop).not.toHaveBeenCalled();
 });

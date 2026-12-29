@@ -384,7 +384,7 @@ export function GroupBudget({
           p.email,
           p.whatsapp,
           p.hasAccount
-            ? "Connected to Roamie"
+            ? "Connected to Kora"
             : p.invitedUntil
               ? `Invited until ${p.invitedUntil}`
               : "Recorded traveller · no account needed",
@@ -404,7 +404,7 @@ export function GroupBudget({
           ...(group.isOwner && !p.hasAccount && p.email
             ? [
                 {
-                  label: `Invite ${p.name} to Roamie`,
+                  label: `Invite ${p.name} to Kora`,
                   text: "Invite",
                   run: () => {
                     Alert.alert(
@@ -429,7 +429,7 @@ export function GroupBudget({
                                       text: "Share invitation",
                                       onPress: () => {
                                         void Share.share({
-                                          message: `Join our Roamie group “${group.title}”. Sign in with ${p.email}, then open Budget → Split with a group and accept your invitation. The invitation expires after seven days.`,
+                                          message: `Join our Kora group “${group.title}”. Sign in with ${p.email}, then open Budget → Split with a group and accept your invitation. The invitation expires after seven days.`,
                                         }).catch(() =>
                                           setError(
                                             "Could not open sharing. Try again.",
@@ -491,7 +491,7 @@ export function GroupBudget({
       entries = group.settlements.map((s) => ({
         id: s.id,
         title: `${name(s.fromId)} repaid ${name(s.toId)}`,
-        subtitle: `${s.occurredOn} · Recorded payment; Roamie does not transfer money`,
+        subtitle: `${s.occurredOn} · Recorded payment; Kora does not transfer money`,
         amount: groupFormat(s.amountMinor, s.currency),
         estimate: estimate(s.amountMinor, s.currency),
         actions:

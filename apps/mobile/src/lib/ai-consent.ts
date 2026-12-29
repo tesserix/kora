@@ -4,8 +4,8 @@ import { trackEvent } from './analytics';
 import { session } from './auth-client';
 
 export const AI_CONSENT_VERSION = '2026-12-25';
-export const aiConsentKey = (subject: string) => `roamie.ai-consent.${AI_CONSENT_VERSION}.${encodeURIComponent(subject)}`;
-export const AI_DISCLOSURE = 'With your permission, Roamie sends the text and recent conversation, voice recordings, selected images or documents, and trip details needed for your request to Tesserix services, Google Cloud AI and TypeSafe JEV for translation, recognition, planning and quality review. If camera translation needs another attempt, Anthropic and OpenAI models on Amazon Bedrock may process the photo in India (Mumbai or Hyderabad). Documents also use our document-recognition service. Ask your conversation partner before sharing their speech. AI can make mistakes. You can withdraw permission in Profile & settings → AI data sharing. Read the Privacy policy there for storage and retention details.';
+export const aiConsentKey = (subject: string) => `kora.ai-consent.${AI_CONSENT_VERSION}.${encodeURIComponent(subject)}`;
+export const AI_DISCLOSURE = 'With your permission, Kora sends the text and recent conversation, voice recordings, selected images or documents, and trip details needed for your request to Tesserix services, Google Cloud AI and TypeSafe JEV for translation, recognition, planning and quality review. If camera translation needs another attempt, Anthropic and OpenAI models on Amazon Bedrock may process the photo in India (Mumbai or Hyderabad). Documents also use our document-recognition service. Ask your conversation partner before sharing their speech. AI can make mistakes. You can withdraw permission in Profile & settings → AI data sharing. Read the Privacy policy there for storage and retention details.';
 const pending = new Map<string, Promise<void>>();
 const withdrawals = new Map<string, number>();
 const blocked = new Set<string>();
@@ -48,7 +48,7 @@ export async function requireAIConsent(subject: string, signal?: AbortSignal): P
   if (blocked.has(subject)) throw denied();
   const choice = await AsyncStorage.getItem(aiConsentKey(subject));
   if (choice === 'denied') throw denied();
-  if (choice == null && await AsyncStorage.getItem(`roamie.ai-consent.2026-10-21.${encodeURIComponent(subject)}`) === 'denied') throw denied();
+  if (choice == null && await AsyncStorage.getItem(`kora.ai-consent.2026-10-21.${encodeURIComponent(subject)}`) === 'denied') throw denied();
   if (choice !== 'allowed') {
     let abort: (() => void) | undefined;
     try {
