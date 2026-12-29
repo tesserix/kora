@@ -8,7 +8,7 @@ Pod::Spec.new do |s|
   s.homepage = 'https://tesserix.app'
   s.platforms = { :ios => '16.4' }
   s.swift_version = '5.9'
-  s.source = { :git => 'https://github.com/tesserix/roamie.git' }
+  s.source = { :git => 'https://github.com/tesserix/kora.git' }
   s.static_framework = true
   s.dependency 'ExpoModulesCore'
   s.dependency 'GoogleMLKit/Translate', '8.0.0'

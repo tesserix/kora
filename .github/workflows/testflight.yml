@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   preflight:
-    if: github.ref == 'refs/heads/main' && github.repository == 'tesserix/roamie'
+    if: github.ref == 'refs/heads/main' && (github.repository == 'tesserix/roamie' || github.repository == 'tesserix/kora')
     environment: testflight
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -53,7 +53,7 @@ jobs:
 
   submit:
     needs: [preflight, verify]
-    if: github.ref == 'refs/heads/main' && github.repository == 'tesserix/roamie'
+    if: github.ref == 'refs/heads/main' && (github.repository == 'tesserix/roamie' || github.repository == 'tesserix/kora')
     runs-on: xcode-27
     timeout-minutes: 120
     environment: testflight

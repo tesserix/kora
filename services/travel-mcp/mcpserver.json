@@ -35,7 +35,7 @@
     ],
     "repository": {
       "source": "github",
-      "url": "https://github.com/tesserix/roamie"
+      "url": "https://github.com/tesserix/kora"
     },
     "serviceSelector": {
       "namespaces": {
