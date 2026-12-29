@@ -66,7 +66,7 @@ impl Config {
     }
 }
 
-const DEVELOPMENT_POOL: &str = "ap-south-1_ziaXoE5Ax";
+const DEVELOPMENT_POOL: &str = "ap-south-1_1IHGnbfVY";
 pub(crate) const DEVELOPMENT_HOSTED: &str =
     "https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com";
 
@@ -588,7 +588,7 @@ mod cognito_config_tests {
             match key {
                 "AUTH_PROVIDER" => "cognito",
                 "ROAMIE_STAGE" => "development",
-                "COGNITO_USER_POOL_ID" => "ap-south-1_ziaXoE5Ax",
+                "COGNITO_USER_POOL_ID" => "ap-south-1_1IHGnbfVY",
                 "COGNITO_HOSTED_ORIGIN" => {
                     "https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com"
                 }
@@ -607,7 +607,7 @@ mod cognito_config_tests {
         let config = Config::from_lookup(environment).expect("Cognito config");
         assert_eq!(
             config.issuer,
-            "https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_ziaXoE5Ax"
+            "https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_1IHGnbfVY"
         );
         assert!(config.jwks_url.ends_with("/.well-known/jwks.json"));
         let public = config.public.unwrap();
@@ -657,7 +657,7 @@ mod cognito_config_tests {
     #[test]
     fn production_rejects_the_dev_pool_missing_apple_and_bad_origins() {
         for (key, value) in [
-            ("COGNITO_USER_POOL_ID", "ap-south-1_ziaXoE5Ax"),
+            ("COGNITO_USER_POOL_ID", "ap-south-1_1IHGnbfVY"),
             ("COGNITO_USER_POOL_ID", "not-a-pool"),
             ("COGNITO_USER_POOL_ID", "ap-south-1_bad/id"),
             (

@@ -403,7 +403,7 @@ mod cognito_docs_tests {
         let hosted = "https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com";
         let config = PublicConfig {
             provider: "cognito".into(),
-            issuer: "https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_ziaXoE5Ax".into(),
+            issuer: "https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_1IHGnbfVY".into(),
             authorization_endpoint: format!("{hosted}/oauth2/authorize"),
             token_endpoint: format!("{hosted}/oauth2/token"),
             client_ids: json!({"ios":"ios","android":"android"}),
