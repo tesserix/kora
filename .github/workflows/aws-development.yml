@@ -17,7 +17,7 @@ on:
         type: boolean
         default: false
       domain:
-        description: Roamie development API hostname
+        description: Kora development API hostname
         type: string
         default: dev-roamie-api.tesserix.app
       zone_id:

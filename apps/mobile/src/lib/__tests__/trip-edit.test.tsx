@@ -17,7 +17,7 @@ jest.mock('react-native-view-shot', () => ({ captureRef: jest.fn() }));
 jest.mock('expo-media-library', () => ({}));
 jest.mock('expo-file-system', () => ({ Paths: { document: 'file:///test' }, Directory: class { uri = 'file:///test'; }, File: class {} }));
 jest.mock('expo-video', () => ({ useVideoPlayer: jest.fn(), VideoView: () => null }));
-jest.mock('../auth-client', () => ({ API_BASE: 'https://roamie.test', session: { subscribe: () => () => {}, current: () => null } }));
+jest.mock('../auth-client', () => ({ API_BASE: 'https://kora.test', session: { subscribe: () => () => {}, current: () => null } }));
 jest.mock('../planning-jobs', () => ({ startPlanning: jest.fn(), loadPlanningJob: jest.fn(async () => null), resumePlanning: jest.fn(), cancelPlanning: jest.fn() }));
 jest.mock('../trip-manager', () => ({ ...jest.requireActual<typeof import('../trip-manager')>('../trip-manager'), loadTravelProfile: jest.fn() }));
 

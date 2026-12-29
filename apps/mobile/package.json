@@ -1,5 +1,5 @@
 {
-  "name": "roamie-mobile",
+  "name": "kora-mobile",
   "main": "expo-router/entry",
   "version": "1.1.6",
   "dependencies": {

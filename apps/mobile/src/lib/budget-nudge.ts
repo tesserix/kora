@@ -18,5 +18,5 @@ export async function nudge(threshold: number, spent: number, budget: number, ho
     threshold >= 100
       ? `You've used your whole budget (${format(spent, home)} of ${format(budget, home)}).`
       : `You've used ${threshold}% of your budget. ${format(budget - spent, home)} left.`;
-  await Notifications.scheduleNotificationAsync({ content: { title: 'Roamie budget', body }, trigger: null });
+  await Notifications.scheduleNotificationAsync({ content: { title: 'Kora budget', body }, trigger: null });
 }

@@ -1,6 +1,6 @@
 # Personal trip manager identity
 
-Customer authentication is owned by Roamie's Cognito user pool.
+Customer authentication is owned by Kora's Cognito user pool.
 `PUT /v1/trips/{trip}/profile` saves the authenticated customer's preferences;
 `GET` returns the saved profile and server-generated revision. The PUT body is
 `{"expected_revision": null, "preferences": {"allergies": ["peanuts"]}}` for

@@ -13,7 +13,7 @@ import { dayPhotos, dayRange, daysUntil, earnedStamps, homeTrip, localDate, stam
 import { useTrips } from '@/lib/trip-store';
 import type { Trip } from '@/lib/trips';
 
-const seenKey = (account: string) => `roamie.stamps.seen.v1.${encodeURIComponent(account)}`;
+const seenKey = (account: string) => `kora.stamps.seen.v1.${encodeURIComponent(account)}`;
 
 function nextStop(trip: Trip, index: number, now: Date) {
   const clock = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
@@ -69,7 +69,7 @@ export default function Home() {
             {trip ? <>
               <Text numberOfLines={1} style={[font.headline, { color: c.text }]}>{trip.title}</Text>
               <Text numberOfLines={1} style={[font.caption, { color: c.muted }]}>{phase === 'during' ? `${trip.days[current].destination?.split(',')[0] ?? trip.destination} · Day ${current + 1} of ${trip.days.length}` : phase === 'before' ? `${trip.days.length} days · starts ${stampDate(trip.startDate)}` : 'Home again'}</Text>
-            </> : <Text style={[font.headline, { color: c.text }]}>Roamie</Text>}
+            </> : <Text style={[font.headline, { color: c.text }]}>Kora</Text>}
           </View>
           <Pressable accessibilityRole="button" accessibilityLabel="Emergency help" onPress={() => open('/sos')} style={[styles.sos, { backgroundColor: c.dangerSoft }]}>
             <Icon name="phone.fill" size={13} color={c.danger} /><Text style={{ color: c.danger, fontWeight: '700', fontSize: 13 }}>SOS</Text>

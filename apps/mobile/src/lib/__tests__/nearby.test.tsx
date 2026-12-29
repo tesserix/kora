@@ -34,7 +34,7 @@ test('location denial offers retry and Settings failure is actionable', async ()
   global.fetch = jest.fn<typeof global.fetch>().mockResolvedValue({ ok: true, status: 200, json: async () => ({ places: [place], relaxed: [] }) } as Response);
   await open();
   await fireEvent.press(await screen.findByRole('button', { name: 'Open Settings' }));
-  await waitFor(() => expect(alert).toHaveBeenCalledWith('Open your phone settings', 'Allow location access for Roamie, then return and tap Try again.'));
+  await waitFor(() => expect(alert).toHaveBeenCalledWith('Open your phone settings', 'Allow location access for Kora, then return and tap Try again.'));
   jest.mocked(Location.getForegroundPermissionsAsync).mockResolvedValue({ granted: true } as never);
   await fireEvent.press(screen.getByRole('button', { name: 'Try again' }));
   expect(await screen.findByText('Tea cafe')).toBeTruthy();

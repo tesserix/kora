@@ -194,4 +194,4 @@ def main() -> None:
             passwords["console-password"],
             stage=stage,
         )
-    print("Roamie database and scoped roles initialized; no existing password rotated")
+    print("Kora database and scoped roles initialized; no existing password rotated")

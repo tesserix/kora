@@ -39,7 +39,7 @@ export default $config({
     const vpcId = await metadata("network/vpc-id");
     const vpc = await aws.ec2.getVpc({ id: vpcId });
     if (vpc.cidrBlock !== "10.40.0.0/16" || vpc.tags.Name !== "development-shared") {
-      throw new Error("Roamie must use the new foundation shared development VPC");
+      throw new Error("Kora must use the new foundation shared development VPC");
     }
     const privateSubnets = (await metadata("network/private-subnet-ids")).split(",");
     const publicSubnets = (await metadata("network/public-subnet-ids")).split(",");
@@ -64,18 +64,18 @@ export default $config({
     const budget: unknown = JSON.parse(await metadata("postgres/connection-budget"));
     if (!budget || typeof budget !== "object" || !("roamie" in budget)
       || typeof budget.roamie !== "number" || !Number.isInteger(budget.roamie) || budget.roamie < 8) {
-      throw new Error("Foundation must approve Roamie's eight-connection runtime budget");
+      throw new Error("Foundation must approve Kora's eight-connection runtime budget");
     }
     const appGroupId = await metadata("postgres/clients/roamie/security-group-id");
     const appGroup = await aws.ec2.getSecurityGroup({ id: appGroupId });
     if (appGroup.vpcId !== vpcId || appGroup.name !== "development-shared-roamie") {
-      throw new Error("Foundation must approve the Roamie runtime group before deployment");
+      throw new Error("Foundation must approve the Kora runtime group before deployment");
     }
     const appSg = aws.ec2.SecurityGroup.get("Application", appGroupId);
     const approvedDatabaseHost = aws.ec2.SecurityGroup.get("SharedDatabaseNetwork", sharedDb.vpcSecurityGroups[0]).ingress.apply(rules => {
       if (!rules.some(rule => rule.protocol === "tcp" && rule.fromPort === 5432
         && rule.toPort === 5432 && rule.securityGroups?.includes(appGroupId))) {
-        throw new Error("Foundation must approve the Roamie database ingress before deployment");
+        throw new Error("Foundation must approve the Kora database ingress before deployment");
       }
       return sharedDb.address;
     });
@@ -85,7 +85,7 @@ export default $config({
       name: `/roamie/development/auth/cognito/${path}`, withDecryption: false,
     })).value])));
     if (identity["user-pool-id"] !== "ap-south-1_ziaXoE5Ax" || identity["google-enabled"] !== "true") {
-      throw new Error("The dedicated Roamie Cognito Google provider must be ready before runtime cutover");
+      throw new Error("The dedicated Kora Cognito Google provider must be ready before runtime cutover");
     }
     const baseEnvironment = {
       ROAMIE_STAGE: "development",
@@ -222,7 +222,7 @@ export default $config({
       action: "lambda:InvokeFunction", function: api.name, principal: "*", invokedViaFunctionUrl: true,
     });
     const mediaIngress = new aws.ec2.SecurityGroup("MediaIngress", {
-      vpcId, description: "Roamie media load balancer ingress",
+      vpcId, description: "Kora media load balancer ingress",
     });
     const media = new sst.aws.Service("Media", {
       cluster, image: config.image, architecture: "x86_64", cpu: "0.5 vCPU", memory: "1 GB",

@@ -114,7 +114,7 @@ export function Hand({ children, size = 20, color, style }: { children: ReactNod
   return <Text style={[{ fontFamily: fonts.hand, fontSize: size, lineHeight: size * 1.2, color: color ?? c.accent }, style]}>{children}</Text>;
 }
 
-/** Roamie's one sentence, set in the serif. */
+/** Kora's one sentence, set in the serif. */
 export function Say({ children }: { children: ReactNode }) {
   const c = useColors();
   return <Text accessibilityRole="header" style={[font.title, { color: c.text, fontSize: 24, lineHeight: 31 }]}>{children}</Text>;
@@ -242,9 +242,9 @@ export function AskBar({ actions, onAsk, onMic, onCamera, bottom }: { actions: A
         ))}
       </View>
       <View style={{ flexDirection: 'row', gap: space.sm, paddingHorizontal: space.md, alignItems: 'center' }}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Ask Roamie" onPress={onAsk} style={[styles.ask, { backgroundColor: c.surface, borderColor: c.border }]}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Ask Kora" onPress={onAsk} style={[styles.ask, { backgroundColor: c.surface, borderColor: c.border }]}>
           <Icon name="sparkles" size={18} color={c.accent} />
-          <Text style={{ flex: 1, fontSize: 16, color: c.muted }}>Ask Roamie</Text>
+          <Text style={{ flex: 1, fontSize: 16, color: c.muted }}>Ask Kora</Text>
           {onCamera ? <Pressable accessibilityRole="button" accessibilityLabel="Read a sign or menu" hitSlop={8} onPress={onCamera}><Icon name="camera.fill" size={20} color={c.text} /></Pressable> : null}
         </Pressable>
         <Pressable accessibilityRole="button" accessibilityLabel="Talk" onPress={onMic} style={({ pressed }) => [styles.mic, { backgroundColor: c.accent, opacity: pressed ? 0.85 : 1 }]}>

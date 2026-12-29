@@ -11,5 +11,5 @@ export function balanceReminders(notice:BalanceNotice,now:Date):TripReminder[] {
   if(!Number.isFinite(checked.getTime()) || typeof notice.groupId!=='string' || typeof notice.title!=='string') return [];
   const first=new Date(checked);first.setHours(18,0,0,0);
   if(first<=checked) first.setDate(first.getDate()+1);
-  return Array.from({length:7},(_,index)=>{const date=new Date(first);date.setDate(date.getDate()+index);return {tripId:`group:${notice.groupId}`,groupId:notice.groupId,kind:'balances' as const,title:'Shared expense check-in',body:`Open ${notice.title.slice(0,120)} in Roamie to review who owes whom and check the latest repayments.`,date};}).filter(plan=>plan.date>now);
+  return Array.from({length:7},(_,index)=>{const date=new Date(first);date.setDate(date.getDate()+index);return {tripId:`group:${notice.groupId}`,groupId:notice.groupId,kind:'balances' as const,title:'Shared expense check-in',body:`Open ${notice.title.slice(0,120)} in Kora to review who owes whom and check the latest repayments.`,date};}).filter(plan=>plan.date>now);
 }

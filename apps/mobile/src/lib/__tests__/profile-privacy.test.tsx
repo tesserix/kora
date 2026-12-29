@@ -40,8 +40,8 @@ test.each<typeof Platform.OS>(['ios', 'android'])('%s signs out from the profile
   expect(screen.getByRole('header', {name:'Account'})).toBeTruthy();
   await fireEvent.press(screen.getByRole('button', {name:'Sign out'}));
   await waitFor(() => expect(session.current()).toBeNull());
-  expect(SecureStore.deleteItemAsync).toHaveBeenCalledWith('roamie.auth.v1');
-  expect(SecureStore.deleteItemAsync).toHaveBeenCalledWith('roamie.auth.pending.v1');
+  expect(SecureStore.deleteItemAsync).toHaveBeenCalledWith('kora.auth.v1');
+  expect(SecureStore.deleteItemAsync).toHaveBeenCalledWith('kora.auth.pending.v1');
   expect(Notifications.cancelAllScheduledNotificationsAsync).toHaveBeenCalledTimes(1);
   expect(global.fetch).toHaveBeenCalledWith('https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/revoke', expect.objectContaining({
     method:'POST', body:expect.stringContaining(`client_id=${platform}`),
@@ -60,7 +60,7 @@ test.each<typeof Platform.OS>(['ios', 'android'])('%s shows privacy actions only
   await fireEvent.press(screen.getByRole('link', {name:'Privacy policy'}));
   expect(open).toHaveBeenLastCalledWith('https://roamie-api.tesserix.app/privacy');
   await fireEvent.press(screen.getByRole('button', {name:'Delete my account'}));
-  expect(screen.getByText('Delete your Roamie account?')).toBeTruthy();
+  expect(screen.getByText('Delete your Kora account?')).toBeTruthy();
   expect(open).toHaveBeenCalledTimes(1);
   await act(async () => { await session.clear(); });
   await waitFor(() => expect(screen.queryByRole('link', {name:'Privacy policy'})).toBeNull());

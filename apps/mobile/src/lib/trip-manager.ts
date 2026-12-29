@@ -81,7 +81,7 @@ export function planTotal(option: TripOption): number {
   return Object.values(option.budget).reduce((total, amount) => total + amount, 0);
 }
 export function validatePlanOptions(options: TripOption[] | undefined, profile: SavedTravelProfile, evidenceIds: string[]): asserts options is TripOption[] {
-  if (!options || options.length !== 3 || options.map(option => option.tier).join(',') !== 'budget,balanced,premium') throw new Error('Roamie could not validate three distinct plans. Please try again.');
+  if (!options || options.length !== 3 || options.map(option => option.tier).join(',') !== 'budget,balanced,premium') throw new Error('Kora could not validate three distinct plans. Please try again.');
   const dates = tripDates(profile.preferences.start_date ?? '',profile.preferences.end_date ?? '');
   let previous = -1;
   for (const option of options) {

@@ -86,7 +86,7 @@ export function StoreProvider({ children, accountId, sync: syncEnabled = false }
     let mounted = true;
     const operation = writes.current.then(() => AsyncStorage.setItem(key, JSON.stringify(state)));
     writes.current = operation.catch(() => {});
-    operation.then(() => { if (mounted) setError(null); }).catch(() => { if (mounted) setError('Your latest wallet changes have not been saved. Keep Roamie open and try again.'); });
+    operation.then(() => { if (mounted) setError(null); }).catch(() => { if (mounted) setError('Your latest wallet changes have not been saved. Keep Kora open and try again.'); });
     return () => { mounted = false; };
   }, [ready, state, key, saveAttempt]);
 

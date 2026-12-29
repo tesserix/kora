@@ -31,8 +31,8 @@ export function AccountDeletion({ scheduled = false }: { scheduled?: boolean }) 
       if (!result.deleted && !result.eraseAfter) throw new Error('Could not confirm deletion. Please retry.');
       // The phone's copy is kept while the account can still be restored.
       if (result.deleted) await clearAll();
-      const apple = result.appleRevoked === false ? ' To end Sign in with Apple too, remove Roamie in Settings → your name → Sign in with Apple.' : '';
-      if (result.deleted) Alert.alert('Account deleted', `Your Roamie account and data have been deleted. You can sign up again any time, starting with an empty account.${apple}`);
+      const apple = result.appleRevoked === false ? ' To end Sign in with Apple too, remove Kora in Settings → your name → Sign in with Apple.' : '';
+      if (result.deleted) Alert.alert('Account deleted', `Your Kora account and data have been deleted. You can sign up again any time, starting with an empty account.${apple}`);
       else Alert.alert('Deletion scheduled', `Your account will be permanently deleted on ${deletionDate(result.eraseAfter!)}. Sign in before then to restore it.${apple}`);
       await signOut();
     } catch (problem) { setError(problem instanceof Error ? problem.message : 'Could not delete your account. Please retry.'); }
@@ -54,7 +54,7 @@ export function AccountDeletion({ scheduled = false }: { scheduled?: boolean }) 
 
   return <View style={{ gap: 8 }}>
     {scheduled ? button('Delete immediately', () => confirm(false), true) : open ? <>
-      <Text accessibilityRole="header" style={[font.headline, { color: c.text }]}>Delete your Roamie account?</Text>
+      <Text accessibilityRole="header" style={[font.headline, { color: c.text }]}>Delete your Kora account?</Text>
       <Text style={[font.body, { color: c.text }]}>What happens next</Text>
       {consequences.map(line => <Text key={line} style={[font.body, { color: c.muted }]}>• {line}</Text>)}
       {button('Delete in 30 days', () => confirm(true), true)}

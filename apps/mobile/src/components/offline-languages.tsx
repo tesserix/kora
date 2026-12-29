@@ -45,7 +45,7 @@ export function OfflineLanguages({ label = 'Offline languages', variant = 'butto
   useEffect(() => {
     if (!open) return;
     let live = true;
-    void AsyncStorage.getItem('roamie.offline.pair').then(value => {
+    void AsyncStorage.getItem('kora.offline.pair').then(value => {
       if (!live || !value) return;
       try {
         const pair: unknown = JSON.parse(value);
@@ -154,7 +154,7 @@ export function OfflineLanguages({ label = 'Offline languages', variant = 'butto
           const pair = picker === 'from' ? [code, to] : [from, code];
           if (picker === 'from') setFrom(code); else setTo(code);
           setResult('');
-          void AsyncStorage.setItem('roamie.offline.pair', JSON.stringify(pair)).catch(() => {});
+          void AsyncStorage.setItem('kora.offline.pair', JSON.stringify(pair)).catch(() => {});
         }} />
     </KeyboardAvoidingView>
   </Modal></>;

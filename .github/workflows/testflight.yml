@@ -75,7 +75,7 @@ jobs:
           cache: npm
           cache-dependency-path: apps/mobile/package-lock.json
       - run: npm ci
-      - name: Configure Roamie's store app
+      - name: Configure Kora's store app
         run: node ../../scripts/ci/testflight.mjs configure
         env:
           ROAMIE_ASC_APP_ID: ${{ vars.ROAMIE_ASC_APP_ID }}
@@ -94,8 +94,8 @@ jobs:
           trap 'rm -f "$ipa"' EXIT
           npx --yes eas-cli@28.5.0 build --platform ios --profile testflight --local --non-interactive --output "$ipa"
           test -s "$ipa"
-          unzip -p "$ipa" 'Payload/Roamie.app/Info.plist' > "$RUNNER_TEMP/app.plist"
-          test "$(plutil -extract CFBundleIdentifier raw "$RUNNER_TEMP/app.plist")" = app.tesserix.roamie
+          unzip -p "$ipa" 'Payload/Kora.app/Info.plist' > "$RUNNER_TEMP/app.plist"
+          test "$(plutil -extract CFBundleIdentifier raw "$RUNNER_TEMP/app.plist")" = app.tesserix.kora
           archive_sdk=$(plutil -extract DTSDKName raw "$RUNNER_TEMP/app.plist")
           [[ $archive_sdk == "iphoneos$sdk" ]] || { echo "::error::Unexpected IPA SDK $archive_sdk"; exit 1; }
           echo "Signed IPA SDK $archive_sdk" >> "$GITHUB_STEP_SUMMARY"

@@ -3,8 +3,8 @@ import { Platform } from 'react-native';
 import { session } from './auth-client';
 import type { TripReminder } from './trip-reminders';
 
-const PREFIX = 'roamie-trip:';
-export const TRIP_CHANNEL = 'roamie-trips';
+const PREFIX = 'kora-trip:';
+export const TRIP_CHANNEL = 'kora-trips';
 let account: string | null = null;
 let generation = 0;
 let tail: Promise<unknown> = Promise.resolve();

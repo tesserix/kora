@@ -85,7 +85,7 @@ test('one unconfigured provider does not disable the available social providers'
 
 test('a forbidden account response does not claim that the email is unverified', async () => {
  global.fetch=jest.fn<typeof fetch>().mockResolvedValue({ok:false,status:403} as Response);
- await expect(fetchCustomer('test-access')).rejects.toThrow('This account could not be verified for Roamie. Try another account or contact support.');
+ await expect(fetchCustomer('test-access')).rejects.toThrow('This account could not be verified for Kora. Try another account or contact support.');
 });
 
 test('accepts the dedicated Cognito configuration and refreshes through its hosted token endpoint', async () => {

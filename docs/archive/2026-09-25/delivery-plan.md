@@ -1,4 +1,4 @@
-# Roamie delivery plan — historical snapshot
+# Kora delivery plan — historical snapshot
 
 > Archived on 27 September 2026. This preserves the original issue plan, not current implementation or live GitHub status. The account-free, device-only, four-tab assumptions below were superseded by [customer identity and audit](../../adr/0006-customer-identity-and-audit.md), [stored trip profiles](../../trip-manager-identity.md), and the Trips UI. Use [current backlog conventions](../../backlog.md) for ongoing work. The adjacent JSON files are historical planning evidence, not current verification.
 
@@ -6,7 +6,7 @@ Updated 25 September 2026. This is a delivery backlog, not a claim that the app 
 
 ## Product boundary
 
-Roamie is a free, account-free travel companion. Keep four tabs: Talk, Wallet, Nearby and SOS. Set the traveller's language once; confidently detected partner speech translates into it, and the traveller's reply goes to the last confirmed partner language. V1 is one-to-one only. Unknown speech never silently changes that state.
+Kora is a free, account-free travel companion. Keep four tabs: Talk, Wallet, Nearby and SOS. Set the traveller's language once; confidently detected partner speech translates into it, and the traveller's reply goes to the last confirmed partner language. V1 is one-to-one only. Unknown speech never silently changes that state.
 
 Preferences, trips, budgets, expenses and conversations live on-device. A verified installation session protects paid upstream APIs without a login screen; an installation ID alone is not authentication. Vertex calls remain server-side, bounded and free of retained raw conversation audio.
 
@@ -67,7 +67,7 @@ The complete story graph was checked for cycles and dependencies on a later phas
 
 | Story | Epic | Blocked by |
 |---|---|---|
-| [#1](https://github.com/tesserix/roamie/issues/1) [Planning] ADR: Roamie service topology (Rust backend), stack and repo layout | Platform & Foundations | None |
+| [#1](https://github.com/tesserix/roamie/issues/1) [Planning] ADR: Kora service topology (Rust backend), stack and repo layout | Platform & Foundations | None |
 | [#2](https://github.com/tesserix/roamie/issues/2) [Spike] Talk pipeline: STT v2 + Gemini vs Gemini Live native audio | Talk | [#1](https://github.com/tesserix/roamie/issues/1) |
 | [#4](https://github.com/tesserix/roamie/issues/4) [Platform] Expo app shell with four-tab navigation and first-run setup | Platform & Foundations | [#1](https://github.com/tesserix/roamie/issues/1) |
 | [#5](https://github.com/tesserix/roamie/issues/5) [Platform] roamie-api Rust (axum) scaffold, health, config and observability | Platform & Foundations | [#1](https://github.com/tesserix/roamie/issues/1) |
@@ -155,8 +155,8 @@ The complete story graph was checked for cycles and dependencies on a later phas
 
 The repository issues, milestones, native parent relationships and blockers can be managed with current repository access. Creating or comparing org Projects requires the `project` scope. Authenticate using `gh auth refresh -h github.com -s project`, then:
 
-1. Inspect the existing DevAI/TripBaba/HMS project fields and views; find any existing Roamie board before creating one.
-2. Link the private Roamie project to `tesserix/roamie`; use Status, Priority, MVP, Epic and Product fields from [current backlog conventions](../../backlog.md).
+1. Inspect the existing DevAI/TripBaba/HMS project fields and views; find any existing Kora board before creating one.
+2. Link the private Kora project to `tesserix/roamie`; use Status, Priority, MVP, Epic and Product fields from [current backlog conventions](../../backlog.md).
 3. Add all epics and stories, mirror release/priority/epic/product labels, and retain honest implementation status (no automatic Done from scaffold commits).
 4. Provide backlog-table, status-board, MVP and epic views. Verify item count and metadata against the issue manifest, then record the real board URL.
 

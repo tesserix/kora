@@ -24,7 +24,7 @@ data "aws_caller_identity" "current" {
     }
     postcondition {
       condition     = self.account_id == var.account_id
-      error_message = "Roamie identity must be applied only in the account named for this environment."
+      error_message = "Kora identity must be applied only in the account named for this environment."
     }
   }
 }
@@ -55,7 +55,7 @@ variable "region" {
 variable "api_origin" {
   type        = string
   default     = "https://dev-roamie-api.tesserix.app"
-  description = "HTTPS origin of the Roamie API; development Swagger callbacks live under it."
+  description = "HTTPS origin of the Kora API; development Swagger callbacks live under it."
   validation {
     condition     = can(regex("^https://[a-z0-9.-]+$", var.api_origin))
     error_message = "api_origin must be an HTTPS origin without a path."

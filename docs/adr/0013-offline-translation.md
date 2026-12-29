@@ -2,7 +2,7 @@
 
 ## Plan and acceptance criteria
 
-Roamie will translate supported, downloaded language pairs on the device before
+Kora will translate supported, downloaded language pairs on the device before
 using its authenticated cloud API. Text, recorded conversations, camera OCR and
 read-aloud have separate readiness states. Offline translation is available from
 the sign-in screen, including during authentication restoration, without opening
@@ -63,7 +63,7 @@ These conservative admission limits are initial safeguards, not measured peak
 usage. Backgrounding, memory warnings, cancellation and 30 seconds of idleness
 release speech resources; model switches release the previous model first.
 
-ML Kit does not cover Roamie's Odia, Nepali, Sinhala, Khmer, Lao or Burmese
+ML Kit does not cover Kora's Odia, Nepali, Sinhala, Khmer, Lao or Burmese
 translation entries. Standard Whisper has no explicit Odia recognition support.
 Unsupported capabilities remain visible and require the cloud; they must never
 be represented as downloaded or replaced with English. IndicTrans2 is a candidate
@@ -130,7 +130,7 @@ no critical); none are attributed directly to buffer, whisper.rn or expo-network
 in the audit output. These findings require a separate dependency remediation
 before treating the application as release-ready.
 
-In the dedicated `Roamie Offline QA` simulator, guest tools opened without an
+In the dedicated `Kora Offline QA` simulator, guest tools opened without an
 account; Base plus the speech detector downloaded and passed size/SHA-256 checks,
 survived an app reinstall, and remained intact after a cancelled Small download.
 The models occupied 59,707,625 + 885,098 bytes. No partial Small artifact remained.
@@ -160,11 +160,11 @@ Typechecking, lint and `git diff --check` pass. Commands run from `apps/mobile`
 with Node 22 include:
 
 ```sh
-npm test -- --silent --json --outputFile=/tmp/roamie-offline-all-tests.json
+npm test -- --silent --json --outputFile=/tmp/kora-offline-all-tests.json
 npx tsc --noEmit
 npm run lint
 npx expo-doctor
-npx expo export --platform all --output-dir /tmp/roamie-offline-export
+npx expo export --platform all --output-dir /tmp/kora-offline-export
 ```
 
 Android arm64 standalone Release and iOS arm64 simulator standalone Release

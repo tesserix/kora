@@ -10,7 +10,7 @@ Use Tencent Hy-MT2 1.8B Q4_K_M as an optional multilingual translation
 download for capable phones, with pinned llama.rn 0.12.9. Its publisher lists Vietnamese, Thai and Korean,
 provides an ungated GGUF, and licenses the model under Apache 2.0. This is a
 candidate for evaluation, not a claim that it is the most accurate or fastest
-model on Roamie's users' phones. Keep the existing platform packs for small
+model on Kora's users' phones. Keep the existing platform packs for small
 downloads and lower device requirements.
 
 Whisper Base/Small recognise speech; they do not replace the text translation
@@ -33,9 +33,9 @@ runtime binaries and working memory. File size is not a RAM requirement.
 | Meta M2M100 418M / Xenova ONNX conversion | 631,984,548 bytes for quantized encoder plus merged decoder | Source model MIT; conversion metadata has no license tag | Secondary candidate for broader coverage; verify redistribution notices, runtime and quality before shipping |
 | Google MADLAD400 3B MT Q4 | 1,654,597,280 bytes | Apache 2.0 | Broader-language alternative with a separate encoder/decoder integration and larger download |
 
-Hy-MT2 does not list every Roamie language, including Odia. Its supported-language
+Hy-MT2 does not list every Kora language, including Odia. Its supported-language
 list must be explicit; never advertise universal offline coverage. Published
-vendor benchmark claims are not independent Roamie phone measurements.
+vendor benchmark claims are not independent Kora phone measurements.
 
 The inspected llama.rn source contains the Hunyuan dense architecture and offers
 iOS Metal and Android CPU/OpenCL paths. The npm `latest` tag currently resolves
@@ -51,7 +51,7 @@ The working set is one active translation request and one loaded MT model per
 phone. For the pilot, bound context to 2,048 tokens, including an output budget
 of 512; reject inputs that cannot fit after tokenization. A generation that hits
 the output limit must be reported as incomplete rather than accepted as a full
-translation. Roamie's existing 5,000-character UI limit is not a token budget.
+translation. Kora's existing 5,000-character UI limit is not a token budget.
 
 Start evaluation on physical 6 GB and 8 GB iPhones and mid-range Android phones,
 with a lower-memory phone included to verify graceful refusal and the native
@@ -106,7 +106,7 @@ device gate uses 5 GiB reported total RAM to include phones advertised as 6 GB;
 this does not replace the free-memory admission check. Android uses CPU;
 physical iOS uses Metal, without requesting increased-memory entitlements.
 Download and selection controls use the same speech eligibility check as
-inference: a supported mobile platform, the Roamie offline helper, the native
+inference: a supported mobile platform, the Kora offline helper, the native
 speech runtime and the Medium RAM gate. Missing runtime builds keep Small and
 Medium visible with disabled downloads and an update instruction. Large also
 requires the offline helper, its native runtime, a 64-bit CPU and its RAM gate.

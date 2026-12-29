@@ -33,7 +33,7 @@ function Root() {
   useEffect(() => {
     if (ready || error) SplashScreen.hideAsync();
   }, [ready, error]);
-  if (emergency) return <View style={{ flex: 1 }}><Button label="Back to Roamie" kind="secondary" onPress={() => setEmergency(false)} /><Sos /></View>;
+  if (emergency) return <View style={{ flex: 1 }}><Button label="Back to Kora" kind="secondary" onPress={() => setEmergency(false)} /><Sos /></View>;
   if (!ready && error) return <Screen title="Your saved wallet"><Message icon="exclamationmark.triangle" title="Couldn't open your wallet" body={error} action={<View style={{ gap: space.sm }}><Button label="Retry loading wallet" onPress={retry} /><Button label="Emergency help" kind="secondary" onPress={() => setEmergency(true)} /><Button label="Sign out" kind="secondary" onPress={() => void signOut()} /></View>} /></Screen>;
   if (!ready) return <TravelLoading><OfflineLanguages variant="shortcut" label="Offline translator" /></TravelLoading>;
   return <View style={{ flex: 1 }}>{error && <View style={{ padding: space.md, backgroundColor: colors.warnSoft, gap: space.sm }}><Text accessibilityRole="alert" style={[font.body, { color: colors.text }]}>{error}</Text><Button label="Retry saving wallet" kind="secondary" onPress={retry} /></View>}{profile ? <AppTabs /> : <Welcome />}</View>;

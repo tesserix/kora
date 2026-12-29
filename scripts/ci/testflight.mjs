@@ -3,7 +3,7 @@ import { pathToFileURL } from 'node:url';
 
 export function submissionConfig(config, appId, ref) {
   if (ref !== 'refs/heads/main') throw new Error('TestFlight submissions require main.');
-  if (!/^[1-9][0-9]+$/.test(appId ?? '')) throw new Error('Set Roamie’s numeric App Store Connect ID in ROAMIE_ASC_APP_ID.');
+  if (!/^[1-9][0-9]+$/.test(appId ?? '')) throw new Error('Set Kora’s numeric App Store Connect ID in ROAMIE_ASC_APP_ID.');
   if (config.build?.production?.distribution !== 'store' || config.build.production.autoIncrement !== true) {
     throw new Error('TestFlight requires a store build with automatic version increments.');
   }

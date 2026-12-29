@@ -40,7 +40,7 @@ store build is required to receive the improvement. New recognition, language
 routing, translation and voice-provider contracts are not introduced here.
 
 RNNoise v0.1 and libfvad are pinned with source provenance and BSD licenses under
-`apps/mobile/modules/roamie-capture/ios/common`. The bundled denoising weights are
+`apps/mobile/modules/kora-capture/ios/common`. The bundled denoising weights are
 not a translation model and do not enable offline hands-free mode. No runtime
 model download, subscription, network request or new service is required.
 

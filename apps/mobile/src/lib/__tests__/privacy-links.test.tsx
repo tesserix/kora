@@ -91,6 +91,6 @@ test('keeping an account cancels the confirmation without a request', async () =
  await render(<PrivacyLinks />);
  await fireEvent.press(screen.getByRole('button',{name:'Delete my account'}));
  await fireEvent.press(screen.getByRole('button',{name:'Keep my account'}));
- expect(screen.queryByText('Delete your Roamie account?')).toBeNull();
+ expect(screen.queryByText('Delete your Kora account?')).toBeNull();
  expect(fetch).not.toHaveBeenCalled();
 });

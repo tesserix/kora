@@ -1,31 +1,31 @@
 {
   "expo": {
-    "name": "Roamie",
+    "name": "Kora",
     "slug": "roamie",
     "version": "1.1.6",
     "orientation": "portrait",
-    "icon": "./assets/brand/roamie-icon.png",
-    "scheme": "roamie",
+    "icon": "./assets/brand/kora-icon.png",
+    "scheme": "kora",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "bundleIdentifier": "app.tesserix.roamie",
+      "bundleIdentifier": "app.tesserix.kora",
       "entitlements": { "com.apple.developer.applesignin": ["Default"] },
-      "icon": "./assets/brand/roamie-icon.png",
+      "icon": "./assets/brand/kora-icon.png",
       "supportsTablet": false,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
-        "NSMicrophoneUsageDescription": "Roamie listens when you start recording or a hands-free conversation, to translate what is said.",
-        "NSLocationWhenInUseUsageDescription": "Roamie uses your location to find places nearby and show the right emergency numbers.",
-        "NSCameraUsageDescription": "Roamie uses photos you take to translate signs and menus and read receipt information.",
-        "NSPhotoLibraryUsageDescription": "Roamie uses photos you choose to translate signs and menus, read receipts and create trip memories."
+        "NSMicrophoneUsageDescription": "Kora listens when you start recording or a hands-free conversation, to translate what is said.",
+        "NSLocationWhenInUseUsageDescription": "Kora uses your location to find places nearby and show the right emergency numbers.",
+        "NSCameraUsageDescription": "Kora uses photos you take to translate signs and menus and read receipt information.",
+        "NSPhotoLibraryUsageDescription": "Kora uses photos you choose to translate signs and menus, read receipts and create trip memories."
       }
     },
     "android": {
-      "package": "app.tesserix.roamie",
+      "package": "app.tesserix.kora",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/brand/roamie-adaptive.png",
-        "backgroundColor": "#115E59",
-        "monochromeImage": "./assets/brand/roamie-monochrome.png"
+        "foregroundImage": "./assets/brand/kora-adaptive.png",
+        "backgroundColor": "#E4EF61",
+        "monochromeImage": "./assets/brand/kora-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
       "permissions": [
@@ -51,19 +51,19 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/brand/roamie-mark.png",
+          "image": "./assets/brand/kora-mark.png",
           "imageWidth": 112,
           "resizeMode": "contain",
-          "backgroundColor": "#D8E8F6",
+          "backgroundColor": "#FBF8FC",
           "dark": {
-            "backgroundColor": "#08131F"
+            "backgroundColor": "#17111A"
           }
         }
       ],
       [
         "expo-audio",
         {
-          "microphonePermission": "Roamie listens when you start recording or a hands-free conversation, to translate what is said.",
+          "microphonePermission": "Kora listens when you start recording or a hands-free conversation, to translate what is said.",
           "enableBackgroundPlayback": false,
           "enableBackgroundRecording": false
         }
@@ -72,14 +72,14 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Roamie uses your location to find places nearby and show the right emergency numbers."
+          "locationWhenInUsePermission": "Kora uses your location to find places nearby and show the right emergency numbers."
         }
       ],
       [
         "expo-image-picker",
         {
-          "cameraPermission": "Roamie uses photos you take to translate signs and menus and read receipt information.",
-          "photosPermission": "Roamie uses photos you choose to translate signs and menus, read receipts and create trip memories."
+          "cameraPermission": "Kora uses photos you take to translate signs and menus and read receipt information.",
+          "photosPermission": "Kora uses photos you choose to translate signs and menus, read receipts and create trip memories."
         }
       ],
       "expo-notifications",
@@ -90,8 +90,8 @@
       [
         "expo-media-library",
         {
-          "photosPermission": "Roamie uses photos you choose to translate signs and menus, read receipts and create trip memories.",
-          "savePhotosPermission": "Allow Roamie to save your trip memories.",
+          "photosPermission": "Kora uses photos you choose to translate signs and menus, read receipts and create trip memories.",
+          "savePhotosPermission": "Allow Kora to save your trip memories.",
           "granularPermissions": [
             "photo",
             "video"
@@ -114,8 +114,8 @@
       [
         "expo-speech-recognition",
         {
-          "microphonePermission": "Roamie uses the microphone when you choose offline voice translation.",
-          "speechRecognitionPermission": "Roamie recognizes speech on this phone for offline translation."
+          "microphonePermission": "Kora uses the microphone when you choose offline voice translation.",
+          "speechRecognitionPermission": "Kora recognizes speech on this phone for offline translation."
         }
       ]
     ],
@@ -131,7 +131,7 @@
       }
     },
     "web": {
-      "favicon": "./assets/brand/roamie-mark.png"
+      "favicon": "./assets/brand/kora-mark.png"
     },
     "runtimeVersion": {
       "policy": "appVersion"

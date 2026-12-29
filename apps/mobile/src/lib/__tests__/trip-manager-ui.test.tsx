@@ -12,7 +12,7 @@ jest.mock('../trip-manager',()=>({
   ...jest.requireActual<typeof import('../trip-manager')>('../trip-manager'),
   loadTravelProfile:jest.fn(), saveTravelProfile:jest.fn(), askTripManager:jest.fn(),
 }));
-jest.mock('../auth-client',()=>({API_BASE:'https://roamie.test',session:{}}));
+jest.mock('../auth-client',()=>({API_BASE:'https://kora.test',session:{}}));
 const trip=createTrip({title:'Vietnam',destination:'Hanoi',startDate:'2026-10-01',endDate:'2026-10-01',currency:'AUD',budgetMinor:60000,travellers:1,diet:'none',interests:'Museums'});
 const saved={trip_id:trip.id,revision:'r1',preferences:initialPreferences(trip,'en')};
 const result:Advice={manager_id:'trip-manager-alice',profile_revision:'r1',review_run_ids:['pre','post'],response:{status:'ok',specialist:'trip-planner',limitations:[],recommendations:[{id:'museum',name:'Museum',source_url:'https://maps.google.com/museum',observed_at:'2026-09-26T00:00:00Z',maps_url:null,cost_minor:null,currency:null,duration_seconds:null,warnings:[]}],trip_options:(['budget','balanced','premium'] as const).map((tier,index)=>({tier,label:`${tier} visit`,summary:'Proposed museum visit',accommodation_guidance:'Compare central hotels',transport_guidance:'Local transit',budget:{accommodation_minor:1000*(index+1),food_minor:500,activities_minor:100,transport_minor:100,contingency_minor:100},days:[{date:'2026-10-01',destination:'Hanoi',stops:[{evidence_id:'museum',time:'10:00',minutes:60,note:'Confirm opening hours'}]}]}))}};

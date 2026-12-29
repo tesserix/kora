@@ -76,9 +76,9 @@ export default function Nearby() {
   if (here.status === 'denied') {
     const firstAsk = here.canAskAgain && here.servicesEnabled !== false;
     empty = <Message icon={firstAsk ? 'location.fill' : 'location.slash.fill'} title={firstAsk ? 'See places around you' : 'Location is off'}
-      body={here.servicesEnabled === false ? 'Turn on your phone’s Location Services, then return and tap Try again.' : firstAsk ? 'Roamie uses your location only to find places near you.' : 'Allow location for Roamie to see places around you.'}
+      body={here.servicesEnabled === false ? 'Turn on your phone’s Location Services, then return and tap Try again.' : firstAsk ? 'Kora uses your location only to find places near you.' : 'Allow location for Kora to see places around you.'}
       action={<View style={{ gap: space.sm }}>
-        <Button label={here.canAskAgain ? 'Allow location' : 'Open Settings'} onPress={here.canAskAgain ? here.refresh : () => { void Linking.openSettings().catch(() => Alert.alert('Open your phone settings', 'Allow location access for Roamie, then return and tap Try again.')); }} />
+        <Button label={here.canAskAgain ? 'Allow location' : 'Open Settings'} onPress={here.canAskAgain ? here.refresh : () => { void Linking.openSettings().catch(() => Alert.alert('Open your phone settings', 'Allow location access for Kora, then return and tap Try again.')); }} />
         {firstAsk ? null : <Button label="Try again" kind="secondary" onPress={here.refresh} />}
       </View>} />;
   } else if (here.status === 'error') {

@@ -1,6 +1,6 @@
-# Roamie development identity
+# Kora development identity
 
-This protected stack owns Roamie's separate Cognito Lite user pool, hosted login
+This protected stack owns Kora's separate Cognito Lite user pool, hosted login
 domain and public browser/iOS/Android app clients. It runs only in development
 account `737498657979`, region `ap-south-1`, with its own encrypted, locked state
 key `products/roamie/development/identity.tfstate` in the existing dev backend.
@@ -9,7 +9,7 @@ No always-running compute is added.
 
 Only authorization-code OAuth grants are enabled; public clients have no client
 secret. The browser callback is restricted to the dev Swagger callback. Existing
-Mark8ly Cognito pools and Roamie's production identity are not managed here.
+Mark8ly Cognito pools and Kora's production identity are not managed here.
 
 Google federation uses the dedicated `roamie-development-cognito` Google web
 client in `tesseracthub-480811`, registered with this exact redirect URI:
@@ -107,7 +107,7 @@ owner's explicit approval, its existing public policy links were saved as
 `https://tesserix.app/privacy` and `https://tesserix.app/terms`, and publishing
 status was changed to **In production**, **External**. This affects all OAuth
 clients in that project. Existing name, homepage, contacts and scopes were
-preserved. Roamie requests only `openid email profile`, independently of its
+preserved. Kora requests only `openid email profile`, independently of its
 server-side Swagger allowlist. Google's separate verification notice for the
 shared project's broader configuration remains; no verification review was
 submitted and no additional scopes were enabled by this change.

@@ -23,7 +23,7 @@ export function useGroupCurrency(initial: string, accountId?: string) {
     const version = ++generation.current;
     current.current = account;
     if (!account) return;
-    AsyncStorage.getItem(`roamie.group-home.v1.${encodeURIComponent(account)}`)
+    AsyncStorage.getItem(`kora.group-home.v1.${encodeURIComponent(account)}`)
       .then((value) => {
         if (
           mounted.current &&
@@ -54,7 +54,7 @@ export function useGroupCurrency(initial: string, accountId?: string) {
         .catch(() => {})
         .then(() =>
           AsyncStorage.setItem(
-            `roamie.group-home.v1.${encodeURIComponent(account)}`,
+            `kora.group-home.v1.${encodeURIComponent(account)}`,
             currency,
           ),
         );

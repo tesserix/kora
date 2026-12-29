@@ -2659,7 +2659,7 @@ async fn privacy_resources_are_public_and_offer_account_deletion_without_login()
             .contains("default-src 'none'"));
         let bytes = response.into_body().collect().await.unwrap().to_bytes();
         let html = std::str::from_utf8(&bytes).unwrap();
-        assert!(html.contains("Roamie"));
+        assert!(html.contains("Kora"));
         assert!(html.contains("sales@tesserix.app"));
         assert!(html.contains("account-deletion"));
         assert!(!html.contains("<script"));

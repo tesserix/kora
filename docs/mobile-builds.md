@@ -20,9 +20,9 @@ An internal iOS preview needs a registered UDID; use TestFlight for other tester
 
 ## TestFlight setup
 
-1. Confirm the existing Roamie record in App Store Connect for `app.tesserix.roamie`.
+1. Confirm the existing Kora record in App Store Connect for `app.tesserix.kora`.
 2. Set the repository variable `ROAMIE_ASC_APP_ID` to its numeric Apple ID.
-3. Set `EXPO_TOKEN` with access to `tesserix-org` and configure Roamie's Apple
+3. Set `EXPO_TOKEN` with access to `tesserix-org` and configure Kora's Apple
    distribution certificate, provisioning profile and App Store Connect API key
    using `npx eas-cli@28.5.0 credentials --platform ios`. Credentials belong in
    EAS or the approved secret store, never in Git or chat.
@@ -74,7 +74,7 @@ corrected bidirectional “Show them” display. Production build
 finished and automatically uploaded to Apple. Apple build
 `3b58c945-2a2b-4889-ae98-4df1100d92b3` is `VALID`, with `IN_BETA_TESTING`
 internally and `READY_FOR_BETA_SUBMISSION` externally. The existing **Internal
-Testing** and **Roamie External** groups both contain build 4; auto-notification
+Testing** and **Kora External** groups both contain build 4; auto-notification
 is enabled. Internal group membership and existing app access were preserved.
 
 Apple rejected build 4's external review request with
@@ -83,7 +83,7 @@ Submit build 4 once that review completes. Assigning a build to the external
 group does not make it installable before Apple's approval.
 
 The IPA passed strict code-signature verification. It identifies
-`app.tesserix.roamie`, version `0.1.0`, build `4`, team `2CRHRRYBPL`, an App Store
+`app.tesserix.kora`, version `0.1.0`, build `4`, team `2CRHRRYBPL`, an App Store
 profile without device restrictions, debugging disabled, and no non-exempt
 encryption. Production EAS configuration uses the authenticated public HTTPS API.
 This beta does not include later trip share-card/PDF corrections or a production
@@ -92,9 +92,9 @@ allocations while pricing realism and the public generation timeout are addresse
 
 See [iOS trip QA](ios-trip-qa-2026-10-12.md) for the actual simulator checks.
 
-On 2026-10-12, Roamie was registered as `app.tesserix.roamie` under Apple team
+On 2026-10-12, Kora was registered as `app.tesserix.kora` under Apple team
 **Tesserix Pty Ltd (`2CRHRRYBPL`)**, matching HomeChef and Mark8ly. EAS now stores
-Roamie's own App Store provisioning profile, the existing team's distribution
+Kora's own App Store provisioning profile, the existing team's distribution
 certificate, and the shared App Store Connect submission key. No certificate or
 API key was rotated. The production-profile candidate is **0.1.0 (2)**:
 [EAS build](https://expo.dev/accounts/tesserix-org/projects/roamie/builds/78e113b7-d662-4b3c-9940-a8fb4bda88d2).
@@ -111,7 +111,7 @@ disabled, and the compiled Info.plist confirms the bundle ID, version/build and
 updated microphone permission text. The local artifact is
 `/tmp/roamie-testflight-0.1.0-2.ipa`.
 
-The user created Roamie's [App Store Connect record](https://appstoreconnect.apple.com/apps/6821785215/testflight/ios),
+The user created Kora's [App Store Connect record](https://appstoreconnect.apple.com/apps/6821785215/testflight/ios),
 ID **6821785215**. Both `submit.production.ios.ascAppId` and repository variable
 `ROAMIE_ASC_APP_ID` now use that ID. Browser access remains blocked by the saved
 permission review; authorized Apple API operations supplied the status above.
@@ -123,11 +123,11 @@ was read back from Apple:
 
 | Tester | Group | Apple state | Install availability |
 | --- | --- | --- | --- |
-| samyak.rout@gmail.com | Roamie Internal | INVITED | Build 0.1.0 (2), after accepting the invitation |
-| mahesh.sangawar@gmail.com | Roamie Internal | INVITED | Build 0.1.0 (2), after accepting the invitation |
-| lipsha03@gmail.com | Roamie External | NOT_INVITED | Build 0.1.0 (3) assigned; awaiting Apple's beta review |
-| unidevidp@gmail.com | Roamie External | NOT_INVITED | Build 0.1.0 (3) assigned; awaiting Apple's beta review |
-| lipsharout1988@gmail.com | Roamie External | NOT_INVITED | Build 0.1.0 (3) assigned; awaiting Apple's beta review |
+| samyak.rout@gmail.com | Kora Internal | INVITED | Build 0.1.0 (2), after accepting the invitation |
+| mahesh.sangawar@gmail.com | Kora Internal | INVITED | Build 0.1.0 (2), after accepting the invitation |
+| lipsha03@gmail.com | Kora External | NOT_INVITED | Build 0.1.0 (3) assigned; awaiting Apple's beta review |
+| unidevidp@gmail.com | Kora External | NOT_INVITED | Build 0.1.0 (3) assigned; awaiting Apple's beta review |
+| lipsharout1988@gmail.com | Kora External | NOT_INVITED | Build 0.1.0 (3) assigned; awaiting Apple's beta review |
 | rjpari03@gmail.com | Internal Testing | INVITED | Build 0.1.0 (3), after accepting the invitation |
 
 Internal group `312552c1-a2dc-4859-a480-dcfbc074cfc7` contains builds 2 and 3.
@@ -138,10 +138,10 @@ email delivery, acceptance or a successful device install.
 At the user's request, Fe3dr customer/vendor and Mark8ly admin groups were
 compared. Fe3dr has Samyak and Mahesh in **Internal Testing**, and
 `rjpari03@gmail.com` in **Sales**. Mark8ly has all three in **Internal Testing**.
-Roamie's matching **Internal Testing** group is
+Kora's matching **Internal Testing** group is
 `d7756c2c-74bf-4b72-9fb1-4ad54c87d4ac`, with `hasAccessToAllBuilds=true`, the
 same feedback/Mac/Vision settings, all three testers and builds 2 and 3. Existing
-Roamie groups were retained. Roamie was added to the third tester's existing
+Kora groups were retained. Kora was added to the third tester's existing
 Sales-role account's allowed apps; the existing app list and role were preserved.
 The Apple readback shows Mahesh `INSTALLED`, Samyak `INVITED` and
 `rjpari03@gmail.com` `INVITED`. Lipsha's addresses and Unidev are not members of
@@ -228,7 +228,7 @@ ANDROID_HOME="$HOME/Library/Android/sdk" ./gradlew app:assembleDebug \
 
 Install `android/app/build/outputs/apk/debug/app-debug.apk` from `apps/mobile`
 using your SDK's `adb install -r`. Reverse ports 8085 and 8097 to the selected
-emulator, then open the Roamie development client with Metro's localhost URL.
+emulator, then open the Kora development client with Metro's localhost URL.
 Native directories are generated and ignored; make native configuration changes
 through Expo configuration. A physical Android phone needs its own reachable
 development API and authentication configuration; the emulator's loopback debug

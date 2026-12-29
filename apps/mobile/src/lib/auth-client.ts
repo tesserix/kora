@@ -26,8 +26,8 @@ export function developmentAuthDisabled(): boolean {
   }
   return true;
 }
-const DEVELOPMENT_CUSTOMER: Customer = { sub: 'local-development', email: 'developer@roamie.invalid', name: 'Local traveller' };
-const STORAGE_KEY = 'roamie.auth.v1';
+const DEVELOPMENT_CUSTOMER: Customer = { sub: 'local-development', email: 'developer@kora.invalid', name: 'Local traveller' };
+const STORAGE_KEY = 'kora.auth.v1';
 const SIGN_IN = 'Sign in to continue.';
 const listeners = new Set<() => void>();
 let active: Session | null = null;
@@ -55,7 +55,7 @@ function persist(value: Session, expected: number): Promise<void> {
 
 function notify() { listeners.forEach(listener => listener()); }
 
-const PENDING_KEY = 'roamie.auth.pending.v1';
+const PENDING_KEY = 'kora.auth.pending.v1';
 const PENDING_TTL_MS = 30 * 60_000;
 type PendingSignIn = { state: string; codeVerifier: string; clientId: string; expiresAt: number };
 
@@ -85,7 +85,7 @@ export async function authDeadline<T>(request: Promise<T>): Promise<T> {
 }
 
 export async function authFetch(path: string, init?: RequestInit): Promise<Response> {
-  if (!__DEV__ && !API_BASE.startsWith('https://')) throw new Error('Roamie requires a secure connection.');
+  if (!__DEV__ && !API_BASE.startsWith('https://')) throw new Error('Kora requires a secure connection.');
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 15_000);
   try { return await fetch(`${API_BASE}${path}`, { ...init, signal: controller.signal }); }
@@ -126,7 +126,7 @@ export async function loadAuthConfig(): Promise<AuthConfig> {
 
 export class AccountVerificationError extends Error {
   constructor() {
-    super('This account could not be verified for Roamie. Try another account or contact support.');
+    super('This account could not be verified for Kora. Try another account or contact support.');
   }
 }
 

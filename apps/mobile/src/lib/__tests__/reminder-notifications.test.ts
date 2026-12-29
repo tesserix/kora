@@ -15,7 +15,7 @@ test('Android creates a visible private channel before requesting access',async(
  const os=Platform.OS; Object.defineProperty(Platform,'OS',{value:'android',configurable:true});
  jest.mocked(Notifications.getPermissionsAsync).mockResolvedValue({granted:false,canAskAgain:true} as never);
  expect(await requestReminderAccess()).toBe(true);
- expect(Notifications.setNotificationChannelAsync).toHaveBeenCalledWith('roamie-trips',expect.objectContaining({importance:3,lockscreenVisibility:0}));
+ expect(Notifications.setNotificationChannelAsync).toHaveBeenCalledWith('kora-trips',expect.objectContaining({importance:3,lockscreenVisibility:0}));
  expect(jest.mocked(Notifications.setNotificationChannelAsync).mock.invocationCallOrder[0]).toBeLessThan(jest.mocked(Notifications.requestPermissionsAsync).mock.invocationCallOrder[0]);
  Object.defineProperty(Platform,'OS',{value:os,configurable:true});
 });
@@ -27,7 +27,7 @@ test('does not prompt again when permission is permanently blocked',async()=>{
 test('schedules dated notifications and keeps an unchanged schedule without duplicates',async()=>{
  await reconcileTripReminders('account',[plan]);
  const request=jest.mocked(Notifications.scheduleNotificationAsync).mock.calls[0][0];
- expect(request.trigger).toEqual({type:'date',date:plan.date,channelId:'roamie-trips'});
+ expect(request.trigger).toEqual({type:'date',date:plan.date,channelId:'kora-trips'});
  jest.mocked(Notifications.getAllScheduledNotificationsAsync).mockResolvedValue([{identifier:request.identifier,content:request.content}] as never);
  await reconcileTripReminders('account',[plan]);
  expect(Notifications.scheduleNotificationAsync).toHaveBeenCalledTimes(1);
@@ -36,9 +36,9 @@ test('schedules dated notifications and keeps an unchanged schedule without dupl
 });
 test('denied access cancels obsolete reminders without prompting or scheduling',async()=>{
  jest.mocked(Notifications.getPermissionsAsync).mockResolvedValue({granted:false} as never);
- jest.mocked(Notifications.getAllScheduledNotificationsAsync).mockResolvedValue([{identifier:'roamie-trip:old'}] as never);
+ jest.mocked(Notifications.getAllScheduledNotificationsAsync).mockResolvedValue([{identifier:'kora-trip:old'}] as never);
  await reconcileTripReminders('account',[plan]);
- expect(Notifications.cancelScheduledNotificationAsync).toHaveBeenCalledWith('roamie-trip:old');
+ expect(Notifications.cancelScheduledNotificationAsync).toHaveBeenCalledWith('kora-trip:old');
  expect(Notifications.scheduleNotificationAsync).not.toHaveBeenCalled();
  expect(Notifications.requestPermissionsAsync).not.toHaveBeenCalled();
 });

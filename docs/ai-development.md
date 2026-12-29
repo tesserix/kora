@@ -1,4 +1,4 @@
-# Roamie as a platform gateway client
+# Kora as a platform gateway client
 
 The single shared gateway belongs to [aws-foundation](https://github.com/tesserix/aws-foundation)
 in platform account `916521377677`, Mumbai `ap-south-1`. Neither development
@@ -35,7 +35,7 @@ Playback waits for approval and uses complete segments.
 
 ## Audit and cost
 
-Open **Roamie-Mumbai** in CloudWatch in the platform account. To inspect one
+Open **Kora-Mumbai** in CloudWatch in the platform account. To inspect one
 turn, select `/ecs/agentgateway-mumbai` in Logs Insights and replace the
 placeholder with its opaque trace ID. A trace ID is correlation metadata,
 never proof of identity. Each request has its own request ID.
@@ -65,5 +65,5 @@ gateway request alone does not measure this latency.
 
 The 23:00 Melbourne shutdown and 23:30 retry are intended for the public foundation
 workflow. Keep the existing local schedule until foundation trust and status checks
-pass. Stop only Roamie's development API, Media and ReminderWorker. The platform
+pass. Stop only Kora's development API, Media and ReminderWorker. The platform
 gateway, shared network and databases remain available to other clients.

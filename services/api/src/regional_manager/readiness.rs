@@ -85,7 +85,7 @@ async fn fetch(state: &AppState, request: &Value) -> Result<Value> {
     let response = state
         .http
         .get(format!("{MET}?{key}"))
-        .header("User-Agent", "Roamie/1.1.6 https://roamie.tesserix.app")
+        .header("User-Agent", "Kora/1.1.6 https://roamie.tesserix.app")
         .timeout(Duration::from_secs(8))
         .send()
         .await

@@ -45,7 +45,7 @@ def resolve_environment(env: Mapping[str, str], boundary: Boundary) -> dict[str,
         or env.get("PGDATABASE") != "roamie_production"
         or env.get("PGUSER") not in {"roamie_app", "roamie_console", "roamie_migration"}
     ):
-        raise ValueError("production requires the isolated Roamie database and role")
+        raise ValueError("production requires the isolated Kora database and role")
     raw: object = json.loads(env.get("SSM_PARAMETERS", "{}"))
     if not isinstance(raw, dict):
         raise ValueError("parameter map must be an object")
@@ -79,7 +79,7 @@ def resolve_environment(env: Mapping[str, str], boundary: Boundary) -> dict[str,
         if not shared_resend and not re.fullmatch(
             r"/roamie/development/[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*", name
         ):
-            raise ValueError("parameter must belong to Roamie development")
+            raise ValueError("parameter must belong to Kora development")
         parameters[key] = name
     resolved = dict(env)
     resolved.pop("SSM_PARAMETERS", None)
@@ -166,7 +166,7 @@ def main() -> None:
     except Exception:
         # SDK exceptions can include response details; never emit them at this boundary.
         print(
-            "Roamie AWS bootstrap failed; verify identity and parameter access",
+            "Kora AWS bootstrap failed; verify identity and parameter access",
             file=sys.stderr,
         )
         raise SystemExit(1) from None

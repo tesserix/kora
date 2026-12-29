@@ -10,15 +10,15 @@ import { StampCluster } from '@/components/journal';
 import { useAccessibility } from '@/lib/accessibility';
 
 
-export function RoamieMark({ size = 42 }: { size?: number }) {
-  return <Image source={require('../../assets/brand/roamie-mark.png')} style={{ width: size, height: size }} accessible={false} />;
+export function KoraMark({ size = 42 }: { size?: number }) {
+  return <Image source={require('../../assets/brand/kora-mark.png')} style={{ width: size, height: size }} accessible={false} />;
 }
 
 export function BrandHeader() {
   const c = useColors();
-  return <View accessible accessibilityLabel="Roamie, your travel mate" style={styles.wordmark}>
-    <RoamieMark />
-    <Text style={{ color: c.text, fontSize: 25, fontFamily: fonts.serif }}>roamie<Text style={{ color: c.accent }}>.</Text></Text>
+  return <View accessible accessibilityLabel="Kora, your travel mate" style={styles.wordmark}>
+    <KoraMark />
+    <Text style={{ color: c.text, fontSize: 25, fontFamily: fonts.serif }}>kora<Text style={{ color: c.accent }}>.</Text></Text>
   </View>;
 }
 
@@ -50,10 +50,10 @@ export function TravelLoading({ children }: { children?: ReactNode }) {
   }, [progress, reducedMotion, screenReader]);
   return <ScrollView contentContainerStyle={[styles.loading, { paddingTop: insets.top + 32, paddingBottom: insets.bottom + 32 }]} onLayout={() => { void import('expo-splash-screen').then(splash => splash.hideAsync()); }} style={{ backgroundColor: c.background }} testID="startup-content">
     <BrandHeader />
-    <View accessible accessibilityRole="progressbar" accessibilityLabel="Getting Roamie ready" accessibilityState={{ busy: true }} style={styles.loadingCenter}>
-      <RoamieMark size={112} />
+    <View accessible accessibilityRole="progressbar" accessibilityLabel="Getting Kora ready" accessibilityState={{ busy: true }} style={styles.loadingCenter}>
+      <KoraMark size={112} />
       <Text style={[font.title, { color: c.text, textAlign: 'center' }]}>Your next chapter awaits.</Text>
-      <Text style={[font.body, { color: c.muted }]}>Getting Roamie ready</Text>
+      <Text style={[font.body, { color: c.muted }]}>Getting Kora ready</Text>
       <View accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={[styles.transport, { borderColor: c.border }]}>
         {(['plane', 'car', 'train'] as const).map((name, index) => <Animated.View key={name} style={{ transform: [{ translateX: progress.interpolate({ inputRange: [0, 1], outputRange: [-7, 7] }) }, { translateY: progress.interpolate({ inputRange: [0, 1], outputRange: [0, index === 0 ? -10 : 0] }) }] }}><FontAwesome name={name} size={25} color={c.accent} /></Animated.View>)}
       </View>

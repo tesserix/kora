@@ -31,7 +31,7 @@ export class SpeechRecorder implements Recorder {
 
   async prepareToRecordAsync(options: RecordingOptions) {
     this.subscription?.remove(); this.subscription = null;
-    const native = requireOptionalNativeModule<NativeCapture>('RoamieCapture');
+    const native = requireOptionalNativeModule<NativeCapture>('KoraCapture');
     this.native = native?.speechDetection ? native : null;
     if (!this.native) { await this.legacy.prepareToRecordAsync(options); return; }
     this.id = String(++sequence); this.file = null; this.failed = false; this.level = -160; this.speech = false;

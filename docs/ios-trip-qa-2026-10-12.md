@@ -1,6 +1,6 @@
 # iOS trip and translation QA — 12 October 2026
 
-Target: the existing Roamie QA iPhone 17 simulator, iOS 26.5. Signed in with
+Target: the existing Kora QA iPhone 17 simulator, iOS 26.5. Signed in with
 the dedicated store-review account. Credentials are retained outside the repo.
 Android acceptance follows iOS; it is not certified by these results.
 
@@ -188,4 +188,4 @@ Apple processing was read back as VALID, internal IN_BETA_TESTING, external
 READY_FOR_BETA_SUBMISSION. Build 3 still awaits external beta review. Build 5
 is installable internally; this is not an external-test availability confirmation.
 
-Build 5 membership read-back confirms both existing Internal Testing and Roamie External groups contain the build. External membership does not make it installable before Apple beta review.
+Build 5 membership read-back confirms both existing Internal Testing and Kora External groups contain the build. External membership does not make it installable before Apple beta review.

@@ -4,7 +4,7 @@ Status: proposed training workflow; existing cloud phrasebook verified in produc
 
 ## Context and decision
 
-Roamie already saves cloud translation pairs through the authenticated API for
+Kora already saves cloud translation pairs through the authenticated API for
 Talk, Text and Camera. The product owner wants that corpus to support a future
 in-house service. On 2026-10-22, a read-only production check found 384 variants,
 all linked through contribution ownership, including 100 flagged for review.
@@ -64,7 +64,7 @@ partners' speech. Never retain raw audio or photos as training data by default.
 
 ## Privacy, failure and deletion
 
-The trust boundary is between a traveller's content, the authenticated Roamie
+The trust boundary is between a traveller's content, the authenticated Kora
 API/Postgres, restricted reviewers and a controlled training job. Existing
 ownership enables account-data deletion; any new dataset/model release must
 also track withdrawals, dataset retirement and, where needed, retraining from

@@ -1,6 +1,6 @@
 # Private AI gateway and console attribution
 
-Roamie generation and TypeSafe judgments go through a dedicated native
+Kora generation and TypeSafe judgments go through a dedicated native
 AgentGateway data plane, `roamie-ai`, using the same platform runtime and usage
 pipeline as Kora. Release builds require its exact private service origin and
 cannot fall back to direct Vertex. Local debug builds may retain Vertex for
@@ -24,7 +24,7 @@ organization and verified email before creating request-scoped gateway context.
 Tokio task-local context carries only the verified token and operation name;
 concurrent requests cannot inherit another account's identity. Missing context
 fails closed, and client attribution headers are never trusted. The gateway
-independently verifies the Zitadel JWT and admits only Roamie's API workload over
+independently verifies the Zitadel JWT and admits only Kora's API workload over
 Istio. It captures the verified subject into metadata before removing customer
 authorization and attribution headers on external provider requests. Vertex uses
 the gateway's Workload Identity; TypeSafe uses the gateway-only OpenBao reader.
@@ -53,8 +53,8 @@ verified user subject, operation, model, token counts, outcome and latency to
 The existing durable pipeline and transactional replay deduplication feed the
 console's platform AI usage page. Prices remain dated estimates, with TypeSafe
 input-only prices explicitly partial. No document text, answers, credential or
-photo enters telemetry. Roamie is added to the console estate and display names.
-This is AI usage integration; a full Roamie admin rail, user-name lookup and
+photo enters telemetry. Kora is added to the console estate and display names.
+This is AI usage integration; a full Kora admin rail, user-name lookup and
 product metrics endpoint remain separate, unimplemented contracts.
 
 A standalone-console overlay was rejected: it would create a second owner and

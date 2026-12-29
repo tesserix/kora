@@ -77,7 +77,7 @@ export class HandsFreeConversation {
       }
       if (!current()) return;
       if (!permission.granted) throw new Error('Allow microphone access in Settings, or use Type instead.');
-      if (!this.callbacks.isForeground()) throw new Error('Return to Roamie, then start hands-free again.');
+      if (!this.callbacks.isForeground()) throw new Error('Return to Kora, then start hands-free again.');
       stopSpeaking();
       while (current()) {
         this.callbacks.onPhase('starting');

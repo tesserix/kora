@@ -5,7 +5,7 @@ describes the shared platform gateway and the Melbourne app shutdown workflow.
 Customer AI remains disabled. The stack references the new foundation
 shared VPC/RDS through `/platform/development-next/*`; it never creates or
 replaces a physical RDS instance. The existing Mark8ly environment remains active
-until the parallel environment is verified. All Roamie consumers
+until the parallel environment is verified. All Kora consumers
 use `roamie_development` on that shared instance, with separate owner/runtime roles.
 See [the inventory and migration gates](../../docs/aws-migration.md).
 

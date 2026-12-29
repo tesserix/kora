@@ -6,7 +6,7 @@ const require = createRequire(import.meta.url);
 
 test('Xcode plist adapter round-trips native sign-in metadata', () => {
   const plist = createRequire(require.resolve('xcode'))('simple-plist');
-  const value = { CFBundleURLTypes: [{ CFBundleURLSchemes: ['roamie'] }] };
+  const value = { CFBundleURLTypes: [{ CFBundleURLSchemes: ['kora'] }] };
   assert.deepEqual(plist.parse(plist.stringify(value)), value);
 });
 
@@ -17,7 +17,7 @@ test('Jest DOM adapter parses HTML with its installed parser', () => {
   dom.window.close();
 });
 
-test('Roamie iOS builds retain the Sign in with Apple capability', () => {
+test('Kora iOS builds retain the Sign in with Apple capability', () => {
   const { expo } = require('../app.json');
   assert.deepEqual(expo.ios.entitlements?.['com.apple.developer.applesignin'], ['Default']);
 });

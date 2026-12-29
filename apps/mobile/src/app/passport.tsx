@@ -30,7 +30,7 @@ export default function Passport() {
   async function share() {
     try {
       const uri = await captureRef(page, { format: 'png', quality: 1 });
-      await Sharing.shareAsync(uri, { mimeType: 'image/png', dialogTitle: 'My Roamie passport' });
+      await Sharing.shareAsync(uri, { mimeType: 'image/png', dialogTitle: 'My Kora passport' });
     } catch { /* sharing cancelled or unavailable */ }
   }
 

@@ -10,7 +10,7 @@ export const TRIP_LIMIT = 50;
 export type SyncStatus = 'idle' | 'syncing' | 'synced' | 'offline';
 type TripStore = { trips: Trip[]; ready: boolean; error: string | null; save: (trip: Trip) => Promise<void>; remove: (id: string) => Promise<void>; reload: () => void; accountId: string; sync: () => Promise<void>; syncStatus: SyncStatus };
 const Context = createContext<TripStore | null>(null);
-export const tripSyncKey = (accountId: string) => `roamie.trips.sync.v1.${encodeURIComponent(accountId)}`;
+export const tripSyncKey = (accountId: string) => `kora.trips.sync.v1.${encodeURIComponent(accountId)}`;
 
 function check(data: unknown): Trip[] {
   if (!Array.isArray(data) || data.length > TRIP_LIMIT || data.some(t => !t || typeof t.id !== 'string' || !Array.isArray(t.days) || !Array.isArray(t.photos))) throw new Error('Invalid saved trips');

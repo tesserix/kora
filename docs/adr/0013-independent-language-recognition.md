@@ -37,7 +37,7 @@ and explicit traveller-language preservation.
 
 ## Verification and rollout — 2026-10-12
 
-Roamie PRs #136–138 and GitOps PRs #1364–1366 are merged. Unrelated worktrees
+Kora PRs #136–138 and GitOps PRs #1364–1366 are merged. Unrelated worktrees
 were preserved. The deployed API source is `474f5854d2d3e2d8e4e91526c15b6f7847aecb9d`,
 image digest `sha256:df471bec9011fc18573f5c7476f39563587e58a8a1e6a34f590dbf4742c397ee`.
 Argo reports the API and Registry route sync Synced/Healthy at GitOps revision
@@ -46,7 +46,7 @@ Argo reports the API and Registry route sync Synced/Healthy at GitOps revision
 The private gateway has workload identity, strict mobile JWT authentication and
 API workload authorization. Anonymous model access returned 401; signed model
 and JEV requests returned 200. The Kora JEV key was copied create-only into the
-Roamie OpenBao path and verified equal without exposing its value. The gateway's
+Kora OpenBao path and verified equal without exposing its value. The gateway's
 ExternalSecret is synced; the API never receives the provider credential.
 
 Recognition remains isolated from requested languages and conversation history.
@@ -93,8 +93,8 @@ Version 0.1.2 uses mobile source `e02cd76505aeeea9bd7fb5c55296b0edb92ab0fd`.
 The later server changes do not require a mobile rebuild.
 
 - iOS build 7: EAS build `f0045eeb-f21f-43b7-95e4-0eea239e2ed9`, uploaded to
-  Apple and processed VALID. Assigned to Internal Testing, Roamie Internal and
-  Roamie External with automatic notifications enabled. Internal state is
+  Apple and processed VALID. Assigned to Internal Testing, Kora Internal and
+  Kora External with automatic notifications enabled. Internal state is
   IN_BETA_TESTING; external state is WAITING_FOR_BETA_REVIEW. Apple approval is
   still required for external testers. The obsolete build-6 AUTO workaround
   was removed after deployed verification.
@@ -122,7 +122,7 @@ primary/Google weather fallback configuration was preserved.
 ## Superseded in part — 2026-10-20
 
 Separate recognition doubled serial model time: gateway p50 was about 4.1 s
-per call, so a turn took 7–9 s. Roamie #148 returns to one call per turn that
+per call, so a turn took 7–9 s. Kora #148 returns to one call per turn that
 recognizes, transcribes and translates into both requested languages. The
 prompt now states that requested languages say nothing about the source, and
 JEV still reviews every turn before playback. With thinking disabled (#147),

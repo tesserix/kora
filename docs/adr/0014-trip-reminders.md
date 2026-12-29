@@ -1,6 +1,6 @@
 # Device trip reminders
 
-Roamie stores at most 20 trips per account on each phone. Keep the earliest 40 trip notices and at most 60 total scheduled requests, including personal balance check-ins and existing notifications, below the iOS limit of 64. Scheduling is local: no backend RPS, push tokens, new services or recurring cloud cost. Payloads contain only a bounded trip title, kind and opaque trip/account identifiers; no contacts or financial data. Notification delivery time is best effort and controlled by permissions, Focus and battery settings, not a guaranteed alarm.
+Kora stores at most 20 trips per account on each phone. Keep the earliest 40 trip notices and at most 60 total scheduled requests, including personal balance check-ins and existing notifications, below the iOS limit of 64. Scheduling is local: no backend RPS, push tokens, new services or recurring cloud cost. Payloads contain only a bounded trip title, kind and opaque trip/account identifiers; no contacts or financial data. Notification delivery time is best effort and controlled by permissions, Focus and battery settings, not a guaranteed alarm.
 
 Use Expo Notifications, as Kora does, with explicit opt-in and an Android channel created before requesting permission. Start reminders are at 08:00 on the start date; packing reminders are at 18:00 the day before the end date. Times use the phone timezone; reconcile when the app becomes active after travel. Skip past reminders. Reconcile saved changes, removal, permission changes and account transitions. Serialize schedule/cancel operations; stable identifiers and a generation fence prevent stale passes from rearming after sign-out. OS failures surface in settings and can be retried. A failed preference save must not claim success.
 
@@ -10,7 +10,7 @@ Personal balance reminders are opt-in local check-ins at 18:00 for seven days af
 
 ## Notification inventory and reference review
 
-Compared with Kora `apps/mobile/src/reminders/notificationAccess.ts` and `schedule.ts`: retain explicit opt-in, recoverable permission denial, serialized scheduling/cancellation, and an OS-cap-aware queue. Roamie reconciles stable IDs rather than cancelling unrelated notices on every refresh.
+Compared with Kora `apps/mobile/src/reminders/notificationAccess.ts` and `schedule.ts`: retain explicit opt-in, recoverable permission denial, serialized scheduling/cancellation, and an OS-cap-aware queue. Kora reconciles stable IDs rather than cancelling unrelated notices on every refresh.
 
 Supported local categories: documents/bookings checklist (seven days before), evening expense check-ins, preparation (18:00 before departure), start (08:00), one daily agenda (07:00 on days with saved stops), packing (18:00 before the last day), and return review (09:00 the following day). Keep the earliest 40 trip notices, leaving space for other notifications, and refresh on saved changes and app activation. A saved trip remains Current through its full final local-calendar day, then appears in Past automatically; no data is deleted or migrated. Existing budget-threshold alerts remain event-driven. Lock-screen financial details and automated group-member push delivery require a separate decision; no stale local amount is presented as a live balance.
 

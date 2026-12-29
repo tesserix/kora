@@ -20,7 +20,7 @@ Raw artifacts are under `output/offline-translation-review/` (local QA artifacts
 - `npx tsc --noEmit`, `npm run lint`: passed after the speech timeout fix.
 - `npx expo-doctor`: 21/21 checks passed.
 - Speech timeout regression: two tests failed with `Received: undefined` before the fix, then all five speech tests passed (`speech-timeout-red.log`, `speech-timeout-green.log`).
-- Android QA APK: actual Expo native bridge and app API routing, embedded JS, no Metro dependency. Dedicated API 36 ARM64 emulator `roamie_offline_qa`, serial `emulator-5558`; separate application ID `app.tesserix.roamie.offlineqa`.
+- Android QA APK: actual Expo native bridge and app API routing, embedded JS, no Metro dependency. Dedicated API 36 ARM64 emulator `roamie_offline_qa`, serial `emulator-5558`; separate application ID `app.tesserix.kora.offlineqa`.
 - Airplane mode with Wi-Fi/data disabled and force-stop/relaunch: French, Hindi, Japanese, Thai and Spanish all translated locally (30 samples). Every result asserted `offline: true` and native status offline.
 - Missing French/German blocked; deleting French invalidated readiness and blocked translation. Force-stop during Spanish download did not produce false readiness; reconnect/retry completed and subsequently translated offline.
 - Test runner restored airplane mode off, Wi-Fi/data enabled. `integrated-android-results.json` and `integrated-android-run.log` hold assertions/results.
@@ -60,9 +60,9 @@ The native runner `output/offline-translation-review/run_integrated_android.py` 
 For unsigned iPhone compilation, from `apps/mobile/ios`:
 
 ```sh
-xcodebuild -workspace Roamie.xcworkspace -scheme Roamie -configuration Debug \
+xcodebuild -workspace Kora.xcworkspace -scheme Kora -configuration Debug \
   -sdk iphoneos -destination 'generic/platform=iOS' \
-  -derivedDataPath /tmp/roamie-offline-ios-device CODE_SIGNING_ALLOWED=NO -jobs 2 build
+  -derivedDataPath /tmp/kora-offline-ios-device CODE_SIGNING_ALLOWED=NO -jobs 2 build
 ```
 
 ## Release gates still required
@@ -97,7 +97,7 @@ Native inference and speech verification on a physical iPhone remain pending. Th
 
 ## iOS Simulator follow-up (1.1.4)
 
-The user clarified that simulator QA must use Apple iOS Simulator, never Android emulators. A dedicated iPhone 17 Pro simulator named Roamie iOS QA runs the production React Native components with an isolated, explicitly labelled model-inventory fixture. The fixture is outside the repository and refuses actual translation; it is not shipped. The installed iOS 26.5 runtime supports ARM64 only, while the ML Kit binary's ARM64 slice targets iPhoneOS and its simulator slice is x86_64. Native model inference and speech quality are therefore not verified in this simulator.
+The user clarified that simulator QA must use Apple iOS Simulator, never Android emulators. A dedicated iPhone 17 Pro simulator named Kora iOS QA runs the production React Native components with an isolated, explicitly labelled model-inventory fixture. The fixture is outside the repository and refuses actual translation; it is not shipped. The installed iOS 26.5 runtime supports ARM64 only, while the ML Kit binary's ARM64 slice targets iPhoneOS and its simulator slice is x86_64. Native model inference and speech quality are therefore not verified in this simulator.
 
 The UI test reproduced a long picker title overlapping Done. One-line layout corrections allow the title to wrap and the search field to grow with accessibility text size; a full JavaScript reload and iOS screenshot recheck at increased accessibility text size show separate title and Done areas and unclipped search text. Each was reproduced visually before changing it; no implementation-mirroring unit tests were added. The real iOS UI exercised the complete fixture catalogue, installed labels, three additional selections on top of English/Hindi, blocking a sixth, completion to five, deletion to four, and the newly available slot. Free storage was read through the real Expo filesystem API. These are UI/control checks, not actual model-download or inference evidence.
 

@@ -22,7 +22,7 @@ export default function SignIn() {
       <StampCluster height={170} />
       <View style={{ gap: space.sm }}>
         <Text accessibilityRole="header" style={[font.largeTitle, { color: c.text }]}>Every trip becomes a <Mark>journey</Mark>.</Text>
-        <Text style={[font.body, { color: c.muted }]}>Sign in to Roamie with an account you already trust.</Text>
+        <Text style={[font.body, { color: c.muted }]}>Sign in to Kora with an account you already trust.</Text>
       </View>
       <View style={{ flexDirection: 'row', justifyContent: 'center', gap: space.lg }}>
         {providers.map(provider => {

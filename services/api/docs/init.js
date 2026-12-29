@@ -20,7 +20,7 @@ async function start() {
   window.ui = ui;
   if (config?.browserClientId && config.providers?.google) {
     ui.initOAuth({
-      clientId: config.browserClientId, appName: 'Roamie development API',
+      clientId: config.browserClientId, appName: 'Kora development API',
       usePkceWithAuthorizationCodeGrant: true,
       scopes: ['openid', 'email', 'profile'],
       additionalQueryStringParams: { prompt: 'select_account', identity_provider: 'Google' },

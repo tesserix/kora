@@ -355,7 +355,7 @@ export default function Talk() {
       if (revision !== captureRevision.current) return;
       if (!focusedRef.current) { setPhase('idle'); return; }
       if (!permission.granted) throw new Error('Allow microphone access in Settings, or choose Type instead.');
-      if (AppState.currentState !== 'active') throw new Error('Return to Roamie, then start recording again.');
+      if (AppState.currentState !== 'active') throw new Error('Return to Kora, then start recording again.');
       stopSpeaking();
       const online = await isOnline();
       if (revision !== captureRevision.current || !focusedRef.current) return;
@@ -635,7 +635,7 @@ export default function Talk() {
               if(streamFor){setStreamFor(null);return;}
               const owner=session.current()?.sub;
               if(!owner)return;
-              Alert.alert('Live hands-free transcription','With both speakers’ permission, Roamie streams microphone audio through the Tesserix AI gateway to Amazon Transcribe in Mumbai while you speak. If the connection fails, Roamie uses the saved turn for translation. Stop hands-free to stop streaming.',[
+              Alert.alert('Live hands-free transcription','With both speakers’ permission, Kora streams microphone audio through the Tesserix AI gateway to Amazon Transcribe in Mumbai while you speak. If the connection fails, Kora uses the saved turn for translation. Stop hands-free to stop streaming.',[
                 {text:'Cancel',style:'cancel'},
                 {text:'Enable',onPress:()=>{void requireAIConsent(owner).then(()=>{
                   if(session.current()?.sub===owner && focusedRef.current)setStreamFor(owner);

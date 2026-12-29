@@ -1,6 +1,6 @@
 # Backlog conventions
 
-The Roamie backlog follows the same model as the other tesserix planning repositories
+The Kora backlog follows the same model as the other tesserix planning repositories
 (`tesserix/devai`, `tesserix/TripBaba`, `tesserix/hms`). Every work item is a GitHub issue in this repository.
 Each one is written with the engineering-story template, classified by labels, and tracked
 on one org-level project board.
@@ -47,7 +47,7 @@ failure scenario is mandatory.
 Current classification: P0 foundations, P1 core travel, P2 optional expansion, P3 deferred
 commerce. Bank integrations and receipt automation cannot block V1. Severity of a newly
 found safety defect is assessed separately; an MVP label must never down-rank a critical
-security fix. Roamie stays free with social sign-in. Local wallet data is account-scoped; the API
+security fix. Kora stays free with social sign-in. Local wallet data is account-scoped; the API
 stores verified accounts, shared trip records and personal travel preferences.
 
 ## Labels

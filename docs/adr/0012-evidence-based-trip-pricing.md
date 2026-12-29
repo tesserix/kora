@@ -39,7 +39,7 @@ explicitly requests an additional night. Day counts must not become hotel nights
 Google Places cannot substantiate a room price. Yatra, MakeMyTrip, Booking.com and
 Expedia links may help a traveller compare, but a consumer search page or an
 undated “from” price cannot be treated as a whole-party quote. Approved supplier
-access is required for a dependable automated rate feed. Current Roamie ESO key
+access is required for a dependable automated rate feed. Current Kora ESO key
 metadata contains no Booking.com/Expedia/Yatra/MakeMyTrip price credential.
 
 ## Proposed behavior
@@ -54,7 +54,7 @@ not justified. Start with one approved lodging provider. Each rate must retain
 supplier/property/product IDs, room/bed configuration, occupancy, dates, original
 currency, whole-stay total, tax/fee inclusion, mandatory local charges, meal plan,
 cancellation conditions, observation/expiry times and a safe source link. Keep
-supplier keys in namespace-scoped Roamie OpenBao paths, not the app or AI prompt.
+supplier keys in namespace-scoped Kora OpenBao paths, not the app or AI prompt.
 Search comparison needs no booking/payment capability.
 
 Price transport by leg and traveller category, including inter-city journeys,
@@ -122,7 +122,7 @@ without those inputs, applicable supplier access and the named rollout approval.
 
 ## Independent supervisor review
 
-The running Roamie trip manager's supervisor was invoked through its existing
+The running Kora trip manager's supervisor was invoked through its existing
 gateway provider with the synthetic premium plan and the official tariff/FX
 evidence. Run `48e48ba8306e490fa0a3c00874493b49` returned **reject**, confidence
 1.0: AUD 140 transport was below the two-adult rail reference, AUD 200 did not

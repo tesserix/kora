@@ -26,7 +26,7 @@ test("home currency preference is per account and a delayed read cannot override
   await act(async () => finish("USD"));
   expect(hook.result.current.home).toBe("INR");
   expect(AsyncStorage.setItem).toHaveBeenCalledWith(
-    "roamie.group-home.v1.alice",
+    "kora.group-home.v1.alice",
     "INR",
   );
   await hook.rerender({ account: "bob" });

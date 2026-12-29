@@ -3,7 +3,7 @@
   "name": "io.github.tesserix/roamie-travel-mcp",
   "version": "0.1.0rc6",
   "description": "Read sourced nearby and destination travel evidence with verified caller authorization.",
-  "title": "Roamie Travel MCP",
+  "title": "Kora Travel MCP",
   "repository": {
     "source": "github",
     "url": "https://github.com/tesserix/roamie"

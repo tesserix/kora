@@ -633,7 +633,7 @@ pub async fn command(
             }
             if p.email.is_empty() {
                 return Err(Error::Invalid(
-                    "Add their email before inviting them to Roamie.".into(),
+                    "Add their email before inviting them to Kora.".into(),
                 ));
             }
             crate::rate_limit::invitation(&mut tx, &customer.sub, &p.email).await?;

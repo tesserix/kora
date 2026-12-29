@@ -2,10 +2,10 @@
 
 > **Superseded for identity (2026-12-12).** Zitadel was retired and customer identity
 > moved to a dedicated Amazon Cognito user pool per environment
-> (`infra/aws/identity`). Existing Zitadel accounts were not migrated; Roamie started
+> (`infra/aws/identity`). Existing Zitadel accounts were not migrated; Kora started
 > fresh. The audit and reference-data decisions below still apply.
 
-Roamie's internet-facing utility API must verify the customer before accessing
+Kora's internet-facing utility API must verify the customer before accessing
 Vertex, Places or private account data. Assets include verified email addresses,
 trip records and audit history. Unauthenticated callers and customers attempting
 to read another customer's records cross the API trust boundary; the API's

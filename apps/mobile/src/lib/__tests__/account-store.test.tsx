@@ -13,7 +13,7 @@ function Trip() {
 
 test('switching accounts never displays or saves the previous account trip under the next account', async () => {
   const aliceTrip = JSON.stringify({ profile: null, partner: null, expenses: [{ id: 'expense-a', note: 'Alice hotel' }] });
-  const stored = new Map([[accountStorageKey('alice'), aliceTrip], ['roamie.v1', 'anonymous trip']]);
+  const stored = new Map([[accountStorageKey('alice'), aliceTrip], ['kora.v1', 'anonymous trip']]);
   jest.mocked(AsyncStorage.getItem).mockImplementation(async key => stored.get(key) ?? null);
   jest.mocked(AsyncStorage.setItem).mockImplementation(async (key, value) => { stored.set(key, value); });
   const view = await render(<StoreProvider key="alice" accountId="alice"><Trip /></StoreProvider>);
@@ -23,7 +23,7 @@ test('switching accounts never displays or saves the previous account trip under
   expect(screen.queryByText('Alice hotel')).toBeNull();
   await waitFor(() => expect(stored.get(accountStorageKey('bob'))).not.toContain('Alice hotel'));
   expect(JSON.parse(stored.get(accountStorageKey('alice'))!).expenses[0].note).toBe('Alice hotel');
-  expect(stored.get('roamie.v1')).toBe('anonymous trip');
+  expect(stored.get('kora.v1')).toBe('anonymous trip');
 });
 
 test('a damaged wallet is preserved instead of overwritten by an empty wallet', async () => {

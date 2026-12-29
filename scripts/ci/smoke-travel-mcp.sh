@@ -11,7 +11,7 @@ cleanup() {
 trap cleanup EXIT
 args=()
 issuer=https://identity.example
-# Roamie's manager workload is verified against a Cognito user pool.
+# Kora's manager workload is verified against a Cognito user pool.
 [[ "$MCP_PREFIX" == ROAMIE ]] && issuer=https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_Smoke1
 jwks_host=${issuer#https://}
 jwks_host=${jwks_host%%/*}

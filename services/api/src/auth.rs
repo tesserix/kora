@@ -108,7 +108,7 @@ impl Config {
         if production {
             anyhow::ensure!(
                 pool != DEVELOPMENT_POOL && hosted != DEVELOPMENT_HOSTED,
-                "production must not use Roamie's development Cognito pool"
+                "production must not use Kora's development Cognito pool"
             );
             let url = reqwest::Url::parse(&hosted)?;
             anyhow::ensure!(
@@ -126,7 +126,7 @@ impl Config {
         } else {
             anyhow::ensure!(
                 pool == DEVELOPMENT_POOL && hosted == DEVELOPMENT_HOSTED,
-                "Cognito must use Roamie's dedicated development pool and domain"
+                "Cognito must use Kora's dedicated development pool and domain"
             );
         }
         let google = flag("COGNITO_GOOGLE_ENABLED", None)?;
@@ -538,7 +538,7 @@ pub async fn require_customer(
 fn scheduled_response(erase_after: String) -> Response {
     let body = serde_json::json!({
         "error": "account_deletion_scheduled",
-        "message": "This account is scheduled for deletion. Restore it to keep using Roamie.",
+        "message": "This account is scheduled for deletion. Restore it to keep using Kora.",
         "eraseAfter": erase_after,
     });
     (axum::http::StatusCode::FORBIDDEN, Json(body)).into_response()

@@ -1,6 +1,6 @@
-# Roamie product MCP
+# Kora product MCP
 
-Implements `travel_search` using the existing Roamie nearby API for food, activities and trip evidence. Other categories return unavailable. Workload API authentication must be verified before activation. Memory generation is not implemented. The backend owns signed profile snapshots and current-profile verification.
+Implements `travel_search` using the existing Kora nearby API for food, activities and trip evidence. Other categories return unavailable. Workload API authentication must be verified before activation. Memory generation is not implemented. The backend owns signed profile snapshots and current-profile verification.
 
 Uses the pinned published Tesserix MCP Runtime 0.1.0rc6 and native Streamable HTTP.
 The runtime HTTP boundary verifies its gateway key and trusted peer. The Cognito adapter verifies signature, issuer and token lifetime, and requires a client-credentials access token (`token_use=access`, no audience) whose `sub` and `client_id` equal `ROAMIE_MCP_MANAGER_CLIENT_ID` and whose scopes include `ROAMIE_MCP_MANAGER_SCOPE`.

@@ -55,7 +55,7 @@ test.each<[typeof Platform.OS, string, string]>([
  await fireEvent.press(await screen.findByRole('button',{name:'Continue with '+provider[0].toUpperCase()+provider.slice(1)}));
  const request=jest.mocked(AuthSession.AuthRequest).mock.results.at(-1)?.value as {promptAsync:ReturnType<typeof jest.fn>};
  expect(request.promptAsync).toHaveBeenCalledWith(expect.objectContaining({authorizationEndpoint:'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/authorize',tokenEndpoint:'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/token'}),{url:'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/authorize'});
- expect(AuthSession.AuthRequest).toHaveBeenCalledWith(expect.objectContaining({clientId:platform,usePKCE:true,redirectUri:'roamie:/auth/callback',responseType:'code',scopes:['openid','email','profile'],extraParams:{identity_provider:id}}));
+ expect(AuthSession.AuthRequest).toHaveBeenCalledWith(expect.objectContaining({clientId:platform,usePKCE:true,redirectUri:'kora:/auth/callback',responseType:'code',scopes:['openid','email','profile'],extraParams:{identity_provider:id}}));
  const options=jest.mocked(AuthSession.AuthRequest).mock.calls.at(-1)?.[0];
  expect(options?.prompt).toBeUndefined();
 });
@@ -79,7 +79,7 @@ test.each<typeof Platform.OS>(['ios', 'android'])('%s supports hosted email and 
  await waitFor(() => expect(email.props.accessibilityState?.disabled).not.toBe(true));
  await fireEvent.press(email);
  const options = jest.mocked(AuthSession.AuthRequest).mock.calls.at(-1)?.[0];
- expect(options).toMatchObject({clientId:platform,usePKCE:true,redirectUri:'roamie:/auth/callback',responseType:'code'});
+ expect(options).toMatchObject({clientId:platform,usePKCE:true,redirectUri:'kora:/auth/callback',responseType:'code'});
  expect(options?.scopes).toEqual(['openid','email','profile']);
  expect(options?.extraParams).toBeUndefined();
  expect(options?.prompt).toBe('login');

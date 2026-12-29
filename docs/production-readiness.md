@@ -1,10 +1,10 @@
-# Roamie production readiness
+# Kora production readiness
 
 **Release status on 23 December 2026 — hold for connected and physical-device testing.**
 
 The local candidate is based on `64bc96a`. A new binary is required to remove the iOS
 transaction shortcut. Existing installations keep their current behaviour until updated.
-Users can disable an old Roamie automation in Shortcuts → Automation. Enter purchases
+Users can disable an old Kora automation in Shortcuts → Automation. Enter purchases
 in Budget → Add expense, scan a receipt or review a card statement. Previously saved
 expenses remain in Budget. Pending Shortcuts entries are no longer imported. Check
 Recent before entering a purchase again.
@@ -100,13 +100,13 @@ The following notes describe an earlier candidate and its infrastructure.
 
 
 **Status: validated implementation candidate; not approved or deployed to production.**
-Roamie is installed on isolated iOS and Android simulators. Docker/CI/mobile release
+Kora is installed on isolated iOS and Android simulators. Docker/CI/mobile release
 configuration and the OCR/JEV/gateway/console paths have been hardened and tested.
 Production gateway activation, OpenBao credential copying, real customer sign-in,
 external TestFlight review and complete physical-device validation remain outstanding.
 No commits, pushes, PRs, tags, public releases or production backend rollout were made.
 At the user's request, the Apple bundle was registered and EAS signing/submission
-credentials were configured using existing Tesserix credentials and a new Roamie
+credentials were configured using existing Tesserix credentials and a new Kora
 provisioning profile. No existing credential was rotated. iOS 0.1.0 (2) was
 uploaded and processed successfully; Samyak and Mahesh are invited to internal
 TestFlight. External testers have build 3 assigned and are waiting for Apple's
@@ -161,7 +161,7 @@ beta review approval before they can install.
 GitOps changes are isolated in
 `../roamie-gitops-integration`; unrelated dirty `tesserix-k8s` work was preserved.
 The console changes are in a fresh `../roamie-console-integration` checkout.
-Roamie is included in the console estate and AI display names; the existing usage
+Kora is included in the console estate and AI display names; the existing usage
 page will expose its product/service traffic after activation. A complete product
 admin rail, product KPI endpoint and user-name lookup are **not implemented**.
 
@@ -176,8 +176,8 @@ admin rail, product KPI endpoint and user-name lookup are **not implemented**.
 | MCP | 14 tests, Ruff, strict mypy, package build and container smoke passed | Connected manager/specialist journeys still need customer acceptance |
 | Release | Eight Node release/configuration tests; actionlint; both images built and smoke-tested | EAS/store submissions not run |
 | GitOps | 16 gateway/copy/reader/ownership tests; four chart lints; Terraform validation and two tests; installed-CRD server dry-run | Schema validation is not live mesh authorization |
-| Gateway | Actual v1.4.1 probe rejected absent/wrong-audience JWTs, replaced a synthetic provider key, removed customer headers and exported Roamie/JEV fields; actual OpenAI text/audio/schema-to-Vertex conversion and native speech metadata export passed | Uses synthetic identity/provider responses, not deployed Roamie mesh |
-| Console | 157 console-core tests; 5,406 console tests; typechecks, lints and production build; AI usage package race tests against isolated Postgres | No new production event or full Roamie admin rail |
+| Gateway | Actual v1.4.1 probe rejected absent/wrong-audience JWTs, replaced a synthetic provider key, removed customer headers and exported Kora/JEV fields; actual OpenAI text/audio/schema-to-Vertex conversion and native speech metadata export passed | Uses synthetic identity/provider responses, not deployed Kora mesh |
+| Console | 157 console-core tests; 5,406 console tests; typechecks, lints and production build; AI usage package race tests against isolated Postgres | No new production event or full Kora admin rail |
 | Ledger | Captured real-gateway events replayed twice; exactly one event/hourly increment, correct user/service, JEV 40 input/10 output tokens with partial pricing, native speech 12 input/280 output tokens explicitly unpriced | Not a provider invoice or production freshness check |
 | Live OCR/JEV | Synthetic receipt returned Cafe Test, AUD 12.50, date 2026-10-12, completed OCR and `jev-1.13.0` | Earlier direct-provider probe; final gateway path needs live acceptance |
 | Native iOS | Installed build, onboarding, Bonjour → Hello, large-text display, immediate clearing, communication cards, manual AUD 12.50 expense and restart persistence, camera-denial photo fallback and receipt review/save, location-denial SOS/manual Australia selection; Odia question → English, English reply → Odia with completed playback, fixed source persistence across restart, Nearby denial/retry and real Places food/pharmacy results at synthetic Melbourne coordinates | Uses local development account/API and debug vision receipt path; not final production OCR/gateway or real social sign-in |
@@ -220,7 +220,7 @@ No live deployment or permission policy was changed.
 The restarted local debug API has no Places credential; Nearby returns an
 unavailable response until a development credential is supplied again.
 
-Native simulator: **Roamie QA – iPhone 17, iOS 26.5**,
+Native simulator: **Kora QA – iPhone 17, iOS 26.5**,
 `B75CF754-A59A-4891-8C30-58ADA9A11888`. Existing Kora simulator state was preserved.
 The current iOS bundle was exercised through the installed development build.
 Generated native build passed with zero errors and one warning. Metro uses the
@@ -259,7 +259,7 @@ upload bytes before acknowledging storage; no failing tests were skipped/deleted
    to Hello translation passed on an isolated simulator. Android reviewer login
    and real Google/Apple sign-in remain unverified. The hosted email sign-in
    button is included in the signed build 3, absent from build 2. Apple
-   bundle registration, Roamie's
+   bundle registration, Kora's
    provisioning profile, team distribution certificate and EAS submission key are
    configured. Candidate **0.1.0 (2)** completed successfully in EAS at 01:22 UTC:
    [build](https://expo.dev/accounts/tesserix-org/projects/roamie/builds/78e113b7-d662-4b3c-9940-a8fb4bda88d2).
@@ -268,16 +268,16 @@ upload bytes before acknowledging storage; no failing tests were skipped/deleted
    App Store Connect app **6821785215**, EAS submission configuration and
    `ROAMIE_ASC_APP_ID` are set. Submission succeeded and Apple processing is
    `VALID`; the build is ready for internal testing. Samyak and Mahesh are
-   assigned in Roamie Internal with builds 2 and 3; Samyak is `INVITED` and
+   assigned in Kora Internal with builds 2 and 3; Samyak is `INVITED` and
    Mahesh is `INSTALLED`. The three external tester addresses are `NOT_INVITED`
-   in Roamie External with build 3 assigned. Build **0.1.0 (3)** completed in EAS,
+   in Kora External with build 3 assigned. Build **0.1.0 (3)** completed in EAS,
    uploaded successfully and was processed by Apple as `VALID`. External beta
    review for Apple build `34053ade-e366-408e-95c8-8cd313e2e512` was submitted
    and is `WAITING_FOR_REVIEW`; the external build is `WAITING_FOR_BETA_REVIEW`.
    Automatic notifications are enabled for build 3. The matching Mark8ly **Internal Testing**
    group was also reproduced with automatic build distribution: Samyak, Mahesh
    and `rjpari03@gmail.com`, with builds 2 and 3 available. The third tester's
-   existing Sales-role account received Roamie app visibility while preserving
+   existing Sales-role account received Kora app visibility while preserving
    its role and existing allowed apps; Apple reports that tester `INVITED`.
    Complete contact fields and the demo credentials are saved in protected Apple
    review metadata. Beta
@@ -302,7 +302,7 @@ Follow the isolated GitOps [handoff](../../roamie-gitops-integration/docs/roamie
 copy the pinned key, reconcile its reader, approve the gateway IAM binding and
 manual-sync runtime, import twelve resources through the existing Registry seed,
 then publish and pin the API image. Keep the previous API digest and Registry
-revision for rollback. No new Roamie database migration is needed. Check the
+revision for rollback. No new Kora database migration is needed. Check the
 console's deployed ledger schema independently; do not run pending platform
 migrations without a separately named approval.
 

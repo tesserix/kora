@@ -39,7 +39,7 @@ export async function apiRequest<T>(path: string, payload: unknown, read: (respo
         ? path === '/v1/trip-manager'
           ? 'This request took too long. Your saved trip is still available. Please try again.'
           : 'This request took too long. Please try again.'
-        : 'Roamie could not finish that. Please try again.';
+        : 'Kora could not finish that. Please try again.';
       throw new ApiError(response.status, body?.error ?? 'unavailable', body?.message ?? fallback);
     }
     const data = await read(response);

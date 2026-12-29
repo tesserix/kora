@@ -88,7 +88,7 @@ jobs:
           set -euo pipefail
           arn=$(aws sts get-caller-identity --query Arn --output text)
           [[ "$arn" == "arn:aws:sts::$AWS_ACCOUNT_ID:assumed-role/roamie-production-deploy/roamie-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" ]]
-          echo "Verified Roamie production OIDC in $AWS_REGION" >> "$GITHUB_STEP_SUMMARY"
+          echo "Verified Kora production OIDC in $AWS_REGION" >> "$GITHUB_STEP_SUMMARY"
       - name: Verify production OCR and owner isolation
         if: inputs.operation == 'smoke-ocr'
         run: python3 scripts/ci/photo-smoke.py

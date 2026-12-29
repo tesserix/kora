@@ -8,7 +8,7 @@ old reference context. English replies target the last detected Odia language.
 
 Use a matching device voice first. A missing voice must not silently select the
 phone's English voice for Odia. Generate WAV audio with Gemini 3.8 Flash TTS through
-Roamie's private gateway when no matching voice exists. A live synthetic Odia
+Kora's private gateway when no matching voice exists. A live synthetic Odia
 thank-you returned WAV audio through Vertex global on 12 October 2026. No cloned
 voice or new provider credential is required. Local debug builds retain the
 existing Vertex credential path; production always uses gateway Workload Identity.
@@ -64,7 +64,7 @@ an echoed utterance presented as a translation. This adds two language codes to
 one local storage write, no transcript persistence, API round trip, or migration.
 
 The native speech route exports fixed model identity and provider usage metadata
-without audio/text payloads. The existing console ledger stores it under Roamie,
+without audio/text payloads. The existing console ledger stores it under Kora,
 roamie-api and talk/speech. Speech remains explicitly unpriced until a verified
 rate card supports its input/output modalities. Captured native gateway exports
 are replay-tested through the existing idempotent writer.

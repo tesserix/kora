@@ -158,7 +158,7 @@ export function ContactEditor({
         maxLength={16}
       />
       <GroupCopy>
-        Email lets you invite their verified Roamie account after saving.
+        Email lets you invite their verified Kora account after saving.
         WhatsApp is optional. Add contact details with their permission; these
         are visible to group members.
       </GroupCopy>
@@ -214,7 +214,7 @@ export function RepaymentEditor({
     <GroupSheet title="Record a repayment" onClose={onClose} busy={busy}>
       <GroupCopy>
         {from} owes {to} {groupFormat(debt.amountMinor, debt.currency)}. Record
-        only money already repaid outside Roamie. A partial repayment leaves the
+        only money already repaid outside Kora. A partial repayment leaves the
         rest outstanding.
       </GroupCopy>
       <GroupField

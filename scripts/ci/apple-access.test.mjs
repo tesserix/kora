@@ -3,9 +3,9 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { verifyAppleAccess } from './apple-access.mjs';
 
-const app = { id: '123456', attributes: { bundleId: 'app.tesserix.roamie' } };
+const app = { id: '123456', attributes: { bundleId: 'app.tesserix.kora' } };
 
-test('accepts only the configured Apple ID and Roamie bundle together', async () => {
+test('accepts only the configured Apple ID and Kora bundle together', async () => {
   await verifyAppleAccess(app.id, async () => app);
   await assert.rejects(verifyAppleAccess('123457', async () => app), /does not match/);
   await assert.rejects(verifyAppleAccess(app.id, async () => ({

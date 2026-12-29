@@ -11,7 +11,7 @@ type NativeTranslator = {
   download(from: string, to: string, cellular: boolean): Promise<void>;
   remove(language: string): Promise<void>;
 };
-const native = () => requireOptionalNativeModule<NativeTranslator>('RoamieOffline');
+const native = () => requireOptionalNativeModule<NativeTranslator>('KoraOffline');
 export const MAX_OFFLINE_LANGUAGES = 5;
 export function offlineFreeStorage(): number | null {
   try { const bytes = Paths.availableDiskSpace; return Number.isFinite(bytes) && bytes >= 0 ? bytes : null; }

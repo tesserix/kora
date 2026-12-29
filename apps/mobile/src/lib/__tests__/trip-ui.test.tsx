@@ -10,7 +10,7 @@ import * as tripApi from '../trip-api';
 import { StoreProvider } from '../store';
 import { TripsProvider } from '../trip-store';
 import { tripStorageKey, createTrip, updateStop } from '../trips';
-jest.mock('@react-native-async-storage/async-storage', () => ({ getItem: jest.fn(async (key: string) => key.startsWith('roamie.ai-consent.') ? 'allowed' : null), setItem: jest.fn(async () => {}) }));
+jest.mock('@react-native-async-storage/async-storage', () => ({ getItem: jest.fn(async (key: string) => key.startsWith('kora.ai-consent.') ? 'allowed' : null), setItem: jest.fn(async () => {}) }));
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
 jest.mock('react-native-view-shot', () => ({ captureRef: jest.fn() }));
 jest.mock('expo-media-library', () => ({}));
@@ -88,7 +88,7 @@ test('traveller creates a trip, adds a timed meal and reopens the saved calendar
  await fireEvent.press(screen.getByRole('button', { name: 'Sunset' }));
  await fireEvent.press(screen.getByRole('button', { name: 'Create memory video' }));
  expect(await screen.findByRole('progressbar', { name: 'Creating your video' })).toBeTruthy();
- expect(screen.getByText('Keep Roamie open. Your preview will appear here when it is ready.')).toBeTruthy();
+ expect(screen.getByText('Keep Kora open. Your preview will appear here when it is ready.')).toBeTruthy();
  expect(screen.getByRole('button', { name: 'Cancel video' })).toBeTruthy();
  await act(async () => finishRender(new Uint8Array([1,2,3])));
  expect(await screen.findByRole('button', { name: 'Save video to Photos' })).toBeTruthy();
@@ -151,7 +151,7 @@ test('traveller creates a trip, adds a timed meal and reopens the saved calendar
 test('editing a proposed visit preserves unknown cost until an amount is entered', async () => {
  process.env.EXPO_PUBLIC_AUTH_ENABLED = 'false';
  const trip=updateStop(createTrip({title:'Proposed Hanoi',destination:'Hanoi',startDate:'2026-10-01',endDate:'2026-10-01',currency:'AUD',budgetMinor:60000,travellers:1,diet:'none',interests:'Museums'}),0,{id:'museum',title:'Museum',time:'10:00',minutes:60,kind:'sight',note:'Confirm hours',costMinor:0,costUnknown:true,place:null,transport:[]});
- jest.mocked(AsyncStorage.getItem).mockImplementation(async key=>key.startsWith('roamie.ai-consent.')?'allowed':key===tripStorageKey('cost-check')?JSON.stringify([trip]):null);
+ jest.mocked(AsyncStorage.getItem).mockImplementation(async key=>key.startsWith('kora.ai-consent.')?'allowed':key===tripStorageKey('cost-check')?JSON.stringify([trip]):null);
  await render(<StoreProvider accountId="cost-check"><TripsProvider accountId="cost-check"><Trips /></TripsProvider></StoreProvider>);
  await fireEvent.press(await screen.findByRole('button',{name:'Open Proposed Hanoi'}));
  await fireEvent.press(screen.getByRole('button',{name:'Edit'}));
@@ -183,7 +183,7 @@ test('selects a sight for the active destination day and clears its map data whe
  const kyoto={placeId:'kyoto',name:'Kyoto',label:'Kyoto, Japan',country:'Japan',countryCode:'JP',latitude:35,longitude:135};
  const osaka={...kyoto,placeId:'osaka',name:'Osaka',label:'Osaka, Japan',latitude:34.7,longitude:135.5};
  const trip={...createTrip({title:'Stop picks',destination:kyoto.label,startDate:'2026-10-25',endDate:'2026-10-26',currency:'AUD',budgetMinor:0,travellers:1,diet:'none',interests:'',stays:[{destination:kyoto,days:1},{destination:osaka,days:1}]}),destinationDetails:kyoto};
- jest.mocked(AsyncStorage.getItem).mockImplementation(async key=>key.startsWith('roamie.ai-consent.')?'allowed':key===tripStorageKey('stop-picks')?JSON.stringify([trip]):null);
+ jest.mocked(AsyncStorage.getItem).mockImplementation(async key=>key.startsWith('kora.ai-consent.')?'allowed':key===tripStorageKey('stop-picks')?JSON.stringify([trip]):null);
  const place={id:'castle',name:'Osaka Castle',address:'Osaka park',lat:34.68,lng:135.52,mapsUri:'https://maps.google.com/?q=castle',rating:4.5,distanceM:800,openNow:null,why:''};
  jest.mocked(fetch).mockResolvedValue({ok:true,status:200,json:async()=>({places:[place],relaxed:[]})} as Awaited<ReturnType<typeof fetch>>);
  await render(<StoreProvider accountId="stop-picks"><TripsProvider accountId="stop-picks"><Trips /></TripsProvider></StoreProvider>);
