@@ -1,12 +1,15 @@
-# Roamie identity
+# Kora identity
 
-The R and golden directional arrow are original vector artwork in
-`roamie-mark.svg`. The mark remains legible without animation.
+The app icon is a cute koala holding a plum passport inside a cream perforated
+stamp on citron (#E4EF61), drawn in the same kawaii sticker style as the city
+stamps. The art was generated in Google Flow (Nano Banana 3) and the variants are
+built from its 2048px source.
 
-PNG variants are rendered from the SVG with ImageMagick. `roamie-icon.png` is
-an opaque 1024px app icon; `roamie-mark.png` is the 512px header/splash mark.
-The adaptive and monochrome Android variants center a 600px glyph on a
-1024px transparent canvas, leaving room for launcher masks.
+`kora-icon.png` is the opaque 1024px app icon. `kora-mark.png` is the 512px
+rounded mark used in the header and on the splash. The Android adaptive
+foreground (`kora-adaptive.png`) and monochrome glyph (`kora-monochrome.png`)
+centre the stamp in the launcher safe zone on a transparent 1024px canvas; the
+adaptive background colour in `app.json` matches the citron.
 
 The native splash is static. The application loading screen animates the travel
 icons using the native animation driver and stops for Reduce Motion or a screen reader.

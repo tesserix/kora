@@ -11,7 +11,7 @@ import { useAccessibility } from '@/lib/accessibility';
 
 
 export function RoamieMark({ size = 42 }: { size?: number }) {
-  return <Image source={require('../../assets/brand/roamie-mark.png')} style={{ width: size, height: size }} accessible={false} />;
+  return <Image source={require('../../assets/brand/kora-mark.png')} style={{ width: size, height: size }} accessible={false} />;
 }
 
 export function BrandHeader() {

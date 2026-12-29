@@ -4,13 +4,13 @@
     "slug": "roamie",
     "version": "1.1.6",
     "orientation": "portrait",
-    "icon": "./assets/brand/roamie-icon.png",
+    "icon": "./assets/brand/kora-icon.png",
     "scheme": "roamie",
     "userInterfaceStyle": "automatic",
     "ios": {
       "bundleIdentifier": "app.tesserix.roamie",
       "entitlements": { "com.apple.developer.applesignin": ["Default"] },
-      "icon": "./assets/brand/roamie-icon.png",
+      "icon": "./assets/brand/kora-icon.png",
       "supportsTablet": false,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
@@ -23,9 +23,9 @@
     "android": {
       "package": "app.tesserix.roamie",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/brand/roamie-adaptive.png",
-        "backgroundColor": "#115E59",
-        "monochromeImage": "./assets/brand/roamie-monochrome.png"
+        "foregroundImage": "./assets/brand/kora-adaptive.png",
+        "backgroundColor": "#E4EF61",
+        "monochromeImage": "./assets/brand/kora-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
       "permissions": [
@@ -51,12 +51,12 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/brand/roamie-mark.png",
+          "image": "./assets/brand/kora-mark.png",
           "imageWidth": 112,
           "resizeMode": "contain",
-          "backgroundColor": "#D8E8F6",
+          "backgroundColor": "#FBF8FC",
           "dark": {
-            "backgroundColor": "#08131F"
+            "backgroundColor": "#17111A"
           }
         }
       ],
@@ -131,7 +131,7 @@
       }
     },
     "web": {
-      "favicon": "./assets/brand/roamie-mark.png"
+      "favicon": "./assets/brand/kora-mark.png"
     },
     "runtimeVersion": {
       "policy": "appVersion"
