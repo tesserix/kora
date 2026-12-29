@@ -133,6 +133,7 @@ export default $config({
         { actions: ["secretsmanager:GetSecretValue"], resources: [administratorSecret] },
         { actions: ["ssm:GetParameter", "ssm:PutParameter"], resources: [
           parameterArn("db/migration-password"), parameterArn("db/runtime-password"),
+          parameterArn("db/console-password"),
         ] },
         { actions: ["kms:Decrypt", "kms:Encrypt", "kms:GenerateDataKey"], resources: [ssmKey.targetKeyArn] },
       ],
