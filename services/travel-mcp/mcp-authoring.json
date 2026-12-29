@@ -6,7 +6,7 @@
   "title": "Kora Travel MCP",
   "repository": {
     "source": "github",
-    "url": "https://github.com/tesserix/roamie"
+    "url": "https://github.com/tesserix/kora"
   },
   "ownership": {
     "namespace": "roamie",

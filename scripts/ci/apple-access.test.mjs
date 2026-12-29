@@ -24,7 +24,7 @@ test('distinguishes an invisible record from connection errors without printing 
 test('read-only Apple check runs on protected main before the build', () => {
   const workflow = readFileSync(new URL('../../.github/workflows/testflight.yml', import.meta.url), 'utf8');
   const preflight = workflow.split('\n  verify:')[0];
-  assert.match(preflight, /if: github.ref == 'refs\/heads\/main' && github.repository == 'tesserix\/roamie'/);
+  assert.match(preflight, /if: github.ref == 'refs\/heads\/main' && \(github.repository == 'tesserix\/roamie' \|\| github.repository == 'tesserix\/kora'\)/);
   assert.match(preflight, /environment: testflight/);
   assert.match(preflight, /eas-cli@28\.5\.0 .*apple-access.mjs/);
   assert.match(workflow, /verify:\s+needs: preflight/);

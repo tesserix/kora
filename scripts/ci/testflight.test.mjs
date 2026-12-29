@@ -29,7 +29,7 @@ test('TestFlight uses Apple and Google with store signing and leaves release unc
 test('TestFlight uses the GitHub Xcode 27 runner and checks the signed IPA before submission', async () => {
   const { readFileSync } = await import('node:fs');
   const workflow = readFileSync(new URL('../../.github/workflows/testflight.yml', import.meta.url), 'utf8');
-  assert.match(workflow, /github.ref == 'refs\/heads\/main' && github.repository == 'tesserix\/roamie'/);
+  assert.match(workflow, /github.ref == 'refs\/heads\/main' && \(github.repository == 'tesserix\/roamie' \|\| github.repository == 'tesserix\/kora'\)/);
   assert.match(workflow, /runs-on: xcode-27/);
   const [beforeBuild, afterBuild] = workflow.split('npx --yes eas-cli@28.5.0 build');
   assert.match(beforeBuild, /xcrun --sdk iphoneos --show-sdk-version/);
