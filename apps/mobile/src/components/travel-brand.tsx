@@ -1,4 +1,3 @@
-import Feather from '@expo/vector-icons/Feather';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { Image } from 'expo-image';
 import { useEffect, useState, type ReactNode } from 'react';
@@ -6,7 +5,8 @@ import { AccessibilityInfo, Animated, Easing, ScrollView, StyleSheet, View } fro
 import { Text } from '@/components/typography';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { font, useColors } from '@/constants/theme';
+import { font, fonts, useColors } from '@/constants/theme';
+import { StampCluster } from '@/components/journal';
 import { useAccessibility } from '@/lib/accessibility';
 
 
@@ -18,28 +18,13 @@ export function BrandHeader() {
   const c = useColors();
   return <View accessible accessibilityLabel="Roamie, your travel mate" style={styles.wordmark}>
     <RoamieMark />
-    <Text style={{ color: c.text, fontSize: 25, fontWeight: '700', letterSpacing: -1 }}>roamie<Text style={{ color: c.accent }}>.</Text></Text>
+    <Text style={{ color: c.text, fontSize: 25, fontFamily: fonts.serif }}>roamie<Text style={{ color: c.accent }}>.</Text></Text>
   </View>;
 }
 
 export function TravelHero() {
   const c = useColors();
-  return <View style={[styles.hero, { backgroundColor: c.accentSoft }]}>
-    <View style={styles.heroCopy}>
-      <Text style={{ color: c.accent, fontSize: 11, fontWeight: '700', letterSpacing: 2 }}>MADE FOR YOUR WORLD</Text>
-      <Text style={{ color: c.text, fontSize: 24, lineHeight: 29, fontWeight: '600', letterSpacing: -0.7 }}>Big world.{ '\n' }Good company.</Text>
-      <View style={styles.wordmark} accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-        <Feather name="compass" size={19} color={c.accent} />
-        <Feather name="map" size={19} color={c.accent} />
-        <Feather name="camera" size={19} color={c.accent} />
-      </View>
-    </View>
-    <View style={styles.earthScene} accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      <View style={[styles.orbit, { borderColor: c.accent }]} />
-      <Image source={require('../../assets/brand/earth.jpg')} contentFit="cover" style={styles.earth} />
-      <View style={styles.plane}><FontAwesome name="plane" size={25} color="#115E59" /></View>
-    </View>
-  </View>;
+  return <View style={[styles.hero, { backgroundColor: c.paper }]}><StampCluster height={170} /></View>;
 }
 
 export function TravelLoading({ children }: { children?: ReactNode }) {
@@ -79,12 +64,7 @@ export function TravelLoading({ children }: { children?: ReactNode }) {
 
 const styles = StyleSheet.create({
   wordmark: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  hero: { borderRadius: 26, padding: 20, flexDirection: 'row', alignItems: 'center', overflow: 'hidden', gap: 8 },
-  heroCopy: { flex: 1, gap: 14 },
-  earthScene: { width: 132, height: 164, justifyContent: 'center', alignItems: 'center' },
-  earth: { width: 130, height: 130, borderRadius: 65 },
-  orbit: { position: 'absolute', width: 164, height: 164, borderRadius: 82, borderWidth: 1, borderStyle: 'dashed', opacity: 0.35 },
-  plane: { position: 'absolute', top: 0, right: -3, backgroundColor: '#F4C76B', width: 42, height: 42, borderRadius: 21, alignItems: 'center', justifyContent: 'center', transform: [{ rotate: '-15deg' }] },
+  hero: { borderRadius: 26, paddingVertical: 12, overflow: 'hidden' },
   loading: { flexGrow: 1, paddingHorizontal: 28 },
   loadingCenter: { flex: 1, minHeight: 320, alignItems: 'center', justifyContent: 'center', gap: 22 },
   transport: { marginTop: 12, padding: 20, flexDirection: 'row', gap: 34, borderBottomWidth: 1 },

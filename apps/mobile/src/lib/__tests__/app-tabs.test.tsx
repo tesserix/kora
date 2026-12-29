@@ -10,20 +10,19 @@ const mockReplace = jest.fn();
 const tabs = () => <TripsProvider accountId="traveller"><AppTabs /></TripsProvider>;
 jest.mock('expo-notifications',()=>({useLastNotificationResponse:jest.fn(()=>null),clearLastNotificationResponseAsync:jest.fn(async()=>{})}));
 let mockNavigation: { key: string } | undefined;
-jest.mock('expo-router', () => ({
-  useRouter: () => ({ replace: mockReplace }),
-  useRootNavigationState: () => mockNavigation,
-}));
-jest.mock('expo-router/unstable-native-tabs', () => {
+jest.mock('expo-router', () => {
   const { View } = jest.requireActual<typeof import('react-native')>('react-native');
-  const Trigger = Object.assign(View, { Label: () => null, Icon: () => null });
-  return { NativeTabs: Object.assign((props: object) => <View {...props} />, { Trigger }) };
+  return {
+    useRouter: () => ({ replace: mockReplace }),
+    useRootNavigationState: () => mockNavigation,
+    Stack: Object.assign((props: object) => <View {...props} />, { Screen: () => null }),
+  };
 });
-jest.mock('../../constants/theme', () => ({ useColors: () => ({ accent: '#0066aa' }) }));
+jest.mock('../../constants/theme', () => ({ useColors: () => ({ accent: '#0066aa', background: '#ffffff' }) }));
 
 beforeEach(async () => { await AsyncStorage.clear(); jest.clearAllMocks(); jest.mocked(Notifications.useLastNotificationResponse).mockReturnValue(null); mockNavigation = { key: 'signed-in-tabs' }; });
 
-test('a newly authenticated or restored session lands on Translate once', async () => {
+test('a newly authenticated or restored session lands on the trip home once', async () => {
   const view = await render(tabs());
   await waitFor(() => expect(mockReplace).toHaveBeenCalledWith('/'));
   expect(mockReplace).toHaveBeenCalledTimes(1);
@@ -32,7 +31,7 @@ test('a newly authenticated or restored session lands on Translate once', async 
   expect(mockReplace).toHaveBeenCalledTimes(1);
 });
 
-test('waits for the navigator before opening Translate', async () => {
+test('waits for the navigator before opening the trip home', async () => {
   mockNavigation = undefined;
   const view = await render(tabs());
   expect(mockReplace).not.toHaveBeenCalled();
@@ -41,7 +40,7 @@ test('waits for the navigator before opening Translate', async () => {
   await waitFor(() => expect(mockReplace).toHaveBeenCalledWith('/'));
 });
 
-test('a later sign-in opens Translate again', async () => {
+test('a later sign-in opens the trip home again', async () => {
   const first = await render(tabs());
   await waitFor(() => expect(mockReplace).toHaveBeenCalledTimes(1));
   await first.unmount();

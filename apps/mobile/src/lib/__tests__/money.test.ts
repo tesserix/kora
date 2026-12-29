@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { crossed, toHome, toMinor } from '../money';
+import { crossed, localCurrency, toHome, toMinor } from '../money';
 
 describe('toMinor', () => {
   it.each([
@@ -47,4 +47,11 @@ describe('crossed', () => {
   ])('%d -> %d of %d crosses %s', (before, after, budget, want) => {
     expect(crossed(before, after, budget)).toBe(want);
   });
+});
+
+it('gives a destination its local currency', () => {
+  expect(localCurrency('Kyoto, Japan')).toBe('JPY');
+  expect(localCurrency('Paris, France')).toBe('EUR');
+  expect(localCurrency('London, UK')).toBe('GBP');
+  expect(localCurrency('Lima, Peru')).toBeUndefined();
 });

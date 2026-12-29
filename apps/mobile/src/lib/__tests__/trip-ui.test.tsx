@@ -170,9 +170,9 @@ test('separates current, upcoming and automatically archived trips without delet
  const saved=[trip('Travelling today',0),trip('Next adventure',4),trip('Last holiday',-4)];
  jest.mocked(AsyncStorage.getItem).mockImplementation(async key=>key===tripStorageKey('traveller')?JSON.stringify(saved):null);
  await render(<StoreProvider accountId="traveller"><TripsProvider accountId="traveller"><Trips /></TripsProvider></StoreProvider>);
- expect(await screen.findByRole('header',{name:'Current trips · 1'})).toBeTruthy();
- expect(screen.getByRole('header',{name:'Upcoming trips · 1'})).toBeTruthy();
- expect(screen.getByRole('header',{name:'Past trips · 1'})).toBeTruthy();
+ expect(await screen.findByRole('header',{name:'On the road now'})).toBeTruthy();
+ expect(screen.getByRole('header',{name:'Coming up'})).toBeTruthy();
+ expect(screen.getByRole('header',{name:'Kept journeys'})).toBeTruthy();
  await fireEvent.press(screen.getByRole('button',{name:'Open Last holiday'}));
  expect(await screen.findByRole('header',{name:'Last holiday'})).toBeTruthy();
  expect(screen.getByRole('tab',{name:'Memories'})).toBeTruthy();

@@ -75,3 +75,14 @@ it('does not request permission again after permanent denial and detects disable
   expect(disabled.result.current.servicesEnabled).toBe(false);
   expect(Location.getCurrentPositionAsync).not.toHaveBeenCalled();
 });
+
+it('waits for a tap before asking when askOnOpen is off', async () => {
+  jest.mocked(Location.requestForegroundPermissionsAsync).mockResolvedValue({ granted: true } as never);
+  jest.mocked(Location.getCurrentPositionAsync).mockResolvedValue({ coords: { latitude: -37, longitude: 145 } } as never);
+  jest.mocked(Location.reverseGeocodeAsync).mockResolvedValue([]);
+  const { result } = await renderHook(() => useHere({ askOnOpen: false }));
+  await waitFor(() => expect(result.current.status).toBe('denied'));
+  expect(Location.requestForegroundPermissionsAsync).not.toHaveBeenCalled();
+  await act(async () => result.current.refresh());
+  await waitFor(() => expect(result.current.status).toBe('ready'));
+});

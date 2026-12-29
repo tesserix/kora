@@ -20,7 +20,7 @@ export function activateReminderAccount(value: string) {
 async function channel() {
   if (Platform.OS === 'android') await Notifications.setNotificationChannelAsync(TRIP_CHANNEL, {
     name: 'Trip reminders', importance: Notifications.AndroidImportance.DEFAULT,
-    sound: 'default', lockscreenVisibility: Notifications.AndroidNotificationVisibility.PRIVATE,
+    lockscreenVisibility: Notifications.AndroidNotificationVisibility.PRIVATE,
   });
 }
 export async function requestReminderAccess(): Promise<boolean> {

@@ -27,6 +27,7 @@ mod gemini;
 mod glossary;
 mod group_budget;
 mod group_budget_api;
+mod journeys;
 mod lambda;
 mod lang;
 mod local_media;
@@ -336,6 +337,26 @@ fn router(state: Arc<AppState>) -> Router {
         )
         .route("/reference/trip-styles", get(accounts::styles))
         .route("/trips/plan", post(trips::plan))
+        .route("/journeys/trips", get(journeys::get_trips))
+        .route(
+            "/journeys/trips/{trip}",
+            axum::routing::put(journeys::put_trip)
+                .delete(journeys::remove_trip)
+                .layer(RequestBodyLimitLayer::new(600_000)),
+        )
+        .route("/journeys/trips/{trip}/notes", get(journeys::get_notes))
+        .route(
+            "/journeys/trips/{trip}/notes/{id}",
+            axum::routing::put(journeys::put_note)
+                .delete(journeys::remove_note)
+                .layer(RequestBodyLimitLayer::new(8192)),
+        )
+        .route(
+            "/journeys/wallet",
+            get(journeys::get_wallet)
+                .put(journeys::put_wallet)
+                .layer(RequestBodyLimitLayer::new(600_000)),
+        )
         .route(
             "/trips/{trip}/postcard",
             get(postcards::load)
