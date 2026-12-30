@@ -7,7 +7,7 @@ from typing import Protocol
 
 
 class Boundary(Protocol):
-    def gateway_secret(self) -> str: ...
+    def gateway_secret(self, stage: str) -> str: ...
 
     def account_id(self) -> str: ...
 
@@ -91,12 +91,8 @@ def resolve_environment(env: Mapping[str, str], boundary: Boundary) -> dict[str,
         if kind != "SecureString" or not value:
             raise ValueError("a nonempty SecureString parameter is required")
         resolved[key] = value
-    if (
-        stage == "production"
-        and env["PGUSER"] == "roamie_app"
-        and env.get("AI_ENABLED") == "true"
-    ):
-        credential = json.loads(boundary.gateway_secret())
+    if env.get("PGUSER") == "roamie_app" and env.get("AI_ENABLED") == "true":
+        credential = json.loads(boundary.gateway_secret(stage))
         for field in ("client_id", "client_secret"):
             field_value = (
                 credential.get(field) if isinstance(credential, dict) else None
@@ -121,11 +117,11 @@ class AwsBoundary:
             "secretsmanager", region_name="ap-south-1", config=config
         )
 
-    def gateway_secret(self) -> str:
+    def gateway_secret(self, stage: str) -> str:
         import boto3
 
         session = self.sts.assume_role(
-            RoleArn="arn:aws:iam::916521377677:role/roamie-production-gateway-reader",
+            RoleArn=f"arn:aws:iam::916521377677:role/roamie-{stage}-gateway-reader",
             RoleSessionName="roamie-api",
             DurationSeconds=900,
         )["Credentials"]
@@ -139,7 +135,7 @@ class AwsBoundary:
         )
         return str(
             reader.get_secret_value(
-                SecretId="platform/agents/production/roamie-api-production"
+                SecretId=f"platform/agents/{stage}/roamie-api-{stage}"
             )["SecretString"]
         )
 

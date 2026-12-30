@@ -13,7 +13,7 @@ class Boundary:
         self.kind = kind
         self.reads: list[str] = []
 
-    def gateway_secret(self) -> str:
+    def gateway_secret(self, stage: str) -> str:
         raise AssertionError("unexpected gateway read")
 
     def account_id(self) -> str:
@@ -176,9 +176,15 @@ def test_production_parameters_require_production_account_and_namespace():
         resolve_environment(env, Boundary())
 
 
+class Platform(Boundary):
+    def gateway_secret(self, stage: str) -> str:
+        self.reads.append("gateway:" + stage)
+        return '{"client_id":"synthetic","client_secret":"fixture"}'
+
+
 def test_platform_credentials_only_for_production_runtime() -> None:
     class Platform(Boundary):
-        def gateway_secret(self) -> str:
+        def gateway_secret(self, stage: str) -> str:
             self.reads.append("gateway")
             return '{"client_id":"synthetic","client_secret":"fixture"}'
 
@@ -198,6 +204,22 @@ def test_platform_credentials_only_for_production_runtime() -> None:
     assert resolved["ROAMIE_GATEWAY_CLIENT_ID"] == "synthetic"
     assert resolved["ROAMIE_GATEWAY_CLIENT_SECRET"] == "fixture"
     assert boundary.reads == ["gateway"]
+
+
+def test_development_api_reads_its_own_platform_credential() -> None:
+    boundary = Platform()
+    env = {
+        **config(),
+        "PGUSER": "roamie_app",
+        "AI_ENABLED": "true",
+        "SSM_PARAMETERS": "{}",
+    }
+    resolved = resolve_environment(env, boundary)
+    assert resolved["ROAMIE_GATEWAY_CLIENT_ID"] == "synthetic"
+    assert boundary.reads == ["gateway:development"]
+    boundary.reads.clear()
+    resolve_environment({**env, "AI_ENABLED": "false"}, boundary)
+    assert boundary.reads == []
 
 
 def ssm_mapping(parameter: str) -> str:

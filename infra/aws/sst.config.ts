@@ -1,5 +1,6 @@
 /// <reference path="./.sst/platform/config.d.ts" />
 
+const PLATFORM_GATEWAY_READER = "arn:aws:iam::916521377677:role/roamie-development-gateway-reader";
 export default $config({
   async app(input) {
     const { deployment } = await import("./config.mjs");
@@ -176,6 +177,8 @@ export default $config({
     const secretArns = Object.fromEntries(Object.entries(secrets).map(([key, value]) => [key, value.startsWith("arn:") ? value : parameterArn(value)]));
     const { AWS_REGION: _region, ...lambdaEnvironment } = environment;
     const role = new aws.iam.Role("ApiRole", {
+      // Fixed name: the Platform gateway reader trusts exactly this role.
+      name: "roamie-development-api",
       assumeRolePolicy: aws.iam.assumeRolePolicyForPrincipal({ Service: "lambda.amazonaws.com" }),
     });
     const vpcPolicy = new aws.iam.RolePolicyAttachment("ApiVpcAccess", {
@@ -187,6 +190,7 @@ export default $config({
       policy: $jsonStringify({ Version: "2012-10-17", Statement: [
         { Effect: "Allow", Action: ["ssm:GetParameter"], Resource: Object.values(secretArns).filter(arn => arn.startsWith("arn:aws:ssm:")) },
         { Effect: "Allow", Action: ["secretsmanager:GetSecretValue"], Resource: [sharedResendArn] },
+        { Effect: "Allow", Action: ["sts:AssumeRole"], Resource: [PLATFORM_GATEWAY_READER] },
         { Effect: "Allow", Action: ["kms:Decrypt"], Resource: ssmKey.targetKeyArn,
           Condition: { StringEquals: { "kms:ViaService": "ssm.ap-south-1.amazonaws.com" } } },
       ] }),
@@ -208,6 +212,9 @@ export default $config({
       vpcConfig: { subnetIds: privateSubnets, securityGroupIds: [appSg.id] },
       environment: { variables: {
         ...lambdaEnvironment,
+        // Only the API uses the Platform gateway; Media and jobs keep AI off.
+        AI_ENABLED: "true",
+        AI_GATEWAY_ORIGIN: "https://agentgateway.tesserix.app",
         SSM_PARAMETERS: JSON.stringify(Object.fromEntries(Object.entries(secrets).map(([key, value]) => [key, value.startsWith("arn:") ? value : `/roamie/development/${value}`]))),
       } },
       loggingConfig: { logFormat: "JSON", logGroup: logGroup.name },
