@@ -7,15 +7,31 @@ from dataclasses import dataclass
 import psycopg
 from psycopg import sql
 
-from .bootstrap import ACCOUNTS, PRODUCTION_HOST, AwsBoundary, resolve_environment
+from .bootstrap import (
+    ACCOUNTS,
+    PRODUCTION_HOST,
+    PRODUCTS,
+    AwsBoundary,
+    resolve_environment,
+)
 
 
 @dataclass(frozen=True)
 class DatabaseNames:
-    database: str = "roamie_development"
-    owner: str = "roamie_migration"
-    runtime: str = "roamie_app"
-    console: str = "roamie_console"
+    database: str
+    owner: str
+    runtime: str
+    console: str
+
+    @classmethod
+    def for_stage(cls, stage: str) -> "DatabaseNames":
+        product = PRODUCTS[stage]
+        return cls(
+            product + "_" + stage,
+            product + "_migration",
+            product + "_app",
+            product + "_console",
+        )
 
 
 Connector = Callable[[str, str, str], psycopg.Connection[tuple[object, ...]]]
@@ -33,7 +49,7 @@ def initialize_database(
 ) -> None:
     if stage not in ACCOUNTS:
         raise ValueError("unsupported database stage")
-    marker = "roamie/" + stage
+    marker = PRODUCTS[stage] + "/" + stage
     admin.execute("SELECT pg_advisory_lock(hashtext(%s))", (marker + "/bootstrap",))
     try:
         roles = [
@@ -157,7 +173,7 @@ def main() -> None:
         raise ValueError("invalid database administrator secret")
     passwords: dict[str, str] = {}
     for name in ["migration-password", "runtime-password", "console-password"]:
-        path = f"/roamie/{stage}/db/" + name
+        path = f"/{PRODUCTS[stage]}/{stage}/db/" + name
         try:
             parameter = store.get_parameter(Name=path, WithDecryption=True)["Parameter"]
         except store.exceptions.ParameterNotFound:
@@ -195,7 +211,7 @@ def main() -> None:
         initialize_database(
             admin,
             connect,
-            DatabaseNames(database="roamie_" + stage),
+            DatabaseNames.for_stage(stage),
             passwords["migration-password"],
             passwords["runtime-password"],
             passwords["console-password"],

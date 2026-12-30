@@ -19,7 +19,7 @@ jest.mock('expo-secure-store', () => ({
 }));
 jest.mock('expo-web-browser', () => ({ maybeCompleteAuthSession: jest.fn() }));
 jest.mock('expo-auth-session', () => ({
-  AuthRequest: function AuthRequest(options: Record<string, unknown>) { mockAuthRequests.push(options); return { state: 'state-1', codeVerifier: 'verifier-1', makeAuthUrlAsync: async () => 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/authorize?state=state-1', promptAsync: () => new Promise(resolve => { mockBrowsers.push(() => resolve({ type: 'dismiss' })); }) }; },
+  AuthRequest: function AuthRequest(options: Record<string, unknown>) { mockAuthRequests.push(options); return { state: 'state-1', codeVerifier: 'verifier-1', makeAuthUrlAsync: async () => 'https://kora-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/authorize?state=state-1', promptAsync: () => new Promise(resolve => { mockBrowsers.push(() => resolve({ type: 'dismiss' })); }) }; },
   exchangeCodeAsync: jest.fn(),
   ResponseType: { Code: 'code' }, Prompt: { Login: 'login' },
 }));
@@ -27,7 +27,7 @@ jest.mock('expo-router', () => ({ useIsFocused: () => false }));
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
 jest.mock('@expo/vector-icons/FontAwesome', () => ({ __esModule: true, default: () => null }));
 
-const config = { provider: 'cognito', issuer: 'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_1IHGnbfVY', authorizationEndpoint: 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/authorize', tokenEndpoint: 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/token', clientIds: { ios: 'ios', android: 'android' }, providers:{google:'Google' } };
+const config = { provider: 'cognito', issuer: 'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_VLy4QDVv9', authorizationEndpoint: 'https://kora-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/authorize', tokenEndpoint: 'https://kora-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/token', clientIds: { ios: 'ios', android: 'android' }, providers:{google:'Google' } };
 function Who() { const { ready, customer } = useAuth(); return <Text>{ready ? customer?.email ?? 'signed out' : 'loading'}</Text>; }
 
 beforeEach(async () => {
@@ -58,7 +58,7 @@ test('android finishes sign-in when the app restarts from the auth redirect', as
   expect(await screen.findByText('traveller@example.com')).toBeTruthy();
   expect(AuthSession.exchangeCodeAsync).toHaveBeenCalledWith(
     expect.objectContaining({ clientId: 'android', code: 'code-1', redirectUri: 'kora:/auth/callback', extraParams: { code_verifier: 'verifier-1' } }),
-    expect.objectContaining({ tokenEndpoint: 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/token' }));
+    expect.objectContaining({ tokenEndpoint: 'https://kora-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/token' }));
 });
 
 test('a redirect whose state does not match the pending sign-in is ignored', async () => {
@@ -129,8 +129,8 @@ test('signing out discards a pending sign-in before a later cold-start redirect'
 });
 
 test('Cognito Google sign-in uses PKCE and resumes through its hosted token endpoint', async () => {
-  const hosted='https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com';
-  const cognito={...config,provider:'cognito',issuer:'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_1IHGnbfVY',providers:{google:'Google'},authorizationEndpoint:`${hosted}/oauth2/authorize`,tokenEndpoint:`${hosted}/oauth2/token`};
+  const hosted='https://kora-development-737498657979.auth.ap-south-1.amazoncognito.com';
+  const cognito={...config,provider:'cognito',issuer:'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_VLy4QDVv9',providers:{google:'Google'},authorizationEndpoint:`${hosted}/oauth2/authorize`,tokenEndpoint:`${hosted}/oauth2/token`};
   global.fetch=jest.fn<typeof fetch>(async input=>String(input).endsWith('/v1/auth/me')
     ? {ok:true,status:200,json:async()=>({sub:'traveller',email:'traveller@example.com',name:'Traveller'})} as Response
     : {ok:true,status:200,json:async()=>cognito} as Response);

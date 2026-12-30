@@ -8,14 +8,14 @@ export function deployment(stage, env) {
   if (env.ROAMIE_SHARED_RDS_ID !== 'development-shared-postgres') {
     throw new Error('ROAMIE_SHARED_RDS_ID must identify the parallel shared development instance');
   }
-  if (!/^737498657979\.dkr\.ecr\.ap-south-1\.amazonaws\.com\/roamie-development-api@sha256:[a-f0-9]{64}$/.test(env.ROAMIE_API_IMAGE || '')) {
+  if (!/^737498657979\.dkr\.ecr\.ap-south-1\.amazonaws\.com\/kora-development-api@sha256:[a-f0-9]{64}$/.test(env.ROAMIE_API_IMAGE || '')) {
     throw new Error('ROAMIE_API_IMAGE must be an immutable Kora development ECR digest');
   }
   const database = { ...config, sharedRds: env.ROAMIE_SHARED_RDS_ID, image: env.ROAMIE_API_IMAGE };
   if (phase === 'database') return database;
   const domain = env.ROAMIE_DEV_DOMAIN || '';
-  if (domain !== 'dev-roamie-api.tesserix.app') {
-    throw new Error('ROAMIE_DEV_DOMAIN must be dev-roamie-api.tesserix.app');
+  if (domain !== 'dev-kora-api.tesserix.app') {
+    throw new Error('ROAMIE_DEV_DOMAIN must be dev-kora-api.tesserix.app');
   }
   if (!/^Z[A-Z0-9]+$/.test(env.ROAMIE_DEV_ZONE_ID || '')) throw new Error('ROAMIE_DEV_ZONE_ID is required');
   const recipients = JSON.parse(env.DEV_RECIPIENTS || 'null');

@@ -14,7 +14,7 @@ beforeEach(async () => { jest.clearAllMocks(); await session.clear(); global.fet
 afterEach(() => { global.fetch = originalFetch; });
 
 test('notification failure cannot prevent clearing the customer and stored credentials', async () => {
-  const config: AuthConfig = { provider: 'cognito', issuer: 'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_1IHGnbfVY', authorizationEndpoint: 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/authorize', tokenEndpoint: 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/token', clientIds: { ios: 'ios', android: 'android' }, providers:{google:'Google',apple:'SignInWithApple' } };
+  const config: AuthConfig = { provider: 'cognito', issuer: 'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_VLy4QDVv9', authorizationEndpoint: 'https://kora-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/authorize', tokenEndpoint: 'https://kora-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/token', clientIds: { ios: 'ios', android: 'android' }, providers:{google:'Google',apple:'SignInWithApple' } };
   await session.accept({ accessToken: 'access', refreshToken: 'refresh', expiresIn: 600 }, { sub: 'a', email: 'a@example.com', name: 'A' }, config, 'ios');
   jest.mocked(Notifications.cancelAllScheduledNotificationsAsync).mockRejectedValue(new Error('unavailable'));
   const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});

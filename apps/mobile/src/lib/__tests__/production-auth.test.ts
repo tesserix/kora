@@ -20,7 +20,7 @@ test('production sign-in binds both native clients and providers to the pinned M
     { ...config, providers: { google: 'Google' } },
     { ...config, tokenEndpoint: 'https://wrong.example/oauth2/token' },
     { ...config, clientIds: { ios: 'ios', android: 'ios' } },
-    { ...config, issuer: issuer.replace('Example01','1IHGnbfVY') },
+    { ...config, issuer: issuer.replace('Example01','VLy4QDVv9') },
     { ...config, issuer: issuer.replaceAll('ap-south-1','ap-southeast-2') },
   ]) expect(trustedProductionLogin(invalid, invalid.issuer)).toBe(false);
 });

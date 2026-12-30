@@ -18,8 +18,9 @@ class Boundary(Protocol):
 
 PRODUCTION_HOST = "prod-postgres.cp20a0gocbpb.ap-south-1.rds.amazonaws.com"
 ACCOUNTS = {"production": "838547582458", "development": "737498657979"}
-# Platform gateway identities: production keeps its pre-rename name until its migration.
-GATEWAY_PRODUCTS = {"production": "roamie", "development": "kora"}
+# Product names per stage (parameters, database roles, gateway identity): production keeps
+# its pre-rename name until its migration.
+PRODUCTS = {"production": "roamie", "development": "kora"}
 SECRET_ENV = frozenset(
     {
         "PGPASSWORD",
@@ -79,7 +80,7 @@ def resolve_environment(env: Mapping[str, str], boundary: Boundary) -> dict[str,
             name,
         )
         if not shared_resend and not re.fullmatch(
-            r"/roamie/development/[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*", name
+            r"/kora/development/[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*", name
         ):
             raise ValueError("parameter must belong to Kora development")
         parameters[key] = name
@@ -93,7 +94,10 @@ def resolve_environment(env: Mapping[str, str], boundary: Boundary) -> dict[str,
         if kind != "SecureString" or not value:
             raise ValueError("a nonempty SecureString parameter is required")
         resolved[key] = value
-    if env.get("PGUSER") == "roamie_app" and env.get("AI_ENABLED") == "true":
+    if (
+        env.get("PGUSER") == PRODUCTS[stage] + "_app"
+        and env.get("AI_ENABLED") == "true"
+    ):
         credential = json.loads(boundary.gateway_secret(stage))
         for field in ("client_id", "client_secret"):
             field_value = (
@@ -122,7 +126,7 @@ class AwsBoundary:
     def gateway_secret(self, stage: str) -> str:
         import boto3
 
-        product = GATEWAY_PRODUCTS[stage]
+        product = PRODUCTS[stage]
         session = self.sts.assume_role(
             RoleArn=f"arn:aws:iam::916521377677:role/{product}-{stage}-gateway-reader",
             RoleSessionName="roamie-api",

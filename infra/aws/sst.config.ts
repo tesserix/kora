@@ -6,7 +6,7 @@ export default $config({
     const { deployment } = await import("./config.mjs");
     const config = deployment(input.stage, process.env);
     return {
-      name: "roamie",
+      name: "kora",
       home: "aws",
       removal: "retain",
       protect: true,
@@ -24,7 +24,7 @@ export default $config({
     const { deployment } = await import("./config.mjs");
     const config = deployment($app.stage, process.env);
     const repository = new aws.ecr.Repository("ApiRepository", {
-      name: "roamie-development-api",
+      name: "kora-development-api",
       imageTagMutability: "IMMUTABLE",
       imageScanningConfiguration: { scanOnPush: true },
       encryptionConfigurations: [{ encryptionType: "AES256" }],
@@ -33,7 +33,7 @@ export default $config({
     if (config.phase === "foundation") return { repository: repository.repositoryUrl };
 
     const parameterArn = (name: string) =>
-      `arn:aws:ssm:ap-south-1:${config.account}:parameter/roamie/development/${name}`;
+      `arn:aws:ssm:ap-south-1:${config.account}:parameter/kora/development/${name}`;
     const metadata = async (path: string) => (await aws.ssm.getParameter({
       name: `${config.platformPrefix}/${path}`, withDecryption: false,
     })).value;
@@ -63,13 +63,13 @@ export default $config({
       throw new Error("Shared RDS must use the foundation development VPC");
     }
     const budget: unknown = JSON.parse(await metadata("postgres/connection-budget"));
-    if (!budget || typeof budget !== "object" || !("roamie" in budget)
-      || typeof budget.roamie !== "number" || !Number.isInteger(budget.roamie) || budget.roamie < 8) {
+    if (!budget || typeof budget !== "object" || !("kora" in budget)
+      || typeof budget.kora !== "number" || !Number.isInteger(budget.kora) || budget.kora < 8) {
       throw new Error("Foundation must approve Kora's eight-connection runtime budget");
     }
-    const appGroupId = await metadata("postgres/clients/roamie/security-group-id");
+    const appGroupId = await metadata("postgres/clients/kora/security-group-id");
     const appGroup = await aws.ec2.getSecurityGroup({ id: appGroupId });
-    if (appGroup.vpcId !== vpcId || appGroup.name !== "development-shared-roamie") {
+    if (appGroup.vpcId !== vpcId || appGroup.name !== "development-shared-kora") {
       throw new Error("Foundation must approve the Kora runtime group before deployment");
     }
     const appSg = aws.ec2.SecurityGroup.get("Application", appGroupId);
@@ -83,9 +83,9 @@ export default $config({
     const identity = Object.fromEntries(await Promise.all([
       "user-pool-id", "hosted-origin", "clients/ios", "clients/android", "clients/browser", "google-enabled", "apple-enabled",
     ].map(async path => [path, (await aws.ssm.getParameter({
-      name: `/roamie/development/auth/cognito/${path}`, withDecryption: false,
+      name: `/kora/development/auth/cognito/${path}`, withDecryption: false,
     })).value])));
-    if (identity["user-pool-id"] !== "ap-south-1_1IHGnbfVY" || identity["google-enabled"] !== "true") {
+    if (identity["user-pool-id"] !== "ap-south-1_VLy4QDVv9" || identity["google-enabled"] !== "true") {
       throw new Error("The dedicated Kora Cognito Google provider must be ready before runtime cutover");
     }
     const baseEnvironment = {
@@ -98,8 +98,8 @@ export default $config({
       PGHOST: approvedDatabaseHost,
       PGPORT: "5432",
       PGPOOL_MAX_CONNECTIONS: "2",
-      PGDATABASE: "roamie_development",
-      PGUSER: "roamie_app",
+      PGDATABASE: "kora_development",
+      PGUSER: "kora_app",
       PGSSLROOTCERT: "/app/rds-ca.pem",
       AUTH_PROVIDER: "cognito",
       COGNITO_USER_POOL_ID: identity["user-pool-id"],
@@ -113,7 +113,7 @@ export default $config({
     };
     const ssmKey = aws.kms.getAliasOutput({ name: "alias/aws/ssm" });
     const namespace = new aws.servicediscovery.PrivateDnsNamespace("Internal", {
-      name: "roamie-development.internal", vpc: vpcId,
+      name: "kora-development.internal", vpc: vpcId,
     });
     const cluster = new sst.aws.Cluster("Cluster", { vpc: {
       id: vpcId, securityGroups: [appSg.id], containerSubnets: privateSubnets,
@@ -143,12 +143,12 @@ export default $config({
       cluster, image: config.image, architecture: "x86_64", cpu: "0.25 vCPU", memory: "0.5 GB",
       command: ["migrate"],
       logging: { retention: "2 weeks" },
-      environment: { ...baseEnvironment, PGUSER: "roamie_migration" },
+      environment: { ...baseEnvironment, PGUSER: "kora_migration" },
       ssm: { PGPASSWORD: parameterArn("db/migration-password") },
     });
     const databaseOutputs = {
       repository: repository.repositoryUrl,
-      sharedDatabase: sharedDb.id, database: "roamie_development",
+      sharedDatabase: sharedDb.id, database: "kora_development",
       cluster: cluster.nodes.cluster.arn, subnets: privateSubnets, securityGroup: appSg.id,
       initializeTask: initialize.taskDefinition, migrationTask: migration.taskDefinition,
     };
@@ -195,12 +195,26 @@ export default $config({
           Condition: { StringEquals: { "kms:ViaService": "ssm.ap-south-1.amazonaws.com" } } },
       ] }),
     });
+    // Private postcard copies; mirrors production's bucket rules (30-day expiry, TLS only).
+    const postcards = new aws.s3.BucketV2("Postcards", { bucket: "kora-development-postcards-737498657979", forceDestroy: true });
+    new aws.s3.BucketPublicAccessBlock("PostcardsPrivate", { bucket: postcards.id,
+      blockPublicAcls: true, blockPublicPolicy: true, ignorePublicAcls: true, restrictPublicBuckets: true });
+    new aws.s3.BucketServerSideEncryptionConfigurationV2("PostcardsEncrypted", { bucket: postcards.id,
+      rules: [{ applyServerSideEncryptionByDefault: { sseAlgorithm: "AES256" } }] });
+    new aws.s3.BucketLifecycleConfigurationV2("PostcardsExpire", { bucket: postcards.id,
+      rules: [{ id: "expire-postcards", status: "Enabled", filter: { prefix: "postcards/" }, expiration: { days: 30 } }] });
+    new aws.s3.BucketPolicy("PostcardsTls", { bucket: postcards.id, policy: $jsonStringify({ Version: "2012-10-17",
+      Statement: [{ Effect: "Deny", Principal: "*", Action: "s3:*", Resource: [postcards.arn, $interpolate`${postcards.arn}/*`],
+        Condition: { Bool: { "aws:SecureTransport": "false" } } }] }) });
+    const postcardPolicy = new aws.iam.RolePolicy("ApiPostcards", { role: role.name, policy: $jsonStringify({
+      Version: "2012-10-17", Statement: [{ Effect: "Allow", Action: ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"],
+        Resource: [$interpolate`${postcards.arn}/postcards/*`] }] }) });
     const logGroup = new aws.cloudwatch.LogGroup("ApiLogs", {
-      name: "/aws/lambda/roamie-development-api",
+      name: "/aws/lambda/kora-development-api",
       retentionInDays: 14,
     });
     const api = new aws.lambda.Function("Api", {
-      name: "roamie-development-api",
+      name: "kora-development-api",
       packageType: "Image",
       imageUri: config.image,
       architectures: ["x86_64"],
@@ -215,10 +229,11 @@ export default $config({
         // Only the API uses the Platform gateway; jobs keep AI off.
         AI_ENABLED: "true",
         AI_GATEWAY_ORIGIN: "https://agentgateway.tesserix.app",
-        SSM_PARAMETERS: JSON.stringify(Object.fromEntries(Object.entries(secrets).map(([key, value]) => [key, value.startsWith("arn:") ? value : `/roamie/development/${value}`]))),
+        POSTCARD_BUCKET: postcards.bucket,
+        SSM_PARAMETERS: JSON.stringify(Object.fromEntries(Object.entries(secrets).map(([key, value]) => [key, value.startsWith("arn:") ? value : `/kora/development/${value}`]))),
       } },
       loggingConfig: { logFormat: "JSON", logGroup: logGroup.name },
-    }, { dependsOn: [logGroup, vpcPolicy, parameterPolicy] });
+    }, { dependsOn: [logGroup, vpcPolicy, parameterPolicy, postcardPolicy] });
     const url = new aws.lambda.FunctionUrl("ApiUrl", {
       functionName: api.name,
       authorizationType: "NONE",

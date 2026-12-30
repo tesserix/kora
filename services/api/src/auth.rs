@@ -66,9 +66,9 @@ impl Config {
     }
 }
 
-const DEVELOPMENT_POOL: &str = "ap-south-1_1IHGnbfVY";
+const DEVELOPMENT_POOL: &str = "ap-south-1_VLy4QDVv9";
 pub(crate) const DEVELOPMENT_HOSTED: &str =
-    "https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com";
+    "https://kora-development-737498657979.auth.ap-south-1.amazoncognito.com";
 
 impl Config {
     fn cognito(input: &impl Fn(&str) -> Option<String>) -> anyhow::Result<Self> {
@@ -588,9 +588,9 @@ mod cognito_config_tests {
             match key {
                 "AUTH_PROVIDER" => "cognito",
                 "ROAMIE_STAGE" => "development",
-                "COGNITO_USER_POOL_ID" => "ap-south-1_1IHGnbfVY",
+                "COGNITO_USER_POOL_ID" => "ap-south-1_VLy4QDVv9",
                 "COGNITO_HOSTED_ORIGIN" => {
-                    "https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com"
+                    "https://kora-development-737498657979.auth.ap-south-1.amazoncognito.com"
                 }
                 "COGNITO_IOS_CLIENT_ID" => "iosclient123",
                 "COGNITO_ANDROID_CLIENT_ID" => "androidclient123",
@@ -607,11 +607,14 @@ mod cognito_config_tests {
         let config = Config::from_lookup(environment).expect("Cognito config");
         assert_eq!(
             config.issuer,
-            "https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_1IHGnbfVY"
+            "https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_VLy4QDVv9"
         );
         assert!(config.jwks_url.ends_with("/.well-known/jwks.json"));
         let public = config.public.unwrap();
-        assert_eq!(public.token_endpoint,"https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/token");
+        assert_eq!(
+            public.token_endpoint,
+            "https://kora-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/token"
+        );
         assert_eq!(public.providers["google"], "Google");
     }
     fn production(key: &str) -> Option<String> {
@@ -657,12 +660,12 @@ mod cognito_config_tests {
     #[test]
     fn production_rejects_the_dev_pool_missing_apple_and_bad_origins() {
         for (key, value) in [
-            ("COGNITO_USER_POOL_ID", "ap-south-1_1IHGnbfVY"),
+            ("COGNITO_USER_POOL_ID", "ap-south-1_VLy4QDVv9"),
             ("COGNITO_USER_POOL_ID", "not-a-pool"),
             ("COGNITO_USER_POOL_ID", "ap-south-1_bad/id"),
             (
                 "COGNITO_HOSTED_ORIGIN",
-                "https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com",
+                "https://kora-development-737498657979.auth.ap-south-1.amazoncognito.com",
             ),
             ("COGNITO_HOSTED_ORIGIN", "http://login.roamie.example"),
             ("COGNITO_HOSTED_ORIGIN", "https://login.roamie.example/path"),

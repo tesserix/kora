@@ -15,13 +15,13 @@ test('application requires a delegated domain, immutable owned image and real re
   const env = {
     ROAMIE_DEPLOY_PHASE: 'application',
     ROAMIE_SHARED_RDS_ID: 'development-shared-postgres',
-    ROAMIE_DEV_DOMAIN: 'dev-roamie-api.tesserix.app',
+    ROAMIE_DEV_DOMAIN: 'dev-kora-api.tesserix.app',
     ROAMIE_DEV_ZONE_ID: 'Z123456',
-    ROAMIE_API_IMAGE: `737498657979.dkr.ecr.ap-south-1.amazonaws.com/roamie-development-api@sha256:${'a'.repeat(64)}`,
+    ROAMIE_API_IMAGE: `737498657979.dkr.ecr.ap-south-1.amazonaws.com/kora-development-api@sha256:${'a'.repeat(64)}`,
     DEV_RECIPIENTS: '["team@example.invalid"]',
     RESEND_FROM: 'Kora <test@example.invalid>',
   };
-  assert.equal(deployment('development', env).domain, 'dev-roamie-api.tesserix.app');
+  assert.equal(deployment('development', env).domain, 'dev-kora-api.tesserix.app');
   for (const key of ['ROAMIE_SHARED_RDS_ID', 'ROAMIE_DEV_DOMAIN', 'ROAMIE_DEV_ZONE_ID', 'ROAMIE_API_IMAGE', 'DEV_RECIPIENTS']) {
     assert.throws(() => deployment('development', { ...env, [key]: '' }), key);
   }
@@ -29,7 +29,7 @@ test('application requires a delegated domain, immutable owned image and real re
   for (const image of ['evil/image:latest', env.ROAMIE_API_IMAGE.replace('737498657979', '838547582458')]) {
     assert.throws(() => deployment('development', { ...env, ROAMIE_API_IMAGE: image }));
   }
-  for (const domain of ['roamie-api.tesserix.app', 'dev.roamie-api.tesserix.app', 'dev.helivanta.app', 'dev-roamie-api.tesserix.app/path']) {
+  for (const domain of ['dev-roamie-api.tesserix.app', 'roamie-api.tesserix.app', 'dev.roamie-api.tesserix.app', 'dev.helivanta.app', 'dev-kora-api.tesserix.app/path']) {
     assert.throws(() => deployment('development', { ...env, ROAMIE_DEV_DOMAIN: domain }));
   }
   assert.throws(() => deployment('development', { ...env, DEV_RECIPIENTS: '[]' }));
@@ -39,7 +39,7 @@ test('database preparation requires an existing RDS and immutable image, without
   const env = {
     ROAMIE_DEPLOY_PHASE: 'database',
     ROAMIE_SHARED_RDS_ID: 'development-shared-postgres',
-    ROAMIE_API_IMAGE: `737498657979.dkr.ecr.ap-south-1.amazonaws.com/roamie-development-api@sha256:${'b'.repeat(64)}`,
+    ROAMIE_API_IMAGE: `737498657979.dkr.ecr.ap-south-1.amazonaws.com/kora-development-api@sha256:${'b'.repeat(64)}`,
   };
   assert.equal(deployment('development', env).phase, 'database');
   assert.equal(deployment('development', env).platformPrefix, '/platform/development-next');

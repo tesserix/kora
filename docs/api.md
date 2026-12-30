@@ -1,7 +1,7 @@
 # Development API documentation
 
-Open <https://dev-roamie-api.tesserix.app/> for Swagger UI, or download
-<https://dev-roamie-api.tesserix.app/openapi.json> for OpenAPI 3.1.
+Open <https://dev-kora-api.tesserix.app/> for Swagger UI, or download
+<https://dev-kora-api.tesserix.app/openapi.json> for OpenAPI 3.1.
 Select **Authorize**, keep the configured scopes, and authorize with Google.
 Google sign-in or signup goes through the existing Tesserix identity provider.
 After sign-in, use **Try it out** on `GET /v1/auth/me` to verify your account.
@@ -25,7 +25,7 @@ specification so startup respects the dev Lambda concurrency cap of two.
 
 Documentation sign-in uses the Cognito browser client `roamie-development-browser`
 from `infra/aws/identity`, with callbacks `/docs/oauth2-redirect.html` and
-`/docs/login/callback` on `https://dev-roamie-api.tesserix.app`. It is a public
+`/docs/login/callback` on `https://dev-kora-api.tesserix.app`. It is a public
 client using authorization code + PKCE and Google federation. The API accepts it
 only when `COGNITO_DOCS_CLIENT_ID`, `SWAGGER_ALLOWED_EMAILS` and
 `SWAGGER_SESSION_KEY` are configured, and only for the approved email addresses.
