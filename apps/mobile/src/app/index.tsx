@@ -120,7 +120,7 @@ export default function Home() {
         actions={[
           { label: 'Translate', icon: 'character.bubble.fill', onPress: () => open('/talk') },
           { label: 'Add expense', icon: 'banknote.fill', onPress: () => open('/wallet') },
-          { label: 'Food nearby', icon: 'fork.knife', onPress: () => open('/nearby') },
+          { label: 'Explore', icon: 'map', onPress: () => open('/nearby') },
           ...(trip ? [{ label: 'Passport', icon: 'checkmark.seal.fill' as const, onPress: () => open('/passport') }] : []),
         ]}
         onAsk={() => open('/ask', trip ? { trip: trip.id } : undefined)} onMic={() => open('/talk')} />

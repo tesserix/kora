@@ -364,6 +364,7 @@ pub(crate) const CUSTOMER_ROUTES: &[(&str, &str)] = &[
     ("POST", "/v1/trips/plan"),
     ("POST", "/v1/memories/capabilities"),
     ("POST", "/v1/memories/caption"),
+    ("POST", "/v1/ask"),
     ("GET", "/v1/trips/another-users-trip/postcard"),
     ("PUT", "/v1/trips/another-users-trip/postcard"),
     ("DELETE", "/v1/trips/another-users-trip/postcard"),

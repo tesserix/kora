@@ -6,6 +6,7 @@ mod admin;
 mod admin_tests;
 mod api_docs;
 mod apple;
+mod ask;
 mod audio;
 #[cfg(test)]
 mod audit_tests;
@@ -363,6 +364,10 @@ fn router(state: Arc<AppState>) -> Router {
                 .put(postcards::save)
                 .delete(postcards::remove)
                 .layer(RequestBodyLimitLayer::new(1350000)),
+        )
+        .route(
+            "/ask",
+            post(ask::ask).layer(RequestBodyLimitLayer::new(32768)),
         )
         .route(
             "/memories/caption",

@@ -13,7 +13,7 @@ export const sharingBlocked = (subject:string) => blocked.has(subject);
 const denied = () => new Error('AI data sharing is off. Review AI data sharing in Profile & settings to continue.');
 
 export function usesAI(path: string, method: string) {
-  return method === 'POST' && (['/v1/memories/caption', '/v1/talk/turn', '/v1/talk/speech', '/v1/translate/text', '/v1/signs/translate', '/v1/receipts/extract', '/v1/statements/extract', '/v1/trips/plan', '/v1/trip-manager'].includes(path) || /^\/v1\/trips\/[^/]+\/planning$/.test(path));
+  return method === 'POST' && (['/v1/ask', '/v1/memories/caption', '/v1/talk/turn', '/v1/talk/speech', '/v1/translate/text', '/v1/signs/translate', '/v1/receipts/extract', '/v1/statements/extract', '/v1/trips/plan', '/v1/trip-manager'].includes(path) || /^\/v1\/trips\/[^/]+\/planning$/.test(path));
 }
 
 export async function reviewAIConsent(subject: string): Promise<void> {
