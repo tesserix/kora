@@ -553,7 +553,8 @@ export function GroupBudget({
             }}
           >
             <Text style={[font.caption, { color: c.muted }]}>
-              {group.participants.length} travellers · {group.expenses.length}{" "}
+              {group.participants.length}{" "}
+              {group.participants.length === 1 ? "traveller" : "travellers"} · {group.expenses.length}{" "}
               {group.expenses.length === 1 ? "expense" : "expenses"}
             </Text>
             <Pressable

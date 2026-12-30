@@ -42,7 +42,7 @@ export default function MemoryBook() {
       <Paper style={{ padding: space.lg, gap: space.md, alignItems: 'center' }}>
         <Hand>Memory book</Hand>
         <Text accessibilityRole="header" style={[font.largeTitle, { color: c.text, textAlign: 'center' }]}>{trip.title}</Text>
-        <Text style={[font.body, { color: c.muted }]}>{stampDate(trip.startDate)} – {stampDate(trip.endDate)} · {trip.days.length} days</Text>
+        <Text style={[font.body, { color: c.muted }]}>{stampDate(trip.startDate)} – {stampDate(trip.endDate)} · {trip.days.length} {trip.days.length === 1 ? 'day' : 'days'}</Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: space.sm, paddingVertical: space.sm }}>
           {cities.map(x => stamped.has(x.name) ? <Stamp key={x.name} city={x.label} size={88} /> : <StampSlot key={x.name} city={x.name} size={80} />)}
         </View>

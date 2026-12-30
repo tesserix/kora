@@ -68,7 +68,7 @@ export default function Home() {
           <View style={{ flex: 1 }}>
             {trip ? <>
               <Text numberOfLines={1} style={[font.headline, { color: c.text }]}>{trip.title}</Text>
-              <Text numberOfLines={1} style={[font.caption, { color: c.muted }]}>{phase === 'during' ? `${trip.days[current].destination?.split(',')[0] ?? trip.destination} · Day ${current + 1} of ${trip.days.length}` : phase === 'before' ? `${trip.days.length} days · starts ${stampDate(trip.startDate)}` : 'Home again'}</Text>
+              <Text numberOfLines={1} style={[font.caption, { color: c.muted }]}>{phase === 'during' ? `${trip.days[current].destination?.split(',')[0] ?? trip.destination} · Day ${current + 1} of ${trip.days.length}` : phase === 'before' ? `${trip.days.length} ${trip.days.length === 1 ? 'day' : 'days'} · starts ${stampDate(trip.startDate)}` : 'Home again'}</Text>
             </> : <Text style={[font.headline, { color: c.text }]}>Kora</Text>}
           </View>
           <Pressable accessibilityRole="button" accessibilityLabel="Emergency help" onPress={() => open('/sos')} style={[styles.sos, { backgroundColor: c.dangerSoft }]}>
@@ -102,7 +102,7 @@ export default function Home() {
         </> : null}
 
         {trip && phase === 'after' ? <>
-          {trip.photos.length ? <Say>{trip.days.length} days, {cities.length} {cities.length === 1 ? 'city' : 'cities'}, <Mark>{trip.photos.length} {trip.photos.length === 1 ? 'photo' : 'photos'}</Mark> worth keeping.</Say> : <Say>{trip.days.length} days, <Mark>{cities.length} {cities.length === 1 ? 'city' : 'cities'}</Mark> to remember.</Say>}
+          {trip.photos.length ? <Say>{trip.days.length} {trip.days.length === 1 ? 'day' : 'days'}, {cities.length} {cities.length === 1 ? 'city' : 'cities'}, <Mark>{trip.photos.length} {trip.photos.length === 1 ? 'photo' : 'photos'}</Mark> worth keeping.</Say> : <Say>{trip.days.length} {trip.days.length === 1 ? 'day' : 'days'}, <Mark>{cities.length} {cities.length === 1 ? 'city' : 'cities'}</Mark> to remember.</Say>}
           <Paper style={{ minHeight: 200, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', flexWrap: 'wrap', gap: space.md }}>
             {cities.map(city => <Stamp key={city.name} city={city.label} date={stampDate(trip.days[city.first].date)} size={84} />)}
           </Paper>

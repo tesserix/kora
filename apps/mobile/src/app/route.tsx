@@ -26,7 +26,7 @@ export default function Route() {
     <ScrollView style={{ backgroundColor: c.background }} contentContainerStyle={{ paddingTop: insets.top + 56, paddingBottom: insets.bottom + space.xl, paddingHorizontal: space.md, gap: space.md }}>
       <Text accessibilityRole="header" style={[font.largeTitle, { color: c.text }]}>{trip.title}</Text>
       <RouteMap cities={cities.map(x => ({ name: x.name, days: dayRange(x), coords: x.coords }))} reached={reached} height={340} />
-      <Text style={[font.body, { color: c.muted }]}>{stamped} of {cities.length} stamps · {trip.days.length} days{spentMinor ? ` · ${format(spentMinor, trip.currency)} planned` : ''}</Text>
+      <Text style={[font.body, { color: c.muted }]}>{stamped} of {cities.length} stamps · {trip.days.length} {trip.days.length === 1 ? 'day' : 'days'}{spentMinor ? ` · ${format(spentMinor, trip.currency)} planned` : ''}</Text>
       {cities.map(x => (
         <Card key={x.name} style={{ flexDirection: 'row', alignItems: 'center', gap: space.md }}>
           {trip.days[x.first].date <= today ? <Stamp city={x.label} size={52} /> : <StampSlot city={x.name} size={52} />}

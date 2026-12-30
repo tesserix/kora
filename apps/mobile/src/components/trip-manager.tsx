@@ -13,7 +13,7 @@ export function TripManager({trip, language, choose}: {trip:Trip;language:string
   const [profile,setProfile] = useState<SavedTravelProfile|null>(null);
   const [budget,setBudget]=useState("");
   const [preferences,setPreferences] = useState<TravelPreferences>(()=>initialPreferences(trip,language));
-  const [prompt,setPrompt] = useState(`Plan ${trip.destination} for ${trip.travellers} travellers. ${trip.interests}`);
+  const [prompt,setPrompt] = useState(`Plan ${trip.destination} for ${trip.travellers} ${trip.travellers === 1 ? 'traveller' : 'travellers'}. ${trip.interests}`);
   const [specialist,setSpecialist] = useState<Specialist>('trip-planner');
   const [exchangeAmount,setExchangeAmount] = useState('');
   const [exchangeCurrency,setExchangeCurrency] = useState('');
@@ -88,13 +88,13 @@ export function TripManager({trip, language, choose}: {trip:Trip;language:string
     <Text style={[font.body,{color:c.muted}]}>Choose a focus, then review your preferences. Daily plans include local sights, lunch and dinner. Confirm dietary needs with each venue.</Text>
     {!ready&&!error?<ActivityIndicator accessibilityLabel="Loading travel preferences"/>:null}
     {ready?<>
-      <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>{Object.entries(SPECIALISTS).map(([key,label])=><Chip key={key} label={label} selected={specialist===key} onPress={()=>{if(!busy){setSpecialist(key as Specialist);setAdvice(null);setPrompt(key==='trip-planner'?`Plan ${trip.destination} for ${trip.travellers} travellers. ${trip.interests}`:`Suggest ${label.toLowerCase()} options in ${trip.destination} for my trip.`);}}}/>)}</View>
+      <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>{Object.entries(SPECIALISTS).map(([key,label])=><Chip key={key} label={label} selected={specialist===key} onPress={()=>{if(!busy){setSpecialist(key as Specialist);setAdvice(null);setPrompt(key==='trip-planner'?`Plan ${trip.destination} for ${trip.travellers} ${trip.travellers === 1 ? 'traveller' : 'travellers'}. ${trip.interests}`:`Suggest ${label.toLowerCase()} options in ${trip.destination} for my trip.`);}}}/>)}</View>
       {specialist==='trip-planner'?field(`Trip spending limit (${preferences.currency})`,budget,value=>{setBudget(value);setAdvice(null);},false,'decimal-pad'):null}
       {field('Allergies (comma separated)',preferences.allergies.join(', '),v=>change('allergies',v))}
       {field('Dietary requirements',preferences.diets.join(', '),v=>change('diets',v))}
       {field('Accessibility requirements',preferences.accessibility_requirements.join(', '),v=>change('accessibility_requirements',v))}
       {field('Travel preferences',preferences.preferences.join(', '),v=>change('preferences',v),true)}
-      <Text style={[font.caption,{color:c.muted}]}>{trip.startDate} – {trip.endDate} · {trip.travellers} travellers · {specialist==='trip-planner'?'Limit covers the whole party':preferences.budget_minor===null?'No spending ceiling set':`Maximum ${format(preferences.budget_minor,preferences.currency)} for the party`}</Text>
+      <Text style={[font.caption,{color:c.muted}]}>{trip.startDate} – {trip.endDate} · {trip.travellers} {trip.travellers === 1 ? 'traveller' : 'travellers'} · {specialist==='trip-planner'?'Limit covers the whole party':preferences.budget_minor===null?'No spending ceiling set':`Maximum ${format(preferences.budget_minor,preferences.currency)} for the party`}</Text>
 
       {specialist==='currency-exchange'?<>
         {field(`Amount to exchange in ${preferences.currency}`,exchangeAmount,value=>{setExchangeAmount(value);setAdvice(null);},false,'decimal-pad')}
