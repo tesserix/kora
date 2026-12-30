@@ -123,7 +123,7 @@ export default function Home() {
           { label: 'Food nearby', icon: 'fork.knife', onPress: () => open('/nearby') },
           ...(trip ? [{ label: 'Passport', icon: 'checkmark.seal.fill' as const, onPress: () => open('/passport') }] : []),
         ]}
-        onAsk={() => open('/talk')} onMic={() => open('/talk')} />
+        onAsk={() => open('/ask', trip ? { trip: trip.id } : undefined)} onMic={() => open('/talk')} />
     </View>
   );
 }
