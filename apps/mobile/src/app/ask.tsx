@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, FlatList, KeyboardAvoidingView, Platform, View } from 'react-native';
+import { ActivityIndicator, FlatList, Keyboard, KeyboardAvoidingView, Platform, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text, TextInput } from '@/components/typography';
-import { Button, Chip, IconButton, Screen } from '@/components/ui';
+import { Button, Chip, IconButton, Screen, TAB_CLEARANCE } from '@/components/ui';
 import { font, radius, space, useColors } from '@/constants/theme';
 import { askKora, routeAsk, type AskRoute, type ChatMessage } from '@/lib/ask';
 import { useTrips } from '@/lib/trip-store';
@@ -26,6 +26,12 @@ export default function Ask() {
   const list = useRef<FlatList<Turn>>(null);
   const controller = useRef<AbortController | null>(null);
   useEffect(() => () => controller.current?.abort(), []);
+  const [keyboard, setKeyboard] = useState(false);
+  useEffect(() => {
+    const show = Keyboard.addListener(Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow', () => setKeyboard(true));
+    const hide = Keyboard.addListener(Platform.OS === 'ios' ? 'keyboardWillHide' : 'keyboardDidHide', () => setKeyboard(false));
+    return () => { show.remove(); hide.remove(); };
+  }, []);
 
   async function send(history: Turn[]) {
     const question = history[history.length - 1].text;
@@ -59,7 +65,7 @@ export default function Ask() {
 
   return (
     <Screen title="Ask Kora" subtitle={trip ? `About ${trip.destination}` : 'Ask anything about travelling'}>
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : 'height'} keyboardVerticalOffset={Platform.OS === 'android' ? insets.bottom + space.lg : 0}>
         <FlatList
           ref={list}
           data={turns}
@@ -100,7 +106,7 @@ export default function Ask() {
             </View>
           ) : null}
         />
-        <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: space.sm, paddingHorizontal: space.md, paddingTop: space.sm, paddingBottom: Math.max(insets.bottom, space.md), borderTopWidth: 1, borderColor: c.border, backgroundColor: c.background }}>
+        <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: space.sm, paddingHorizontal: space.md, paddingTop: space.sm, paddingBottom: keyboard ? space.sm : insets.bottom + TAB_CLEARANCE, borderTopWidth: 1, borderColor: c.border, backgroundColor: c.background }}>
           <TextInput
             accessibilityLabel="Your question"
             placeholder="Ask Kora…"
