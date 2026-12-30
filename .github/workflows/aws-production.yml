@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   release:
-    if: github.ref == 'refs/heads/main' && (github.repository == 'tesserix/roamie' || github.repository == 'tesserix/kora')
+    if: github.ref == 'refs/heads/main' && github.repository == 'tesserix/kora'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     environment: production
