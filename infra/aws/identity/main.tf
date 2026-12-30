@@ -1,8 +1,10 @@
 locals {
   origin      = var.api_origin
   development = var.environment == "development"
-  domain      = "roamie-${var.environment}-${var.account_id}"
-  ssm         = "/roamie/${var.environment}/auth"
+  # Production keeps its pre-rename name until its migration.
+  product = var.environment == "production" ? "roamie" : "kora"
+  domain  = "${local.product}-${var.environment}-${var.account_id}"
+  ssm     = "/${local.product}/${var.environment}/auth"
   # Swagger sign-in exists only in development; production documentation has no browser client.
   callbacks = merge(
     local.development ? { browser = "${local.origin}/docs/oauth2-redirect.html" } : {},
@@ -16,7 +18,7 @@ locals {
 }
 
 resource "aws_cognito_user_pool" "users" {
-  name                     = "roamie-${var.environment}-users"
+  name                     = "${local.product}-${var.environment}-users"
   user_pool_tier           = "LITE"
   username_attributes      = ["email"]
   auto_verified_attributes = ["email"]
@@ -110,7 +112,7 @@ resource "aws_cognito_identity_provider" "apple" {
 
 resource "aws_cognito_user_pool_client" "clients" {
   for_each                             = local.callbacks
-  name                                 = "roamie-${var.environment}-${each.key}"
+  name                                 = "${local.product}-${var.environment}-${each.key}"
   user_pool_id                         = aws_cognito_user_pool.users.id
   generate_secret                      = false
   allowed_oauth_flows_user_pool_client = true

@@ -6,7 +6,7 @@ mock_provider "aws" {
 run "dedicated_minimum_cost_dev_identity" {
   command = plan
   assert {
-    condition     = aws_cognito_user_pool.users.name == "roamie-development-users" && aws_cognito_user_pool.users.user_pool_tier == "LITE"
+    condition     = aws_cognito_user_pool.users.name == "kora-development-users" && aws_cognito_user_pool.users.user_pool_tier == "LITE"
     error_message = "Kora must own a separate minimum-tier dev user pool."
   }
   assert {
@@ -18,7 +18,7 @@ run "dedicated_minimum_cost_dev_identity" {
     error_message = "Public browser/mobile clients must use code grants without a client secret."
   }
   assert {
-    condition     = toset(aws_cognito_user_pool_client.clients["browser"].callback_urls) == toset(["https://dev-roamie-api.tesserix.app/docs/oauth2-redirect.html", "https://dev-roamie-api.tesserix.app/docs/login/callback"])
+    condition     = toset(aws_cognito_user_pool_client.clients["browser"].callback_urls) == toset(["https://dev-kora-api.tesserix.app/docs/oauth2-redirect.html", "https://dev-kora-api.tesserix.app/docs/login/callback"])
     error_message = "Browser authorization must return only to the exact dev Swagger and protected-login callbacks."
   }
   assert {
@@ -41,9 +41,9 @@ run "development_names_are_unchanged" {
   command = plan
   assert {
     condition = (
-      aws_cognito_user_pool_domain.login.domain == "roamie-development-737498657979"
-      && aws_cognito_user_pool_client.clients["ios"].name == "roamie-development-ios"
-      && aws_ssm_parameter.contract["issuer"].name == "/roamie/development/auth/cognito/issuer"
+      aws_cognito_user_pool_domain.login.domain == "kora-development-737498657979"
+      && aws_cognito_user_pool_client.clients["ios"].name == "kora-development-ios"
+      && aws_ssm_parameter.contract["issuer"].name == "/kora/development/auth/cognito/issuer"
       && aws_cognito_user_pool_client.clients["ios"].refresh_token_validity == 7
       && length(aws_cognito_identity_provider.apple) == 0
       && toset(aws_cognito_user_pool_client.clients["ios"].supported_identity_providers) == toset(["COGNITO", "Google"])

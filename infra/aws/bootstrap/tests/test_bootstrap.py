@@ -32,7 +32,7 @@ def config() -> dict[str, str]:
         "ROAMIE_STAGE": "development",
         "AWS_REGION": "ap-south-1",
         "SSM_PARAMETERS": json.dumps(
-            {"PGPASSWORD": "/roamie/development/db/runtime-password"}
+            {"PGPASSWORD": "/kora/development/db/runtime-password"}
         ),
     }
 
@@ -42,7 +42,7 @@ def test_only_named_secrets_enter_child_environment() -> None:
     original = config()
     resolved = resolve_environment(original, boundary)
     assert resolved["PGPASSWORD"] == "synthetic-not-a-real-secret"
-    assert boundary.reads == ["/roamie/development/db/runtime-password"]
+    assert boundary.reads == ["/kora/development/db/runtime-password"]
     assert "PGPASSWORD" not in original
     assert "SSM_PARAMETERS" not in resolved
 
@@ -53,8 +53,8 @@ def test_swagger_session_credentials_are_loaded_only_from_product_secure_paramet
     boundary = Boundary()
     env = config()
     mapping = {
-        "SWAGGER_ALLOWED_EMAILS": "/roamie/development/auth/swagger/allowed-emails",
-        "SWAGGER_SESSION_KEY": "/roamie/development/auth/swagger/session-key",
+        "SWAGGER_ALLOWED_EMAILS": "/kora/development/auth/swagger/allowed-emails",
+        "SWAGGER_SESSION_KEY": "/kora/development/auth/swagger/session-key",
     }
     env["SSM_PARAMETERS"] = json.dumps(mapping)
     resolved = resolve_environment(env, boundary)
@@ -87,10 +87,11 @@ def test_wrong_stage_or_region_is_rejected(key: str, value: str) -> None:
     "mapping",
     [
         {"PGPASSWORD": "/roamie/production/db/runtime-password"},
-        {"PGPASSWORD": "/roamie/development/../production/key"},
+        {"PGPASSWORD": "/roamie/development/db/runtime-password"},
+        {"PGPASSWORD": "/kora/development/../production/key"},
         {"PGPASSWORD": "/another/development/key"},
-        {"PATH": "/roamie/development/key"},
-        {"AWS_ACCESS_KEY_ID": "/roamie/development/key"},
+        {"PATH": "/kora/development/key"},
+        {"AWS_ACCESS_KEY_ID": "/kora/development/key"},
         {"PGPASSWORD": 7},
         ["PGPASSWORD"],
     ],
@@ -210,7 +211,7 @@ def test_development_api_reads_its_own_platform_credential() -> None:
     boundary = Platform()
     env = {
         **config(),
-        "PGUSER": "roamie_app",
+        "PGUSER": "kora_app",
         "AI_ENABLED": "true",
         "SSM_PARAMETERS": "{}",
     }

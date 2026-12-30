@@ -19,7 +19,7 @@ on:
       domain:
         description: Kora development API hostname
         type: string
-        default: dev-roamie-api.tesserix.app
+        default: dev-kora-api.tesserix.app
       zone_id:
         description: Development Route 53 hosted zone ID
         type: string
@@ -29,7 +29,7 @@ on:
         options: [development-shared-postgres]
         default: development-shared-postgres
       database_action:
-        description: Separately approved operation on roamie_development only
+        description: Separately approved operation on kora_development only
         type: choice
         options: [none, initialize, migrate]
         default: none
@@ -108,20 +108,20 @@ jobs:
           registry=737498657979.dkr.ecr.ap-south-1.amazonaws.com
           aws ecr get-login-password | docker login "$registry" -u AWS --password-stdin
           tag="${GITHUB_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          image="$registry/roamie-development-api:$tag"
+          image="$registry/kora-development-api:$tag"
           docker build --platform linux/amd64 -f docker/aws.Dockerfile --target runtime \
             --build-arg ROAMIE_API_IMAGE=roamie-api:aws-base -t "$image" .
           docker push "$image"
-          digest=$(aws ecr describe-images --repository-name roamie-development-api \
+          digest=$(aws ecr describe-images --repository-name kora-development-api \
             --image-ids "imageTag=$tag" --query 'imageDetails[0].imageDigest' --output text)
-          echo "ROAMIE_API_IMAGE=$registry/roamie-development-api@$digest" >> "$GITHUB_ENV"
+          echo "ROAMIE_API_IMAGE=$registry/kora-development-api@$digest" >> "$GITHUB_ENV"
       - name: Check recipient configuration matches runtime SecureString
         if: inputs.phase == 'application'
         run: |
           infra/aws/bootstrap/.venv/bin/python - <<'PYCODE'
           import os, json, boto3
           actual = boto3.client('ssm', region_name='ap-south-1').get_parameter(
-            Name='/roamie/development/mail/recipient-allowlist', WithDecryption=True)['Parameter']
+            Name='/kora/development/mail/recipient-allowlist', WithDecryption=True)['Parameter']
           if actual['Type'] != 'SecureString' or json.loads(actual['Value']) != json.loads(os.environ['DEV_RECIPIENTS']):
             raise SystemExit('Recipient configuration differs; reconcile the approved development allowlist')
           PYCODE
@@ -168,7 +168,7 @@ jobs:
         if: inputs.apply && inputs.phase == 'application'
         run: |
           set -euo pipefail
-          base=https://dev-roamie-api.tesserix.app
+          base=https://dev-kora-api.tesserix.app
           bash scripts/ci/check-aws-development.sh
           curl --fail --silent --show-error --max-time 30 "$base/v1/auth/config" > /tmp/roamie-auth-config.json
           python3 - <<'PYCODE'
@@ -177,5 +177,5 @@ jobs:
           assert config['provider'] == 'cognito'
           assert config['issuer'] == 'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_1IHGnbfVY'
           assert config['providers']['google'] == 'Google'
-          assert config['tokenEndpoint'] == 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/token'
+          assert config['tokenEndpoint'] == 'https://kora-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/token'
           PYCODE

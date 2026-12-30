@@ -8,7 +8,7 @@ import sys
 
 import boto3
 
-PREFIX = "/roamie/development/auth/swagger/"
+PREFIX = "/kora/development/auth/swagger/"
 
 
 def configure(session, emails):

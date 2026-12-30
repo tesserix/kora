@@ -76,7 +76,10 @@ async fn object(
     let path = key(&customer.sub, trip)?;
     let env = |k: &str| std::env::var(k).map_err(|_| storage());
     let bucket = env("POSTCARD_BUCKET")?;
-    if bucket != "roamie-production-postcards-838547582458" {
+    if !matches!(
+        bucket.as_str(),
+        "roamie-production-postcards-838547582458" | "kora-development-postcards-737498657979"
+    ) {
         return Err(storage());
     }
     let url = format!("https://{bucket}.s3.ap-south-1.amazonaws.com/{path}");

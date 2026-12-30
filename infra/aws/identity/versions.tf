@@ -10,7 +10,7 @@ terraform {
 provider "aws" {
   region              = var.region
   allowed_account_ids = [var.account_id]
-  default_tags { tags = { product = "roamie", environment = var.environment, managed-by = "terraform", component = "identity" } }
+  default_tags { tags = { product = var.environment == "production" ? "roamie" : "kora", environment = var.environment, managed-by = "terraform", component = "identity" } }
 }
 
 data "aws_caller_identity" "current" {
@@ -54,7 +54,7 @@ variable "region" {
 
 variable "api_origin" {
   type        = string
-  default     = "https://dev-roamie-api.tesserix.app"
+  default     = "https://dev-kora-api.tesserix.app"
   description = "HTTPS origin of the Kora API; development Swagger callbacks live under it."
   validation {
     condition     = can(regex("^https://[a-z0-9.-]+$", var.api_origin))
