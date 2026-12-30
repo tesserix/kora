@@ -21,12 +21,12 @@ the new shared instance. Its runtime role connects using verified TLS, sees
 20 public tables, and cannot connect to the Mark8ly or OpenFGA databases.
 The public API is deployed at `https://dev-roamie-api.tesserix.app`.
 TLS, health, database readiness and authentication configuration returned 200;
-an unauthenticated `/v1/auth/me` returned 401. The Lambda now uses 256 MiB,
-down from 1,024 MiB, with a measured 100 MiB peak for these checks and reserved
-concurrency two. These checks do not establish authenticated journey or render
-performance acceptance. Media's target is healthy, and the same public TLS,
-health, database readiness and unauthenticated-rejection checks also passed for
-`https://media.dev-roamie-api.tesserix.app`.
+an unauthenticated `/v1/auth/me` returned 401. The Lambda uses 512 MiB, like
+production, with reserved concurrency two. These checks do not establish
+authenticated journey or render performance acceptance. Development no longer
+runs a separate media service: as in production, memories, talk, signs,
+receipts and statements are served by the API Lambda, which is the only
+development workload with the Platform AI gateway.
 
 The earlier approved in-place rename completed before this plan changed. The
 retained source is now `development-dbinstance`, still physical resource

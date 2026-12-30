@@ -8,10 +8,6 @@
   "services": [
     {
       "cluster": "roamie-development-ClusterCluster-cdnsmxwn",
-      "service": "Media"
-    },
-    {
-      "cluster": "roamie-development-ClusterCluster-cdnsmxwn",
       "service": "ReminderWorker"
     }
   ]
