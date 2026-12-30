@@ -20,7 +20,7 @@ import { InterestList, combineInterests } from '@/components/interest-list';
 import { FOOD_PREFERENCES, TRIP_STYLES, type Destination } from '@/lib/trip-contract';
 import { SearchPicker } from '@/components/search-picker';
 import { CURRENCIES } from '@/data/currencies';
-import { applyReviewedPlan } from '@/lib/trip-manager';
+import { applyReviewedPlan, SPECIALISTS, type Specialist } from '@/lib/trip-manager';
 import { TripReadiness } from '@/components/trip-readiness';
 import { TripManager, PlanCard } from '@/components/trip-manager';
 import { DestinationCover, TripPostcard } from '@/components/trip-postcard';
@@ -146,8 +146,8 @@ function MemoryPlayer({ uri, disabled, discard }: { uri: string; disabled: boole
   const player = useVideoPlayer(uri);
   return <><VideoView player={player} style={{ width: '100%', aspectRatio: 9 / 16, borderRadius: 16 }} nativeControls contentFit="contain" /><Button label="Discard video" kind="secondary" disabled={disabled} onPress={() => Alert.alert('Discard this preview?', 'Your photos and any video already saved or shared will stay.', [{ text: 'Keep video', style: 'cancel' }, { text: 'Discard', style: 'destructive', onPress: async () => { try { player.pause(); await player.replaceAsync(null); discard(); } catch { Alert.alert('Could not discard', 'Close the preview and try again.'); } } }])} /></>;
 }
-function TripDetails({ trip, back, edit }: { trip: Trip; back: () => void; edit: () => void }) {
-  const [showManager,setShowManager] = useState(false);
+function TripDetails({ trip, back, edit, question }: { trip: Trip; back: () => void; edit: () => void; question?: { prompt: string; specialist: Specialist } }) {
+  const [showManager,setShowManager] = useState(!!question);
   const {profile} = useStore();
   const store = useTrips(), c = useColors(), insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
@@ -166,6 +166,7 @@ function TripDetails({ trip, back, edit }: { trip: Trip; back: () => void; edit:
   }, [tab, trip.photos.length, capabilityAttempt]);
   const scroll = useRef<ScrollView>(null);
   const plannerY = useRef(0);
+  const scrolledToQuestion = useRef(false);
   const hasStops = trip.days.some(d=>d.stops.length>0);
   const preview = useRef<View>(null), controller = useRef<AbortController | null>(null), alive = useRef(true), pendingPhotos = useRef<MemoryPhoto[]>([]);
   useEffect(() => { alive.current = true; return () => { alive.current = false; controller.current?.abort(); deletePhotos(store.accountId, trip.id, pendingPhotos.current); }; }, [store.accountId, trip.id]);
@@ -236,12 +237,12 @@ function TripDetails({ trip, back, edit }: { trip: Trip; back: () => void; edit:
       {busy && !(videoStage && tab === 'memories') ? <Card style={{ padding: 20, borderRadius: 24, gap: 14 }}><Text accessibilityRole="alert" style={[font.headline, { color: c.text }]}>{busy}</Text><Text style={[font.caption, { color: c.muted }]}>Keep Kora open while this finishes.</Text><Button label="Cancel task" kind="secondary" onPress={() => controller.current?.abort()} /></Card> : null}
       {error ? <Card><Text accessibilityRole="alert" style={[font.body, { color: c.danger }]}>{error}</Text></Card> : null}
       {tab === 'calendar' ? <>
-        <View onLayout={e=>{plannerY.current=e.nativeEvent.layout.y;}} style={{gap:14}}>
+        <View onLayout={e=>{plannerY.current=e.nativeEvent.layout.y; if(question&&!scrolledToQuestion.current){scrolledToQuestion.current=true;scroll.current?.scrollTo?.({y:plannerY.current,animated:true});}}} style={{gap:14}}>
           <DestinationCover key={currentDestination} name={trip.stays?.find(stay=>stay.destination.label===currentDestination || stay.destination.name===currentDestination)?.destination.name ?? trip.destinationDetails?.name ?? currentDestination} photo={trip.photos[0]?.uri}/>
           <Text accessibilityRole="header" style={[font.title,{color:c.text}]}>Your itinerary</Text>
           <Text style={[font.body,{color:c.muted}]}>Compare three daily plans with sights, lunch, dinner and maps. Choose one to fill your calendar.</Text>
           <Button label={showManager?'Close trip manager':'Plan my days'} disabled={!!busy} onPress={()=>setShowManager(value=>!value)} />
-      {showManager?<TripManager trip={trip} language={profile?.language??'en'} choose={async managerPlan=>{await store.save(applyReviewedPlan(trip,managerPlan));setShowManager(false);}}/>:null}
+      {showManager?<TripManager trip={trip} question={question} language={profile?.language??'en'} choose={async managerPlan=>{await store.save(applyReviewedPlan(trip,managerPlan));setShowManager(false);}}/>:null}
         </View>
         {trip.managerPlan?<><Text style={[font.caption,{color:c.muted}]}>Original reviewed plan · Manual edits below are not re-reviewed. Refresh before booking.</Text><PlanCard option={trip.managerPlan.option} advice={trip.managerPlan.advice} currency={trip.managerPlan.currency}/></>:null}
         <View style={{ gap: 16 }}>
@@ -358,7 +359,8 @@ export default function Trips() {
   const store = useTrips(), c = useColors();
   const [selected, setSelected] = useState<string | null>(null), [creating, setCreating] = useState(false), [editing, setEditing] = useState(false);
   const reminderRouter = useRouter();
-  const {reminderTrip, trip: openTrip, new: startNew} = useLocalSearchParams<{reminderTrip?:string; trip?:string; new?:string}>();
+  const {reminderTrip, trip: openTrip, new: startNew, ask, specialist} = useLocalSearchParams<{reminderTrip?:string; trip?:string; new?:string; ask?:string; specialist?:string}>();
+  const question = ask && specialist && specialist in SPECIALISTS ? { prompt: ask, specialist: specialist as Specialist } : undefined;
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
     const refresh = () => setNow(new Date());
@@ -374,7 +376,7 @@ export default function Trips() {
   if (!store.ready) return <Screen title="Your trips"><View style={{ padding: space.md, gap: space.md }}><Text style={{ color: c.muted }}>{store.error ?? 'Opening your trips…'}</Text>{store.error && <Button label="Try again" onPress={store.reload} />}</View></Screen>;
   if (creating) return <TripForm cancel={() => setCreating(false)} done={id => { setSelected(id); setCreating(false); }} />;
   if (trip && editing) return <TripForm key={trip.id} original={trip} cancel={() => setEditing(false)} done={() => setEditing(false)} />;
-  if (trip) return <TripDetails key={trip.id} trip={trip} edit={() => setEditing(true)} back={() => { setSelected(null); if (reminderTrip || openTrip) reminderRouter.setParams({reminderTrip: undefined, trip: undefined}); }} />;
+  if (trip) return <TripDetails key={`${trip.id}|${ask ?? ''}`} trip={trip} question={question} edit={() => setEditing(true)} back={() => { setSelected(null); if (reminderTrip || openTrip) reminderRouter.setParams({reminderTrip: undefined, trip: undefined, ask: undefined, specialist: undefined}); }} />;
   if (!store.trips.length) return <Screen title="Your trips" subtitle="Good days. Great memories.">
     <ScrollView contentContainerStyle={{ flexGrow: 1, paddingHorizontal: space.md, paddingTop: 28, paddingBottom: TAB_CLEARANCE + 24, gap: 28 }}>
       <View style={{ backgroundColor: c.accentSoft, borderRadius: radius.lg, padding: space.lg, gap: space.lg }}>

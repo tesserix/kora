@@ -8,13 +8,13 @@ import { askTripManager, buildManagerRequest, initialPreferences, currentPrefere
 import {cancelPlanning, loadPlanningJob, resumePlanning, startPlanning} from '@/lib/planning-jobs';
 import type { Trip } from '@/lib/trips';
 
-export function TripManager({trip, language, choose}: {trip:Trip;language:string;choose:(plan:ChosenPlan)=>Promise<void>}) {
+export function TripManager({trip, language, choose, question}: {trip:Trip;language:string;choose:(plan:ChosenPlan)=>Promise<void>;question?:{prompt:string;specialist:Specialist}}) {
   const c = useColors();
   const [profile,setProfile] = useState<SavedTravelProfile|null>(null);
   const [budget,setBudget]=useState("");
   const [preferences,setPreferences] = useState<TravelPreferences>(()=>initialPreferences(trip,language));
-  const [prompt,setPrompt] = useState(`Plan ${trip.destination} for ${trip.travellers} ${trip.travellers === 1 ? 'traveller' : 'travellers'}. ${trip.interests}`);
-  const [specialist,setSpecialist] = useState<Specialist>('trip-planner');
+  const [prompt,setPrompt] = useState(question?.prompt ?? `Plan ${trip.destination} for ${trip.travellers} ${trip.travellers === 1 ? 'traveller' : 'travellers'}. ${trip.interests}`);
+  const [specialist,setSpecialist] = useState<Specialist>(question?.specialist ?? 'trip-planner');
   const [exchangeAmount,setExchangeAmount] = useState('');
   const [exchangeCurrency,setExchangeCurrency] = useState('');
   const [advice,setAdvice] = useState<Advice|null>(null);
@@ -43,6 +43,9 @@ export function TripManager({trip, language, choose}: {trip:Trip;language:string
     return ()=>task.abort();
   },[trip,language,attempt]);
   useEffect(()=>()=>controller.current?.abort(),[]);
+  // Ask Kora hands over a question; ask it once preferences are loaded. Exchange still needs an amount typed in.
+  const asked=useRef(false);
+  useEffect(()=>{ if(question && question.specialist!=='currency-exchange' && ready && !busy && !asked.current){ asked.current=true; void ask(); } },[question,ready,busy]); // eslint-disable-line react-hooks/exhaustive-deps
   const change=(key:'allergies'|'diets'|'accessibility_requirements'|'preferences',value:string)=>{
     setAdvice(null); setPreferences(p=>({...p,[key]:value ? value.split(',').map(v=>v.trim()) : []}));
   };
