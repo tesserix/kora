@@ -24,7 +24,7 @@ by `aws-foundation/shared/development/parallel`, in its separate foundation stat
 The `database` phase adds only the isolated initializer/migration tasks using the shared RDS and verified ECR image; it does not start HTTP services. Run initialization and migration only with their named approval, then select `application`. The application phase requires:
 
 - `ROAMIE_DEPLOY_PHASE=application`
-- `ROAMIE_DEV_DOMAIN=dev-roamie-api.tesserix.app`
+- `ROAMIE_DEV_DOMAIN=dev-kora-api.tesserix.app`
 - `ROAMIE_DEV_ZONE_ID`: its delegated Route 53 zone, owned by aws-foundation
 - `ROAMIE_SHARED_RDS_ID=development-shared-postgres`
 - `ROAMIE_API_IMAGE`: digest URI in development ECR `roamie-development-api`

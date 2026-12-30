@@ -7,7 +7,7 @@ const source = readFileSync(new URL('../../../services/api/docs/init.js', import
 async function run(ok, provider) {
   const result = { events: [], status: { textContent: '' } };
   await runInNewContext(source, {
-    window: { location: { origin: 'https://dev-roamie-api.tesserix.app' } },
+    window: { location: { origin: 'https://dev-kora-api.tesserix.app' } },
     document: { getElementById: () => result.status },
     fetch: async () => {
       result.events.push('configuration');
