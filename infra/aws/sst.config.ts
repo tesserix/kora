@@ -1,6 +1,6 @@
 /// <reference path="./.sst/platform/config.d.ts" />
 
-const PLATFORM_GATEWAY_READER = "arn:aws:iam::916521377677:role/roamie-development-gateway-reader";
+const PLATFORM_GATEWAY_READER = "arn:aws:iam::916521377677:role/kora-development-gateway-reader";
 export default $config({
   async app(input) {
     const { deployment } = await import("./config.mjs");
@@ -178,7 +178,7 @@ export default $config({
     const { AWS_REGION: _region, ...lambdaEnvironment } = environment;
     const role = new aws.iam.Role("ApiRole", {
       // Fixed name: the Platform gateway reader trusts exactly this role.
-      name: "roamie-development-api",
+      name: "kora-development-api",
       assumeRolePolicy: aws.iam.assumeRolePolicyForPrincipal({ Service: "lambda.amazonaws.com" }),
     });
     const vpcPolicy = new aws.iam.RolePolicyAttachment("ApiVpcAccess", {

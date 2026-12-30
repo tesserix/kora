@@ -18,6 +18,8 @@ class Boundary(Protocol):
 
 PRODUCTION_HOST = "prod-postgres.cp20a0gocbpb.ap-south-1.rds.amazonaws.com"
 ACCOUNTS = {"production": "838547582458", "development": "737498657979"}
+# Platform gateway identities: production keeps its pre-rename name until its migration.
+GATEWAY_PRODUCTS = {"production": "roamie", "development": "kora"}
 SECRET_ENV = frozenset(
     {
         "PGPASSWORD",
@@ -120,8 +122,9 @@ class AwsBoundary:
     def gateway_secret(self, stage: str) -> str:
         import boto3
 
+        product = GATEWAY_PRODUCTS[stage]
         session = self.sts.assume_role(
-            RoleArn=f"arn:aws:iam::916521377677:role/roamie-{stage}-gateway-reader",
+            RoleArn=f"arn:aws:iam::916521377677:role/{product}-{stage}-gateway-reader",
             RoleSessionName="roamie-api",
             DurationSeconds=900,
         )["Credentials"]
@@ -135,7 +138,7 @@ class AwsBoundary:
         )
         return str(
             reader.get_secret_value(
-                SecretId=f"platform/agents/{stage}/roamie-api-{stage}"
+                SecretId=f"platform/agents/{stage}/{product}-api-{stage}"
             )["SecretString"]
         )
 
