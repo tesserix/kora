@@ -22,7 +22,7 @@ beforeEach(async () => {
   await session.clear();
   await session.accept({ accessToken: 'test-token', refreshToken: 'test-refresh', expiresIn: 3600 },
     { sub: 'alice', email: 'alice@example.com', name: 'Alice' },
-    { provider: 'cognito', issuer: 'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_1IHGnbfVY', authorizationEndpoint: 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/authorize', tokenEndpoint: 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/token', clientIds: { ios: 'ios', android: 'android' }, providers:{google:'Google' } }, 'ios');
+    { provider: 'cognito', issuer: 'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_VLy4QDVv9', authorizationEndpoint: 'https://kora-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/authorize', tokenEndpoint: 'https://kora-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/token', clientIds: { ios: 'ios', android: 'android' }, providers:{google:'Google' } }, 'ios');
   respond(saved);
 });
 

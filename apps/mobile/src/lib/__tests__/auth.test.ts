@@ -6,7 +6,7 @@ import { fetchCustomer, loadAuthConfig, providersFor, session, type AuthConfig }
 jest.mock('expo-secure-store', () => ({ getItemAsync: jest.fn(), setItemAsync: jest.fn(), deleteItemAsync: jest.fn() }));
 jest.mock('expo-auth-session', () => ({ refreshAsync: jest.fn(), revokeAsync: jest.fn(), TokenTypeHint: { RefreshToken: 'refresh_token' } }));
 
-const config: AuthConfig = { provider: 'cognito', issuer: 'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_1IHGnbfVY', authorizationEndpoint: 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/authorize', tokenEndpoint: 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/token', clientIds: { ios: 'ios-client', android: 'android-client' }, providers:{google:'Google', apple:'SignInWithApple' } };
+const config: AuthConfig = { provider: 'cognito', issuer: 'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_VLy4QDVv9', authorizationEndpoint: 'https://kora-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/authorize', tokenEndpoint: 'https://kora-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/token', clientIds: { ios: 'ios-client', android: 'android-client' }, providers:{google:'Google', apple:'SignInWithApple' } };
 const user = { sub: 'a', email: 'a@example.com', name: 'A' };
 beforeEach(async () => { jest.clearAllMocks(); await session.clear(); });
 
@@ -89,9 +89,9 @@ test('a forbidden account response does not claim that the email is unverified',
 });
 
 test('accepts the dedicated Cognito configuration and refreshes through its hosted token endpoint', async () => {
-  const hosted = 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com';
+  const hosted = 'https://kora-development-737498657979.auth.ap-south-1.amazoncognito.com';
   const cognito = { ...config, provider: 'cognito' as const,
-    issuer: 'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_1IHGnbfVY', providers: {google:'Google'},
+    issuer: 'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_VLy4QDVv9', providers: {google:'Google'},
     authorizationEndpoint: `${hosted}/oauth2/authorize`, tokenEndpoint: `${hosted}/oauth2/token`,
   };
   global.fetch = jest.fn<typeof fetch>().mockResolvedValue({ok:true,json:async()=>cognito} as Response);
@@ -105,9 +105,9 @@ test('accepts the dedicated Cognito configuration and refreshes through its host
 });
 
 test('accepts Sign in with Apple from the trusted Cognito pool only under its Cognito name', async () => {
-  const hosted = 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com';
+  const hosted = 'https://kora-development-737498657979.auth.ap-south-1.amazoncognito.com';
   const cognito = { ...config, provider: 'cognito' as const,
-    issuer: 'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_1IHGnbfVY', providers: {google:'Google', apple:'SignInWithApple'},
+    issuer: 'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_VLy4QDVv9', providers: {google:'Google', apple:'SignInWithApple'},
     authorizationEndpoint: `${hosted}/oauth2/authorize`, tokenEndpoint: `${hosted}/oauth2/token`,
   };
   global.fetch = jest.fn<typeof fetch>().mockResolvedValue({ok:true,json:async()=>cognito} as Response);

@@ -47,8 +47,8 @@ pg_args=(-e PGHOST=database -e PGDATABASE=roamie_smoke_test -e PGPASSWORD=isolat
 if [[ "${SMOKE_NON_AI:-false}" == true ]]; then
   pg_args+=(-e ROAMIE_STAGE=development -e AI_ENABLED=false -e RUN_WORKERS=false)
 fi
-auth_args=(-e ROAMIE_STAGE=development -e AUTH_PROVIDER=cognito -e COGNITO_USER_POOL_ID=ap-south-1_1IHGnbfVY
-  -e COGNITO_HOSTED_ORIGIN=https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com
+auth_args=(-e ROAMIE_STAGE=development -e AUTH_PROVIDER=cognito -e COGNITO_USER_POOL_ID=ap-south-1_VLy4QDVv9
+  -e COGNITO_HOSTED_ORIGIN=https://kora-development-737498657979.auth.ap-south-1.amazoncognito.com
   -e COGNITO_IOS_CLIENT_ID=smokeios1 -e COGNITO_ANDROID_CLIENT_ID=smokeandroid1
   -e COGNITO_DOCS_CLIENT_ID=smokebrowser1 -e COGNITO_GOOGLE_ENABLED=true
   -e 'SWAGGER_ALLOWED_EMAILS=["owner@example.com","colleague@example.com"]'

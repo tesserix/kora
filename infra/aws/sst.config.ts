@@ -85,7 +85,7 @@ export default $config({
     ].map(async path => [path, (await aws.ssm.getParameter({
       name: `/kora/development/auth/cognito/${path}`, withDecryption: false,
     })).value])));
-    if (identity["user-pool-id"] !== "ap-south-1_1IHGnbfVY" || identity["google-enabled"] !== "true") {
+    if (identity["user-pool-id"] !== "ap-south-1_VLy4QDVv9" || identity["google-enabled"] !== "true") {
       throw new Error("The dedicated Kora Cognito Google provider must be ready before runtime cutover");
     }
     const baseEnvironment = {

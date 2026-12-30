@@ -13,7 +13,7 @@ jest.mock('react-native-safe-area-context', () => ({useSafeAreaInsets:()=>({top:
 jest.mock('../store', () => ({useStore:()=>({clearAll:jest.fn()})}));
 jest.mock('expo-notifications', () => ({cancelAllScheduledNotificationsAsync:jest.fn(async()=>{})}));
 
-const config: AuthConfig = {provider: 'cognito', issuer: 'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_1IHGnbfVY', authorizationEndpoint: 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/authorize', tokenEndpoint: 'https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/token',clientIds:{ios:'ios',android:'android'},providers:{google:'Google',apple:'SignInWithApple'}};
+const config: AuthConfig = {provider: 'cognito', issuer: 'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_VLy4QDVv9', authorizationEndpoint: 'https://kora-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/authorize', tokenEndpoint: 'https://kora-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/token',clientIds:{ios:'ios',android:'android'},providers:{google:'Google',apple:'SignInWithApple'}};
 const previousAuth = process.env.EXPO_PUBLIC_AUTH_ENABLED;
 const originalFetch = global.fetch;
 
@@ -43,7 +43,7 @@ test.each<typeof Platform.OS>(['ios', 'android'])('%s signs out from the profile
   expect(SecureStore.deleteItemAsync).toHaveBeenCalledWith('kora.auth.v1');
   expect(SecureStore.deleteItemAsync).toHaveBeenCalledWith('kora.auth.pending.v1');
   expect(Notifications.cancelAllScheduledNotificationsAsync).toHaveBeenCalledTimes(1);
-  expect(global.fetch).toHaveBeenCalledWith('https://roamie-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/revoke', expect.objectContaining({
+  expect(global.fetch).toHaveBeenCalledWith('https://kora-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/revoke', expect.objectContaining({
     method:'POST', body:expect.stringContaining(`client_id=${platform}`),
   }));
   expect(screen.queryByRole('button', {name:'Done'})).toBeNull();

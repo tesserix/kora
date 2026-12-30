@@ -226,7 +226,7 @@ No live payment or booking executor is established.
 
 ## 5. Identity and access
 
-AWS development uses the dedicated Cognito Lite pool `ap-south-1_1IHGnbfVY`.
+AWS development uses the dedicated Cognito Lite pool `ap-south-1_VLy4QDVv9`.
 Its separate browser/iOS/Android public clients use authorization code + PKCE.
 Google federation uses the dedicated `roamie-development-cognito` OAuth client
 in `tesseracthub-480811`; the exact Google callback is documented in
