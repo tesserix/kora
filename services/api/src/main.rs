@@ -1,6 +1,7 @@
 mod account_deletion;
 mod account_erasure;
 mod accounts;
+mod ask;
 mod admin;
 #[cfg(test)]
 mod admin_tests;
@@ -363,6 +364,10 @@ fn router(state: Arc<AppState>) -> Router {
                 .put(postcards::save)
                 .delete(postcards::remove)
                 .layer(RequestBodyLimitLayer::new(1350000)),
+        )
+        .route(
+            "/ask",
+            post(ask::ask).layer(RequestBodyLimitLayer::new(32768)),
         )
         .route(
             "/memories/caption",

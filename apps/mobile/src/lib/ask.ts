@@ -1,4 +1,17 @@
+import { apiRequest } from './trip-api';
 import type { Specialist } from './trip-manager';
+import type { Trip } from './trips';
+
+export type ChatMessage = { role: 'traveller' | 'kora'; text: string };
+
+// The server takes at most 12 messages; older turns drop off.
+export function askKora(messages: ChatMessage[], trip?: Trip, signal?: AbortSignal): Promise<string> {
+  const context = trip ? {
+    destination: trip.destination, start: trip.startDate, end: trip.endDate,
+    stops: trip.days.flatMap(day => day.stops.map(stop => stop.title)).filter(Boolean).slice(0, 40).map(title => title.slice(0, 160)),
+  } : undefined;
+  return apiRequest<{ reply: string }>('/v1/ask', { messages: messages.slice(-12), trip: context }, r => r.json(), 30000, signal).then(r => r.reply);
+}
 
 export type AskRoute = { path: '/sos' | '/talk' | '/wallet' | '/nearby' } | { specialist: Specialist };
 

@@ -152,3 +152,7 @@ test('old AI consent cannot release a photo to India fallback providers', async 
   await consent;
   expect(stored.get(aiConsentKey(account))).toBe('allowed');
 });
+
+test('asking Kora a question needs AI consent',()=>{
+ expect(usesAI('/v1/ask','POST')).toBe(true);
+});

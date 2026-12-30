@@ -244,6 +244,13 @@ fn document(config: Option<&PublicConfig>) -> Value {
         crate::destinations::Search
     );
     route!(
+        "/v1/ask",
+        "post",
+        "Ask",
+        "Answer a travel question in conversation",
+        crate::ask::Ask
+    );
+    route!(
         "/v1/memories/caption",
         "post",
         "Memories",
