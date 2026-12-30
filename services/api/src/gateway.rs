@@ -113,6 +113,11 @@ pub struct Gateway {
     machine: Option<Arc<Machine>>,
 }
 
+// Each cloud stage has its own Platform machine client; local runs never get one.
+fn platform_allowed(stage: Option<&str>, auth: Option<&str>) -> bool {
+    matches!(stage, Some("production" | "development")) && auth == Some("true")
+}
+
 impl Gateway {
     pub fn from_env() -> anyhow::Result<Option<Self>> {
         let origin = std::env::var("AI_GATEWAY_ORIGIN").ok();
@@ -120,9 +125,11 @@ impl Gateway {
             return Self::from_origin(origin.as_deref());
         }
         anyhow::ensure!(
-            std::env::var("ROAMIE_STAGE").as_deref() == Ok("production")
-                && std::env::var("AUTH_ENABLED").as_deref() == Ok("true"),
-            "Platform requires authenticated production"
+            platform_allowed(
+                std::env::var("ROAMIE_STAGE").ok().as_deref(),
+                std::env::var("AUTH_ENABLED").ok().as_deref()
+            ),
+            "Platform requires an authenticated cloud stage"
         );
         let client = std::env::var("ROAMIE_GATEWAY_CLIENT_ID")?;
         let secret = std::env::var("ROAMIE_GATEWAY_CLIENT_SECRET")?;
@@ -303,6 +310,15 @@ mod tests {
 #[cfg(test)]
 mod platform_tests {
     use super::*;
+
+    #[test]
+    fn platform_needs_an_authenticated_cloud_stage() {
+        assert!(platform_allowed(Some("production"), Some("true")));
+        assert!(platform_allowed(Some("development"), Some("true")));
+        assert!(!platform_allowed(Some("development"), Some("false")));
+        assert!(!platform_allowed(Some("local"), Some("true")));
+        assert!(!platform_allowed(None, Some("true")));
+    }
     use axum::{http::HeaderMap, routing::post, Json, Router};
     use serde_json::{json, Value};
     use std::sync::{
