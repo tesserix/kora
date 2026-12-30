@@ -7,7 +7,7 @@ test('Android internal testing builds on GitHub and submits only this signed bun
   const config = JSON.parse(readFileSync(new URL('../../apps/mobile/eas.json', import.meta.url)));
   assert.equal(config.submit.production.android.track, 'internal');
   assert.equal(config.build.production.android.buildType, 'app-bundle');
-  assert.match(workflow, /github.ref == 'refs\/heads\/main' && \(github.repository == 'tesserix\/roamie' \|\| github.repository == 'tesserix\/kora'\)/);
+  assert.match(workflow, /github.ref == 'refs\/heads\/main' && github.repository == 'tesserix\/kora'/);
   assert.match(workflow, /needs: verify/);
   assert.match(workflow, /runs-on: ubuntu-24.04/);
   assert.match(workflow, /build --platform android --profile production --local --non-interactive --output "\$aab"/);

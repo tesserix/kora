@@ -16,7 +16,7 @@ jobs:
 
   submit:
     needs: verify
-    if: github.ref == 'refs/heads/main' && (github.repository == 'tesserix/roamie' || github.repository == 'tesserix/kora')
+    if: github.ref == 'refs/heads/main' && github.repository == 'tesserix/kora'
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     environment: release
