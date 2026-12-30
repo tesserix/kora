@@ -103,7 +103,7 @@ export default function Nearby() {
   }
 
   // Recreate native text measurements when Dynamic Type changes on this mounted tab.
-  return <Screen key={fontScale} title="Nearby" subtitle="Find your next stop, without the guesswork">
+  return <Screen key={fontScale} title="Explore" subtitle="Find your next stop, without the guesswork">
     <FlatList
       data={places}
       keyExtractor={p => p.id}
