@@ -14,7 +14,7 @@ export function DisplaySettings() {
       </Pressable>
     </View>
     <Text maxFontSizeMultiplier={1.35} style={[font.body, { color: c.muted }]}>Choose what feels comfortable. Changes apply immediately and stay saved on this device.</Text>
-    <Text maxFontSizeMultiplier={1.35} accessibilityRole="header" style={[font.headline, { color: c.text }]}>Text size</Text>
+    <Text maxFontSizeMultiplier={1.35} accessibilityRole="header" style={[font.hand, { color: c.accent }]}>Text size</Text>
     <View accessibilityRole="radiogroup" accessibilityLabel="Text size" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }}>
       {TEXT_SIZES.map(option => {
         const checked = option.value === settings.textSize;
@@ -24,7 +24,7 @@ export function DisplaySettings() {
       })}
     </View>
     <Text maxFontSizeMultiplier={1.35} style={[font.caption, { color: c.muted }]}>{size.description}</Text>
-    <Text maxFontSizeMultiplier={1.35} accessibilityRole="header" style={[font.headline, { color: c.text }]}>Appearance</Text>
+    <Text maxFontSizeMultiplier={1.35} accessibilityRole="header" style={[font.hand, { color: c.accent }]}>Appearance</Text>
     <View accessibilityRole="radiogroup" accessibilityLabel="Appearance" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }}>
       {APPEARANCES.map(option => {
         const checked = option.value === settings.appearance;
@@ -38,7 +38,7 @@ export function DisplaySettings() {
       <Switch accessibilityLabel="High contrast" accessibilityHint="Stronger text and clearer borders." value={settings.highContrast} disabled={!settings.ready} trackColor={{ false: c.faint, true: c.accent }} onValueChange={highContrast => settings.update({ highContrast })} />
     </View>
     <View style={{ padding: space.md, gap: space.sm, borderRadius: radius.md, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface }}>
-      <Text accessibilityRole="header" style={[font.headline, { color: c.text }]}>Preview</Text>
+      <Text accessibilityRole="header" style={[font.hand, { color: c.accent }]}>Preview</Text>
       <Text style={[font.body, { color: c.text }]}>Your next adventure, made simple.</Text>
       <Text style={[font.caption, { color: c.muted }]}>Your trips and expenses stay the same.</Text>
     </View>

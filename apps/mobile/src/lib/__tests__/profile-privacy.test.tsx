@@ -39,7 +39,7 @@ test.each<typeof Platform.OS>(['ios', 'android'])('%s signs out from the profile
   await render(<AccessibilityProvider><ProfileSettings /></AccessibilityProvider>);
   expect(screen.queryByRole('button', {name:'Sign out'})).toBeNull();
   await fireEvent.press(screen.getByRole('button', {name:'Profile settings'}));
-  expect(screen.getByRole('header', {name:'Account'})).toBeTruthy();
+  expect(screen.getByRole('header', {name:'Your Kora passport'})).toBeTruthy();
   await fireEvent.press(screen.getByRole('button', {name:'Sign out'}));
   await waitFor(() => expect(session.current()).toBeNull());
   expect(SecureStore.deleteItemAsync).toHaveBeenCalledWith('kora.auth.v1');
@@ -74,7 +74,7 @@ test.each<typeof Platform.OS>(['ios', 'android'])('%s hides account privacy acti
   await render(<AccessibilityProvider><ProfileSettings /></AccessibilityProvider>);
   await fireEvent.press(screen.getByRole('button', {name:'Profile settings'}));
   expect(screen.queryByRole('button', {name:'Sign out'})).toBeNull();
-  expect(screen.queryByRole('header', {name:'Account'})).toBeNull();
+  expect(screen.queryByRole('header', {name:'Your Kora passport'})).toBeNull();
   expect(screen.queryByRole('link', {name:'Privacy policy'})).toBeNull();
   expect(screen.queryByRole('button', {name:'Delete my account'})).toBeNull();
 });
