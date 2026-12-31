@@ -7,6 +7,8 @@ import { Button, Chip, IconButton, Screen, TAB_CLEARANCE } from '@/components/ui
 import { font, radius, space, useColors } from '@/constants/theme';
 import { askKora, routeAsk, type AskRoute, type ChatMessage } from '@/lib/ask';
 import { useTrips } from '@/lib/trip-store';
+import { Avatar } from '@/components/avatar';
+import { KoraMark } from '@/components/travel-brand';
 
 const SUGGESTIONS = ['Where should I eat tonight?', 'How do I get around?', 'What can I do on a rainy day?', 'Where can I buy souvenirs?'];
 const SCREENS = { '/talk': 'Open Translate', '/wallet': 'Open Budget', '/nearby': 'Open Explore', '/sos': 'Open SOS' } as const;
@@ -86,12 +88,19 @@ export default function Ask() {
             const action = item.action;
             const label = action && ('path' in action ? SCREENS[action.path] : trip ? 'Find places in your trip manager' : null);
             return (
-              <View style={{ alignSelf: mine ? 'flex-end' : 'flex-start', maxWidth: '85%', gap: space.xs }}>
-                <View accessible accessibilityLabel={`${mine ? 'You' : 'Kora'}: ${item.text}`}
-                  style={{ backgroundColor: mine ? c.accent : c.paper, borderRadius: radius.md, borderBottomRightRadius: mine ? space.xs : radius.md, borderBottomLeftRadius: mine ? radius.md : space.xs, paddingVertical: space.sm, paddingHorizontal: space.md }}>
-                  <Text selectable style={[font.body, { color: mine ? c.onAccent : c.text }]}>{item.text}</Text>
+              <View style={{ alignSelf: mine ? 'flex-end' : 'flex-start', maxWidth: '92%', gap: space.xs }}>
+                <View style={{ flexDirection: mine ? 'row-reverse' : 'row', alignItems: 'flex-end', gap: space.sm }}>
+                  {mine ? <Avatar size={32} /> : <View style={{ width: 32, height: 32, borderRadius: 10, overflow: 'hidden' }}><KoraMark size={32} /></View>}
+                  <View style={{ flexShrink: 1 }}>
+                    {/* Sticker shadow: a solid offset copy of the bubble in citron (you) or lilac (Kora). */}
+                    <View style={{ position: 'absolute', top: 3, left: 3, right: -3, bottom: -3, borderRadius: radius.md, backgroundColor: mine ? c.mark : c.paperLine }} />
+                    <View accessible accessibilityLabel={`${mine ? 'You' : 'Kora'}: ${item.text}`}
+                      style={{ backgroundColor: mine ? c.accent : c.surface, borderWidth: mine ? 0 : 2, borderColor: c.text, borderRadius: radius.md, borderBottomRightRadius: mine ? space.xs : radius.md, borderBottomLeftRadius: mine ? radius.md : space.xs, paddingVertical: space.sm, paddingHorizontal: space.md }}>
+                      <Text selectable style={[font.body, { color: mine ? c.onAccent : c.text }]}>{item.text}</Text>
+                    </View>
+                  </View>
                 </View>
-                {action && label ? <Chip label={label} onPress={() => open(action, turns[index - 1]?.text ?? '')} /> : null}
+                {action && label ? <View style={{ marginLeft: mine ? 0 : 40 }}><Chip label={label} onPress={() => open(action, turns[index - 1]?.text ?? '')} /></View> : null}
               </View>
             );
           }}
@@ -119,7 +128,7 @@ export default function Ask() {
             maxLength={1000}
             multiline
             autoFocus
-            style={[font.body, { flex: 1, color: c.text, maxHeight: 120, borderRadius: radius.md, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface, paddingHorizontal: space.md, paddingVertical: space.sm }]}
+            style={[font.body, { flex: 1, color: c.text, maxHeight: 120, borderRadius: radius.md, borderWidth: 2, borderColor: c.text, backgroundColor: c.surface, paddingHorizontal: space.md, paddingVertical: space.sm }]}
           />
           <IconButton icon="arrow.up" label="Send" tone="soft" onPress={() => submit()} />
         </View>

@@ -79,7 +79,7 @@ export function OfflineLanguages({ label = 'Offline languages', variant = 'butto
     <Text style={[font.body, { color: c.muted }]}>Download your language and the language you need before travelling. Text translation then works on this phone, including in airplane mode.</Text>
     {!status ? <Text accessibilityLiveRegion="polite">Checking installed languages…</Text> : !status.available ? <Text accessibilityRole="alert">Offline translation requires a new iOS or Android app build.</Text> : <>
       <Text style={[font.body, { color: c.text }]}>{status.online ? 'Connected · downloads available' : 'Offline mode · using this phone'}</Text>
-      <Text accessibilityRole="header" style={[font.headline, { color: c.text }]}>{status.downloaded.length} languages downloaded</Text>
+      <Text accessibilityRole="header" style={[font.hand, { color: c.accent }]}>{status.downloaded.length} languages downloaded</Text>
       <Text style={[font.body, { color: c.muted }]}>Keep up to five languages for your trip. Choose at least two for your first download. Download while connected, then switch between downloaded languages in airplane mode.</Text>
       <Text style={[font.caption, { color: c.muted }]}>Text packs are typically around 30 MB each; actual storage varies. Remove unused languages below to free device storage. Odia is not supported by the current offline engine.</Text>
       <Text style={[font.caption, { color: c.muted }]}>{freeStorage === null ? 'Device storage could not be checked. Downloads will retry the check.' : `${(freeStorage / 1024 ** 3).toFixed(1)} GB free on this device. Storage is checked before each download.`}</Text>
@@ -90,7 +90,7 @@ export function OfflineLanguages({ label = 'Offline languages', variant = 'butto
         await downloadOfflineLanguages(selection, cellular);
         if (isCurrent()) setSelection([]);
       }); }} />
-      <Text accessibilityRole="header" style={[font.headline, { color: c.text }]}>Translate offline</Text>
+      <Text accessibilityRole="header" style={[font.hand, { color: c.accent }]}>Translate offline</Text>
       <OfflineAction title={`From: ${status.downloaded.includes(offlineCode(from)) ? languageName(from) : 'Choose downloaded language'}`} onPress={() => setPicker('from')} disabled={locked || !status.downloaded.length} />
       <OfflineAction title={`To: ${status.downloaded.includes(offlineCode(to)) ? languageName(to) : 'Choose downloaded language'}`} onPress={() => setPicker('to')} disabled={locked || !status.downloaded.length} />
       <OfflineAction title="Swap languages" onPress={() => { setFrom(to); setTo(from); setResult(''); }} disabled={locked || !ready} />
@@ -121,7 +121,7 @@ export function OfflineLanguages({ label = 'Offline languages', variant = 'butto
         <OfflineAction title="Read offline translation aloud" disabled={locked || !speech?.voice} onPress={() => { void perform('Speaking on this phone…', async () => { if (!await speakOffline(result, to)) throw new Error('The device voice could not play. Read the translation on screen.'); }); }} />
         <Text style={[font.caption, { color: c.muted }]}>Offline translations may be less accurate. Check names, numbers and important details.</Text>
       </> : null}
-      <Text accessibilityRole="header" style={[font.headline, { color: c.text }]}>Downloaded languages</Text>
+      <Text accessibilityRole="header" style={[font.hand, { color: c.accent }]}>Downloaded languages</Text>
     </>}
     {notice ? <Text accessibilityLiveRegion="polite" style={[font.body, { color: c.text }]}>{notice}</Text> : null}
     {error ? <Text accessibilityRole="alert" style={[font.body, { color: c.danger }]}>{error}</Text> : null}

@@ -8,7 +8,7 @@ import { Alert, FlatList, KeyboardAvoidingView, Modal, Platform, Pressable, Scro
 import { Text, TextInput } from '@/components/typography';
 
 import { Badge, Button, Icon, IconButton, Message, Screen, SectionLabel, TAB_CLEARANCE } from '@/components/ui';
-import { font, fonts, lift, radius, space, useColors } from '@/constants/theme';
+import { font, fonts, radius, space, useColors } from '@/constants/theme';
 import { StatementReview } from '@/components/statement-review';
 import { GroupBudget } from '@/components/group-budget';
 import { ApiError, fxRates, readReceipt, readStatement } from '@/lib/api';
@@ -23,13 +23,14 @@ import { type Expense, useStore } from '@/lib/store';
 import { useTrips } from '@/lib/trip-store';
 import type { Trip } from '@/lib/trips';
 
-const CATEGORIES: { value: string; label: string; icon: SFSymbol }[] = [
-  { value: 'food', label: 'Food', icon: 'fork.knife' },
-  { value: 'stay', label: 'Stay', icon: 'bed.double.fill' },
-  { value: 'transport', label: 'Transport', icon: 'tram.fill' },
-  { value: 'activities', label: 'Activities', icon: 'ticket.fill' },
-  { value: 'shopping', label: 'Shopping', icon: 'bag.fill' },
-  { value: 'other', label: 'Other', icon: 'square.grid.2x2.fill' },
+// Sticker dots use the avatar pastels; they sit behind dark icons so they read in dark mode too.
+const CATEGORIES: { value: string; label: string; icon: SFSymbol; dot: string }[] = [
+  { value: 'food', label: 'Food', icon: 'fork.knife', dot: '#F8C4A8' },
+  { value: 'stay', label: 'Stay', icon: 'bed.double.fill', dot: '#D4BDE0' },
+  { value: 'transport', label: 'Transport', icon: 'tram.fill', dot: '#A9DCC9' },
+  { value: 'activities', label: 'Activities', icon: 'ticket.fill', dot: '#E5F263' },
+  { value: 'shopping', label: 'Shopping', icon: 'bag.fill', dot: '#F4C6D2' },
+  { value: 'other', label: 'Other', icon: 'square.grid.2x2.fill', dot: '#E8DDEE' },
 ];
 const categoryOf = (v: string) => CATEGORIES.find((k) => k.value === v) ?? CATEGORIES[5];
 
@@ -331,7 +332,7 @@ function AddSheet({
           <View style={{ width: 52 }} />
         </View>
         <ScrollView contentContainerStyle={{ padding: space.lg, gap: space.lg }} keyboardShouldPersistTaps="handled">
-          <View style={[styles.amountBox, lift, { backgroundColor: c.surface }]}>
+          <View style={[styles.amountBox, { backgroundColor: c.paper, borderColor: c.paperLine }]}>
             <TextInput
               accessibilityLabel="Currency code"
               value={draft?.currency}
@@ -353,7 +354,7 @@ function AddSheet({
           </View>
 
           <View style={{ gap: space.sm }}>
-            <SectionLabel>Category</SectionLabel>
+            <SectionLabel>What was it for?</SectionLabel>
             <View style={styles.grid}>
               {CATEGORIES.map((k) => {
                 const on = draft?.category === k.value;
@@ -363,9 +364,9 @@ function AddSheet({
                     accessibilityRole="button"
                     accessibilityState={{ selected: on }}
                     onPress={() => set({ category: k.value })}
-                    style={[styles.tile, { backgroundColor: on ? c.accent : c.surface, borderColor: on ? c.accent : c.border }]}>
-                    <Icon name={k.icon} size={22} color={on ? c.onAccent : c.accent} />
-                    <Text style={[font.caption, { color: on ? c.onAccent : c.text, fontWeight: '600' }]}>{k.label}</Text>
+                    style={[styles.tile, { backgroundColor: on ? c.accentSoft : c.surface, borderColor: on ? c.accent : c.border, borderWidth: on ? 2 : 1, transform: [{ rotate: on ? '-2deg' : '0deg' }] }]}>
+                    <View style={[styles.dot, { backgroundColor: k.dot }]}><Icon name={k.icon} size={20} color="#2B1433" /></View>
+                    <Text style={[font.caption, { color: c.text, fontWeight: '600' }]}>{k.label}</Text>
                   </Pressable>
                 );
               })}
@@ -373,14 +374,14 @@ function AddSheet({
           </View>
 
           <View style={{ gap: space.sm }}>
-            <SectionLabel>Note</SectionLabel>
+            <SectionLabel>A little note</SectionLabel>
             <TextInput
               accessibilityLabel="Note"
               value={draft?.note}
               onChangeText={(t) => set({ note: t })}
               placeholder="What was it? (optional)"
               placeholderTextColor={c.faint}
-              style={[styles.note, { color: c.text, backgroundColor: c.surface, borderColor: c.border }]}
+              style={[styles.note, { color: c.text, backgroundColor: c.paper, borderColor: c.paperLine }]}
             />
           </View>
 
@@ -416,10 +417,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.lg,
     paddingVertical: space.md,
   },
-  amountBox: { borderRadius: radius.lg, padding: space.md, flexDirection: 'row', alignItems: 'center', gap: space.md },
+  amountBox: { borderRadius: radius.lg, borderWidth: 2, borderStyle: 'dashed', padding: space.md, flexDirection: 'row', alignItems: 'center', gap: space.md },
   currency: { width: 72, height: 44, borderRadius: radius.sm, textAlign: 'center', fontSize: 17, fontWeight: '700' },
   amount: { flex: 1, fontSize: 40, fontWeight: '700', letterSpacing: -1 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
+  dot: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   tile: {
     flexBasis: '30%',
     flexGrow: 1,

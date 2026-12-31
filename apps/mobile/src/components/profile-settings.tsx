@@ -29,10 +29,23 @@ function AvatarPicker() {
     finally { setSaving(null); }
   };
   return <View style={{ gap: space.sm }}>
-    <Pressable accessibilityRole="button" accessibilityLabel="Change avatar" accessibilityState={{ expanded: open }} onPress={() => setOpen(!open)} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: 48, opacity: pressed ? 0.7 : 1 })}>
-      <Avatar size={56} />
-      <Text style={[font.headline, { color: c.accent }]}>Change avatar</Text>
-    </Pressable>
+    <View style={{ backgroundColor: c.accent, borderRadius: radius.lg, padding: space.md, gap: space.md }}>
+      {/* Dashed inner edge, like a passport page. */}
+      <View pointerEvents="none" style={{ position: 'absolute', top: 8, left: 8, right: 8, bottom: 8, borderRadius: radius.lg - 6, borderWidth: 2, borderStyle: 'dashed', borderColor: 'rgba(255,255,255,0.35)' }} />
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.md }}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Change avatar" accessibilityState={{ expanded: open }} onPress={() => setOpen(!open)} style={({ pressed }) => ({ borderRadius: 40, borderWidth: 4, borderColor: c.mark, opacity: pressed ? 0.7 : 1 })}>
+          <Avatar size={64} />
+        </Pressable>
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text accessibilityRole="header" style={[font.hand, { color: c.mark }]}>Your Kora passport</Text>
+          {!!customer?.name && <Text numberOfLines={1} style={[font.title, { color: c.onAccent }]}>{customer.name}</Text>}
+          <Text numberOfLines={1} style={[font.caption, { color: c.onAccent, opacity: 0.85 }]}>{customer?.email}</Text>
+        </View>
+      </View>
+      <Pressable accessibilityRole="button" accessibilityLabel={open ? 'Close avatars' : 'Choose an avatar'} onPress={() => setOpen(!open)} style={({ pressed }) => ({ alignSelf: 'flex-start', minHeight: 40, justifyContent: 'center', paddingHorizontal: space.md, borderRadius: radius.pill, backgroundColor: 'rgba(255,255,255,0.16)', opacity: pressed ? 0.7 : 1 })}>
+        <Text style={[font.headline, { color: c.onAccent }]}>{open ? 'Close avatars' : 'Choose an avatar'}</Text>
+      </Pressable>
+    </View>
     {open && <View accessibilityRole="radiogroup" accessibilityLabel="Avatars" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }}>
       {AVATARS.map(avatar => {
         const checked = avatar.id === current;
@@ -62,18 +75,11 @@ export function ProfileSettings() {
           </Pressable>
         </View>
         <ScrollView contentContainerStyle={{ padding: space.lg, paddingTop: space.sm, paddingBottom: insets.bottom + space.lg, gap: space.lg }}>
-          {customer && <View style={{ padding: space.md, gap: space.sm, borderRadius: radius.lg, backgroundColor: c.surface, borderWidth: 1, borderColor: c.border }}>
-            <AvatarPicker />
-            <Text accessibilityRole="header" style={[font.headline, { color: c.text }]}>Account</Text>
-            <Text style={[font.body, { color: c.muted }]}>{customer.email}</Text>
-            <Pressable accessibilityRole="button" accessibilityLabel="Sign out" onPress={() => { setOpen(false); void signOut(); }} style={({ pressed }) => ({ minHeight: 48, paddingHorizontal: space.md, borderRadius: 14, borderWidth: 1, borderColor: c.border, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.7 : 1 })}>
-              <Text style={[font.headline, { color: c.danger }]}>Sign out</Text>
-            </Pressable>
-          </View>}
+          {customer && <AvatarPicker />}
           <DisplaySettings />
           <OfflineLanguages />
           <ReminderSettings />
-          <Text accessibilityRole="header" style={[font.headline, { color: c.text }]}>Sound & feedback</Text>
+          <Text accessibilityRole="header" style={[font.hand, { color: c.accent }]}>Sound & feedback</Text>
           <View style={{ borderRadius: radius.lg, backgroundColor: c.surface, borderWidth: 1, borderColor: c.border, overflow: 'hidden' }}>
             {([
               ['quiet', 'Quiet translation', 'Read replies. Play audio when you choose.'],
@@ -86,7 +92,7 @@ export function ProfileSettings() {
               <Text style={[font.body, { color: c.muted }]}>{description}</Text>
             </View>)}
           </View>
-          <Text accessibilityRole="header" style={[font.headline, { color: c.text }]}>Translation voice</Text>
+          <Text accessibilityRole="header" style={[font.hand, { color: c.accent }]}>Translation voice</Text>
           <View accessibilityRole="radiogroup" style={{ borderRadius: radius.lg, backgroundColor: c.surface, borderWidth: 1, borderColor: c.border, overflow: 'hidden' }}>
             {([
               ['match', 'Match speaker', 'A female voice when the speaker sounds higher, a male voice when lower.'],
@@ -104,12 +110,15 @@ export function ProfileSettings() {
             })}
           </View>
           <View style={{ gap: space.sm }}>
-            <Text accessibilityRole="header" style={[font.headline, { color: c.text }]}>Accessibility</Text>
+            <Text accessibilityRole="header" style={[font.hand, { color: c.accent }]}>Accessibility</Text>
             <Text style={[font.body, { color: c.muted }]}>Screen reader and reduced motion follow your phone’s settings. Choose Phone settings above to follow your phone’s text size too.</Text>
             <Text style={[font.body, { color: c.muted }]}>In Translate, you can type, read replies or show a large message. With a screen reader, double-tap to start recording and again to finish.</Text>
           </View>
           <CommunicationCards />
           {customer && <PrivacyLinks key={customer.sub} />}
+          {customer && <Pressable accessibilityRole="button" accessibilityLabel="Sign out" onPress={() => { setOpen(false); void signOut(); }} style={({ pressed }) => ({ minHeight: 48, paddingHorizontal: space.md, borderRadius: radius.pill, borderWidth: 2, borderColor: c.border, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.7 : 1 })}>
+            <Text style={[font.headline, { color: c.danger }]}>Sign out</Text>
+          </Pressable>}
           {settings.error ? <Text accessibilityRole="alert" style={{ color: c.danger }}>{settings.error}</Text> : null}
         </ScrollView>
       </View>
