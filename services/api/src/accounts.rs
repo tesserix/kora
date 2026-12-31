@@ -54,8 +54,86 @@ pub async fn me(
     if !matches {
         return Err(Error::Conflict);
     }
+    let avatar: Option<String> = sqlx::query_scalar("SELECT avatar FROM accounts WHERE subject=$1")
+        .bind(&customer.sub)
+        .fetch_one(&mut *tx)
+        .await?;
     tx.commit().await?;
-    Ok(([(header::CACHE_CONTROL, "no-store")], Json(customer)))
+    Ok((
+        [(header::CACHE_CONTROL, "no-store")],
+        Json(Me { customer, avatar }),
+    ))
+}
+
+#[derive(Serialize)]
+struct Me {
+    #[serde(flatten)]
+    customer: Customer,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    avatar: Option<String>,
+}
+
+/// Ids of the avatar art bundled in the app (apps/mobile/src/constants/avatars.ts).
+pub const AVATARS: [&str; 27] = [
+    "koala",
+    "red-panda",
+    "fox",
+    "penguin",
+    "otter",
+    "bunny",
+    "capybara",
+    "cat",
+    "owl",
+    "panda",
+    "elephant",
+    "hedgehog",
+    "sloth",
+    "lion",
+    "deer",
+    "frog",
+    "polar-bear",
+    "raccoon",
+    "hamster",
+    "turtle",
+    "alpaca",
+    "shiba",
+    "duckling",
+    "monkey",
+    "seal",
+    "tiger",
+    "flamingo",
+];
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct AvatarChoice {
+    avatar: String,
+}
+
+pub async fn set_avatar(
+    State(state): State<Arc<AppState>>,
+    Extension(customer): Extension<Customer>,
+    Json(choice): Json<AvatarChoice>,
+) -> Result<axum::http::StatusCode> {
+    if !AVATARS.contains(&choice.avatar.as_str()) {
+        return Err(Error::Invalid("Choose one of the Kora avatars.".into()));
+    }
+    let mut tx = pool(&state)?.begin().await?;
+    sqlx::query("SELECT set_config('roamie.actor',$1,true)")
+        .bind(&customer.sub)
+        .execute(&mut *tx)
+        .await?;
+    let updated = sqlx::query("UPDATE accounts SET avatar=$1,updated_at=now() WHERE subject=$2")
+        .bind(&choice.avatar)
+        .bind(&customer.sub)
+        .execute(&mut *tx)
+        .await?
+        .rows_affected();
+    if updated == 0 {
+        return Err(Error::Conflict);
+    }
+    tx.commit().await?;
+    Ok(axum::http::StatusCode::NO_CONTENT)
 }
 
 #[derive(Deserialize)]

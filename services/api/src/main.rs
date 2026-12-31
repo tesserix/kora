@@ -64,7 +64,7 @@ use std::time::Duration;
 
 use axum::extract::{Extension, Query, State};
 use axum::http::StatusCode;
-use axum::routing::{get, post};
+use axum::routing::{get, post, put};
 use axum::{Json, Router};
 use serde::Deserialize;
 use tower_http::limit::RequestBodyLimitLayer;
@@ -324,6 +324,10 @@ fn router(state: Arc<AppState>) -> Router {
         .route("/nearby", get(nearby_search))
         .route("/fx", get(fx_latest))
         .route("/auth/me", get(accounts::me))
+        .route(
+            "/auth/avatar",
+            put(accounts::set_avatar).layer(RequestBodyLimitLayer::new(256)),
+        )
         .route("/auth/audit", get(accounts::audit))
         .route(
             "/auth/account",

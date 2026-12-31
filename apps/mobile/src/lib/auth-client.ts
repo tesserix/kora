@@ -4,7 +4,7 @@ import * as SecureStore from 'expo-secure-store';
 
 export type Provider = 'google' | 'apple';
 export type NativePlatform = 'ios' | 'android';
-export type Customer = { sub: string; email: string; name: string; picture?: string };
+export type Customer = { sub: string; email: string; name: string; picture?: string; avatar?: string };
 export type AuthConfig = {
   provider: 'cognito';
   authorizationEndpoint: string;
@@ -154,6 +154,14 @@ export const session = {
     notify();
   },
 
+  async setAvatar(avatar: string) {
+    if (!active) return;
+    const expected = revision, value = { ...active, customer: { ...active.customer, avatar } };
+    await persist(value, expected);
+    if (expected !== revision) return;
+    active = value;
+    notify();
+  },
   async clear() {
     if (developmentAuthDisabled()) { notify(); return; }
     revision += 1;

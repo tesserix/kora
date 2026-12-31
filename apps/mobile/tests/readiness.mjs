@@ -3,7 +3,7 @@ import { basename } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 export const features = {
-  'Login and privacy': ['auth', 'auth-resume', 'sign-in-ui', 'sign-out', 'logout-http', 'production-auth', 'dev-auth', 'profile-privacy', 'privacy-links', 'apple-revocation', 'deletion-gate', 'ai-consent', 'account-store', 'analytics'],
+  'Login and privacy': ['auth', 'auth-resume', 'sign-in-ui', 'sign-out', 'logout-http', 'production-auth', 'dev-auth', 'profile-privacy', 'privacy-links', 'apple-revocation', 'deletion-gate', 'ai-consent', 'account-store', 'analytics', 'avatar'],
   'App and accessibility': ['api', 'api-origin', 'accessibility', 'app-tabs', 'icons', 'typography', 'feedback', 'search-picker'],
   'Talk and recording': ['conversation', 'conversation-pair', 'hands-free', 'live-speech', 'voice', 'record-button', 'speech-completion', 'speech-recorder'],
   'Translation and camera': ['text-translate', 'recent-translations', 'camera-translate', 'photo-review', 'show-them', 'photo', 'photo-crop'],

@@ -1,4 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Avatar } from '@/components/avatar';
 import { Image } from 'expo-image';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -8,7 +9,6 @@ import { Text } from '@/components/typography';
 import { ASK_BAR_HEIGHT, AskBar, DayTabs, Hand, Mark, Paper, RouteMap, Say, Stamp, StampCluster, StampSlot } from '@/components/journal';
 import { Button, Card, Icon } from '@/components/ui';
 import { font, fonts, radius, space, useColors } from '@/constants/theme';
-import { useAuth } from '@/lib/auth';
 import { dayPhotos, dayRange, daysUntil, earnedStamps, homeTrip, localDate, stampDate, todayIndex, tripCities, tripPhase } from '@/lib/journal';
 import { useTrips } from '@/lib/trip-store';
 import type { Trip } from '@/lib/trips';
@@ -24,7 +24,6 @@ export default function Home() {
   const c = useColors();
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { customer } = useAuth();
   const { trips, accountId } = useTrips();
   const [now, setNow] = useState(() => new Date());
   useFocusEffect(useCallback(() => setNow(new Date()), []));
@@ -54,7 +53,6 @@ export default function Home() {
   }, [trip, phase, today, accountId, router]);
 
   const open = (pathname: string, params?: Record<string, string>) => router.push({ pathname: pathname as never, params });
-  const initial = (customer?.name ?? customer?.email ?? 'R').trim()[0]?.toUpperCase() ?? 'R';
   const cities = trip ? tripCities(trip) : [];
   const stamped = trip ? earnedStamps([trip], today).length : 0;
 
@@ -62,8 +60,8 @@ export default function Home() {
     <View style={{ flex: 1, backgroundColor: c.background }}>
       <ScrollView contentContainerStyle={{ paddingTop: insets.top + space.sm, paddingHorizontal: space.md, paddingBottom: ASK_BAR_HEIGHT + insets.bottom + space.lg, gap: space.md }}>
         <View style={styles.header}>
-          <Pressable accessibilityRole="button" accessibilityLabel="Your passport and journeys" onPress={() => open('/passport')} style={[styles.avatar, { backgroundColor: c.text }]}>
-            <Text style={{ color: c.background, fontWeight: '700' }}>{initial}</Text>
+          <Pressable accessibilityRole="button" accessibilityLabel="Your passport and journeys" onPress={() => open('/passport')} style={styles.avatar}>
+            <Avatar />
           </Pressable>
           <View style={{ flex: 1 }}>
             {trip ? <>
