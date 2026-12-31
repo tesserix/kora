@@ -146,6 +146,18 @@ export default $config({
       environment: { ...baseEnvironment, PGUSER: "kora_migration" },
       ssm: { PGPASSWORD: parameterArn("db/migration-password") },
     });
+    // The bucket is retained on removal, so it must live in both phases: a database-phase deploy that
+    // dropped it from state would leave an orphan that the next application deploy cannot recreate.
+    const postcards = new aws.s3.BucketV2("Postcards", { bucket: "kora-development-postcards-737498657979", forceDestroy: true });
+    new aws.s3.BucketPublicAccessBlock("PostcardsPrivate", { bucket: postcards.id,
+      blockPublicAcls: true, blockPublicPolicy: true, ignorePublicAcls: true, restrictPublicBuckets: true });
+    new aws.s3.BucketServerSideEncryptionConfigurationV2("PostcardsEncrypted", { bucket: postcards.id,
+      rules: [{ applyServerSideEncryptionByDefault: { sseAlgorithm: "AES256" } }] });
+    new aws.s3.BucketLifecycleConfigurationV2("PostcardsExpire", { bucket: postcards.id,
+      rules: [{ id: "expire-postcards", status: "Enabled", filter: { prefix: "postcards/" }, expiration: { days: 30 } }] });
+    new aws.s3.BucketPolicy("PostcardsTls", { bucket: postcards.id, policy: $jsonStringify({ Version: "2012-10-17",
+      Statement: [{ Effect: "Deny", Principal: "*", Action: "s3:*", Resource: [postcards.arn, $interpolate`${postcards.arn}/*`],
+        Condition: { Bool: { "aws:SecureTransport": "false" } } }] }) });
     const databaseOutputs = {
       repository: repository.repositoryUrl,
       sharedDatabase: sharedDb.id, database: "kora_development",
@@ -196,16 +208,6 @@ export default $config({
       ] }),
     });
     // Private postcard copies; mirrors production's bucket rules (30-day expiry, TLS only).
-    const postcards = new aws.s3.BucketV2("Postcards", { bucket: "kora-development-postcards-737498657979", forceDestroy: true });
-    new aws.s3.BucketPublicAccessBlock("PostcardsPrivate", { bucket: postcards.id,
-      blockPublicAcls: true, blockPublicPolicy: true, ignorePublicAcls: true, restrictPublicBuckets: true });
-    new aws.s3.BucketServerSideEncryptionConfigurationV2("PostcardsEncrypted", { bucket: postcards.id,
-      rules: [{ applyServerSideEncryptionByDefault: { sseAlgorithm: "AES256" } }] });
-    new aws.s3.BucketLifecycleConfigurationV2("PostcardsExpire", { bucket: postcards.id,
-      rules: [{ id: "expire-postcards", status: "Enabled", filter: { prefix: "postcards/" }, expiration: { days: 30 } }] });
-    new aws.s3.BucketPolicy("PostcardsTls", { bucket: postcards.id, policy: $jsonStringify({ Version: "2012-10-17",
-      Statement: [{ Effect: "Deny", Principal: "*", Action: "s3:*", Resource: [postcards.arn, $interpolate`${postcards.arn}/*`],
-        Condition: { Bool: { "aws:SecureTransport": "false" } } }] }) });
     const postcardPolicy = new aws.iam.RolePolicy("ApiPostcards", { role: role.name, policy: $jsonStringify({
       Version: "2012-10-17", Statement: [{ Effect: "Allow", Action: ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"],
         Resource: [$interpolate`${postcards.arn}/postcards/*`] }] }) });
