@@ -28,7 +28,7 @@ settings can be present in the identity state.
    use `terraform plan -target=aws_ecr_repository.api -out=repository.tfplan`
    and apply the reviewed plan. Build linux/amd64 from docker/api.Dockerfile
    and then docker/aws.Dockerfile with ROAMIE_API_IMAGE set to the first image,
-   target runtime. Use a single-platform manifest without attestations in
+   target production. Use a single-platform manifest without attestations in
    the Lambda image. Smoke-test, scan, push with a unique tag and set TF_VAR_image
    to the immutable repository URI with its sha256 digest.
 4. Review `terraform plan -out=api.tfplan` and apply that saved plan with
