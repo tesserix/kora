@@ -71,6 +71,16 @@ async fn authenticated_request_with_method(
     method: &str,
     path: &str,
 ) -> (axum::http::StatusCode, serde_json::Value) {
+    authenticated_request_with_body(subject, email, method, path, None).await
+}
+
+async fn authenticated_request_with_body(
+    subject: &str,
+    email: &str,
+    method: &str,
+    path: &str,
+    body: Option<serde_json::Value>,
+) -> (axum::http::StatusCode, serde_json::Value) {
     use axum::{
         body::{to_bytes, Body},
         http::Request,
@@ -108,7 +118,8 @@ async fn authenticated_request_with_method(
                 .method(method)
                 .uri(path)
                 .header("Authorization", format!("Bearer {jwt}"))
-                .body(Body::empty())
+                .header("Content-Type", "application/json")
+                .body(body.map_or_else(Body::empty, |b| Body::from(b.to_string())))
                 .expect("request"),
         )
         .await
@@ -226,4 +237,33 @@ async fn verified_accounts_persist_with_unique_email_and_private_audit_history()
     let (status, seeds) = authenticated_request(&alice, &email, "/v1/reference/trip-styles").await;
     assert_eq!(status, StatusCode::OK);
     assert_eq!(seeds.as_array().expect("styles").len(), 8);
+}
+
+#[tokio::test]
+#[ignore = "requires isolated Postgres and runtime role"]
+async fn chosen_avatar_is_saved_returned_and_limited_to_the_bundled_set() {
+    use axum::http::StatusCode;
+    use serde_json::json;
+    let alice = format!("avatar-alice-{}", uuid::Uuid::now_v7());
+    let email = format!("{alice}@example.invalid");
+    let (status, me) = authenticated_request(&alice, &email, "/v1/auth/me").await;
+    assert_eq!(status, StatusCode::OK);
+    assert!(me.get("avatar").is_none());
+    for bad in [json!({"avatar":"dragon"}), json!({"avatar":"koala","x":1})] {
+        let (status, _) =
+            authenticated_request_with_body(&alice, &email, "PUT", "/v1/auth/avatar", Some(bad))
+                .await;
+        assert!(status.is_client_error(), "{status}");
+    }
+    let (status, _) = authenticated_request_with_body(
+        &alice,
+        &email,
+        "PUT",
+        "/v1/auth/avatar",
+        Some(json!({"avatar":"red-panda"})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::NO_CONTENT);
+    let (_, me) = authenticated_request(&alice, &email, "/v1/auth/me").await;
+    assert_eq!(me["avatar"], "red-panda");
 }

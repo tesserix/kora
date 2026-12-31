@@ -14,18 +14,35 @@ import { DisplaySettings } from './display-settings';
 import { signOut } from '@/lib/sign-out';
 import { ReminderSettings } from './reminder-settings';
 import { OfflineLanguages } from './offline-languages';
+import { Avatar } from './avatar';
+import { avatarFor, chooseAvatar } from '@/lib/avatar';
+import { AVATARS, type AvatarId } from '@/constants/avatar-art';
 
-function ProfilePhoto({ uri }: { uri?: string }) {
-  const [failed, setFailed] = useState(false);
-  if (!failed && typeof uri === 'string' && uri.length <= 2048 && /^https:\/\/lh[0-9]+\.googleusercontent\.com\/[^\s]+$/.test(uri)) {
-    return <Image testID="profile-photo" source={{ uri }} accessible={false} style={{ width: 40, height: 40, borderRadius: 20 }} onError={() => setFailed(true)} />;
-  }
-  return <ProfileIcon />;
-}
-
-function ProfileIcon() {
-  const c = useColors();
-  return <FontAwesome name="user-circle-o" size={24} color={c.text} accessible={false} />;
+function AvatarPicker() {
+  const c = useColors(), customer = useSyncExternalStore(session.subscribe, session.current);
+  const [open, setOpen] = useState(false), [saving, setSaving] = useState<AvatarId | null>(null), [error, setError] = useState('');
+  const current = avatarFor(customer).id;
+  const pick = async (id: AvatarId) => {
+    setSaving(id); setError('');
+    try { await chooseAvatar(id); setOpen(false); }
+    catch { setError('Your avatar could not be saved. Check your connection and try again.'); }
+    finally { setSaving(null); }
+  };
+  return <View style={{ gap: space.sm }}>
+    <Pressable accessibilityRole="button" accessibilityLabel="Change avatar" accessibilityState={{ expanded: open }} onPress={() => setOpen(!open)} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: 48, opacity: pressed ? 0.7 : 1 })}>
+      <Avatar size={56} />
+      <Text style={[font.headline, { color: c.accent }]}>Change avatar</Text>
+    </Pressable>
+    {open && <View accessibilityRole="radiogroup" accessibilityLabel="Avatars" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }}>
+      {AVATARS.map(avatar => {
+        const checked = avatar.id === current;
+        return <Pressable key={avatar.id} accessibilityRole="radio" accessibilityLabel={avatar.label} accessibilityState={{ checked, busy: saving === avatar.id, disabled: !!saving }} disabled={!!saving} onPress={() => void pick(avatar.id)} style={({ pressed }) => ({ padding: 3, borderRadius: 32, borderWidth: 3, borderColor: checked ? c.accent : 'transparent', opacity: pressed || saving === avatar.id ? 0.6 : 1 })}>
+          <Image source={avatar.image} accessible={false} style={{ width: 52, height: 52, borderRadius: 26 }} />
+        </Pressable>;
+      })}
+    </View>}
+    {!!error && <Text accessibilityRole="alert" style={[font.body, { color: c.danger }]}>{error}</Text>}
+  </View>;
 }
 
 export function ProfileSettings() {
@@ -34,7 +51,7 @@ export function ProfileSettings() {
   const settings = useAccessibility(), c = useColors(), insets = useSafeAreaInsets();
   return <>
     <Pressable accessibilityRole="button" accessibilityLabel="Profile settings" onPress={() => setOpen(true)} style={({ pressed }) => ({ minWidth: 48, minHeight: 48, borderRadius: 24, backgroundColor: c.surface, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.7 : 1 })}>
-      <ProfilePhoto key={customer?.picture} uri={customer?.picture} />
+      <Avatar />
     </Pressable>
     <Modal visible={open} animationType={settings.reducedMotion ? 'none' : 'slide'} onRequestClose={() => setOpen(false)}>
       <View accessibilityViewIsModal style={{ flex: 1, backgroundColor: c.background, paddingTop: insets.top }}>
@@ -46,7 +63,7 @@ export function ProfileSettings() {
         </View>
         <ScrollView contentContainerStyle={{ padding: space.lg, paddingTop: space.sm, paddingBottom: insets.bottom + space.lg, gap: space.lg }}>
           {customer && <View style={{ padding: space.md, gap: space.sm, borderRadius: radius.lg, backgroundColor: c.surface, borderWidth: 1, borderColor: c.border }}>
-            <ProfilePhoto key={customer.picture} uri={customer.picture} />
+            <AvatarPicker />
             <Text accessibilityRole="header" style={[font.headline, { color: c.text }]}>Account</Text>
             <Text style={[font.body, { color: c.muted }]}>{customer.email}</Text>
             <Pressable accessibilityRole="button" accessibilityLabel="Sign out" onPress={() => { setOpen(false); void signOut(); }} style={({ pressed }) => ({ minHeight: 48, paddingHorizontal: space.md, borderRadius: 14, borderWidth: 1, borderColor: c.border, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.7 : 1 })}>

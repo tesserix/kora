@@ -157,6 +157,7 @@ fn document(config: Option<&PublicConfig>) -> Value {
         "Public sign-in configuration"
     );
     route!("/v1/auth/me", "get", "Account", "Current verified account");
+    route!("/v1/auth/avatar", "put", "Account", "Choose profile avatar");
     route!(
         "/v1/auth/deletion-request",
         "get",

@@ -6,11 +6,13 @@ import * as Notifications from 'expo-notifications';
 import { ProfileSettings } from '../../components/profile-settings';
 import { AccessibilityProvider } from '../accessibility';
 import { session, type AuthConfig } from '../auth-client';
+import { AVATARS } from '@/constants/avatar-art';
 
 jest.mock('@react-native-async-storage/async-storage', () => ({getItem:jest.fn(async()=>null),setItem:jest.fn(async()=>{})}));
 jest.mock('expo-secure-store', () => ({getItemAsync:jest.fn(async()=>null),setItemAsync:jest.fn(async()=>{}),deleteItemAsync:jest.fn(async()=>{})}));
 jest.mock('react-native-safe-area-context', () => ({useSafeAreaInsets:()=>({top:0,bottom:0,left:0,right:0})}));
 jest.mock('../store', () => ({useStore:()=>({clearAll:jest.fn()})}));
+jest.mock('expo/fetch', () => ({ fetch: (...args: Parameters<typeof global.fetch>) => global.fetch(...args) }));
 jest.mock('expo-notifications', () => ({cancelAllScheduledNotificationsAsync:jest.fn(async()=>{})}));
 
 const config: AuthConfig = {provider: 'cognito', issuer: 'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_VLy4QDVv9', authorizationEndpoint: 'https://kora-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/authorize', tokenEndpoint: 'https://kora-development-737498657979.auth.ap-south-1.amazoncognito.com/oauth2/token',clientIds:{ios:'ios',android:'android'},providers:{google:'Google',apple:'SignInWithApple'}};
@@ -77,14 +79,17 @@ test.each<typeof Platform.OS>(['ios', 'android'])('%s hides account privacy acti
   expect(screen.queryByRole('button', {name:'Delete my account'})).toBeNull();
 });
 
-test.each(['https://lh3.googleusercontent.com/a/photo', 'https://lh3.googleusercontent.com.evil.test/a/photo', undefined])('profile photo accepts only Google images and falls back on failure: %s', async picture => {
-  await session.accept({accessToken:'access',refreshToken:'refresh',expiresIn:600}, {sub:'traveller',email:'traveller@example.test',name:'Traveller',picture}, config, 'ios');
+test('profile shows the traveller avatar and saves a new choice to the account', async () => {
+  await session.accept({accessToken:'access',refreshToken:'refresh',expiresIn:600}, {sub:'traveller',email:'traveller@example.test',name:'Traveller',picture:'https://lh3.googleusercontent.com/a/photo'}, config, 'ios');
   await render(<AccessibilityProvider><ProfileSettings /></AccessibilityProvider>);
-  if (picture === 'https://lh3.googleusercontent.com/a/photo') {
-    const image = screen.getByTestId('profile-photo');
-    expect(image.props.source.uri).toBe(picture);
-    await fireEvent(image, 'error');
-  }
-  expect(screen.queryByTestId('profile-photo')).toBeNull();
-  expect(screen.getByRole('button', {name:'Profile settings'})).toBeTruthy();
+  expect(screen.getByTestId('avatar').props.source).toBeTruthy();
+  await fireEvent.press(screen.getByRole('button', {name:'Profile settings'}));
+  await fireEvent.press(screen.getByRole('button', {name:'Change avatar'}));
+  for (const {label} of AVATARS) expect(screen.getByRole('radio', {name:label})).toBeTruthy();
+  await fireEvent.press(screen.getByRole('radio', {name:'Red panda'}));
+  await waitFor(() => expect(session.current()?.avatar).toBe('red-panda'));
+  const [url, init] = (global.fetch as jest.Mock).mock.calls.at(-1) as [string, RequestInit];
+  expect(url).toMatch(/\/v1\/auth\/avatar$/);
+  expect(init.method).toBe('PUT');
+  expect(JSON.parse(String(init.body))).toEqual({avatar:'red-panda'});
 });
